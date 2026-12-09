@@ -14,7 +14,46 @@ import {
   FooterColumn,
 } from "@/types/landing";
 import type { AdvantageItem, FeatureItem } from "@/types/landing";
+import type { BenefitAudienceItem } from "@/types/landing";
 
+export const BENEFIT_AUDIENCE_ITEMS: BenefitAudienceItem[] = [
+  {
+    id: "digital-marketing-agencies",
+    title: "Digital Marketing Agencies",
+    description:
+      "Running campaigns for multiple clients means bulk orders across different platforms every day. One unreliable SMM panel provider delays everything, and your clients notice. Our panel provides agencies with full API integration, mass ordering, and wholesale pricing, so every client order is processed from a single dashboard without manual entry: more volume, less friction, better margins.",
+  },
+  {
+    id: "ecommerce-local-businesses",
+    title: "E-commerce & Local Businesses",
+    description:
+      "Build social proof around your storefront, product launches, and local promotions so new visitors trust your brand faster. Boost post visibility, page credibility, and campaign reach without spending heavily on trial-and-error ad sets.",
+  },
+  {
+    id: "influencers-content-creators",
+    title: "Influencers & Content Creators",
+    description:
+      "Give new videos, reels, and posts initial momentum so organic discovery has a stronger starting signal. Pair steady engagement with drip-feed delivery to keep growth natural across your primary channels.",
+  },
+  {
+    id: "musicians-artists",
+    title: "Musicians & Artists",
+    description:
+      "Support single drops, album releases, music videos, and tour announcements with targeted reach across streaming and social platforms. Keep listeners and fans engaged from day one of a release cycle.",
+  },
+  {
+    id: "startups-new-brands",
+    title: "Startups & New Brands",
+    description:
+      "Establish an active, credible social presence early while keeping marketing spend lean and measurable. Scale outreach across key channels as your product and audience grow.",
+  },
+  {
+    id: "non-profits-event-organisers",
+    title: "Non-Profits & Event Organisers",
+    description:
+      "Amplify awareness drives, charity campaigns, conferences, and community events to reach wider audiences quickly. Share key updates and registrations momentum across social channels efficiently.",
+  },
+];
 export const ADVANTAGES_DATA: AdvantageItem[] = [
   {
     id: "high-quality-engagements",

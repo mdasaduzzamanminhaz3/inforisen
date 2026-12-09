@@ -7,6 +7,7 @@ import { PaymentMethodsSection } from "@/components/sections/PaymentMethodsSecti
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StatsSection } from "@/components/sections/StatsSection";
 import { StorySection } from "@/components/sections/StorySection";
+import { WhoCanBenefitSection } from "@/components/sections/WhoCanBenefitSection";
 
 export default function HomePage() {
   return (
@@ -21,6 +22,7 @@ export default function HomePage() {
         <FeaturesSection/>
         <StorySection/>
         <AdvantagesSection/>
+        <WhoCanBenefitSection/>
       </main>
     </div>
   );
