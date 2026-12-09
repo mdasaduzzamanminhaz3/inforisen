@@ -686,3 +686,10 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
 ];
+export interface GlowButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  children: React.ReactNode;
+  variant?: "primary" | "secondary";
+  href?: string;
+  className?: string;
+}
