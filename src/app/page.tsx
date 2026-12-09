@@ -7,6 +7,7 @@ import { FeaturesSection } from "@/components/sections/FeaturesSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { Navbar } from "@/components/sections/Navbar";
+import { PaymentGatewaysSection } from "@/components/sections/PaymentGatewaysSection";
 import { PaymentMethodsSection } from "@/components/sections/PaymentMethodsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StatsSection } from "@/components/sections/StatsSection";
@@ -35,6 +36,7 @@ export default function HomePage() {
         <CountryPanelsSection/>
         <FaqSection/>
         <BlogSection/>
+        <PaymentGatewaysSection/>
       </main>
     </div>
   );
