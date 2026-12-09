@@ -1,5 +1,7 @@
 import { HeroSection } from "@/components/sections/HeroSection";
 import { Navbar } from "@/components/sections/Navbar";
+import { ServicesSection } from "@/components/sections/ServicesSection";
+import { StatsSection } from "@/components/sections/StatsSection";
 
 export default function HomePage() {
   return (
@@ -7,6 +9,8 @@ export default function HomePage() {
       <Navbar />
       <main className="pt-24">
         <HeroSection/>
+        <StatsSection/>
+        <ServicesSection/>
       </main>
     </div>
   );
