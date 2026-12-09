@@ -1,3 +1,4 @@
+import { FeaturesSection } from "@/components/sections/FeaturesSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { Navbar } from "@/components/sections/Navbar";
@@ -15,6 +16,7 @@ export default function HomePage() {
         <ServicesSection/>
         <HowItWorksSection/>
         <PaymentMethodsSection/>
+        <FeaturesSection/>
       </main>
     </div>
   );

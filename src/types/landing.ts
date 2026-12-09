@@ -62,6 +62,12 @@ export interface AdvantageItem {
     | "globe";
 }
 
+export interface FeatureItem {
+  id: string;
+  iconName: "api" | "massOrder" | "dripFeed" | "instant" | "refill" | "support";
+  title: string;
+  description: string;
+}
 export interface AccordionItem {
   id: string;
   question: string;

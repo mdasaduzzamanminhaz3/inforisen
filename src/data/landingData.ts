@@ -14,7 +14,52 @@ import {
   PaymentGatewayItem,
   FooterColumn,
 } from "@/types/landing";
+import type { FeatureItem } from "@/types/landing";
 
+export const PANEL_FEATURES: FeatureItem[] = [
+  {
+    id: "api-integration",
+    iconName: "api",
+    title: "API Integration",
+    description:
+      "Our SMM panel API runs on REST with JSON response, free for all accounts, no separate signup needed. Resellers and developers can place orders, check live order status, pull the full service list, manage refills, cancel orders, and check account balance, all programmatically. Connect once and automate everything from a single integration.",
+  },
+  {
+    id: "mass-order",
+    iconName: "massOrder",
+    title: "Mass Order",
+    description:
+      "Stop placing orders one by one. With mass ordering, you submit everything in a single go, multiple links, multiple platforms, and no volume limit. Every mass order runs at wholesale pricing, so the bigger your campaign. The more you order, the more you save.",
+  },
+  {
+    id: "drip-feed-system",
+    iconName: "dripFeed",
+    title: "Drip Feed System",
+    description:
+      "Our panel automatically detects order size and delivers gradually, with no manual setup needed. Larger orders trigger drip feed by default, spreading delivery over time so growth looks natural and avoids sudden spikes that could flag your account. Available across most services on the panel.",
+  },
+  {
+    id: "instant-automation",
+    iconName: "instant",
+    title: "Instant Order Engine",
+    description:
+      "Orders route directly into our automated fulfillment engine within seconds of placement. Most services start processing under a minute with real-time progress updates, eliminating manual queues and keeping client campaigns moving smoothly around the clock.",
+  },
+  {
+    id: "auto-refill",
+    iconName: "refill",
+    title: "Smart Refill Protection",
+    description:
+      "Eligible high-retention services include refill support so you can easily top up drops from your dashboard or API. Keep long-term retention metrics steady for client pages, channels, and accounts without starting over.",
+  },
+  {
+    id: "dedicated-support",
+    iconName: "support",
+    title: "24/7 Ticket & Reseller Support",
+    description:
+      "Get fast assistance via our built-in support ticket system whenever you need help with an order status, payment verification, or custom reseller volume inquiry. Built to keep agencies and high-volume buyers running without downtime.",
+  },
+];
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "#home" },
   { label: "Service", href: "#services" },
