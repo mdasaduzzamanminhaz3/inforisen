@@ -1,5 +1,7 @@
 import { HeroSection } from "@/components/sections/HeroSection";
+import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { Navbar } from "@/components/sections/Navbar";
+import { PaymentMethodsSection } from "@/components/sections/PaymentMethodsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StatsSection } from "@/components/sections/StatsSection";
 
@@ -11,6 +13,8 @@ export default function HomePage() {
         <HeroSection/>
         <StatsSection/>
         <ServicesSection/>
+        <HowItWorksSection/>
+        <PaymentMethodsSection/>
       </main>
     </div>
   );
