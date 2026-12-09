@@ -61,7 +61,21 @@ export interface AdvantageItem {
     | "shield"
     | "globe";
 }
-
+export interface AdvantageItem {
+  id: string;
+  iconKey:
+    | "star"
+    | "chart"
+    | "rocket"
+    | "moneyBag"
+    | "wallet"
+    | "clock"
+    | "phone"
+    | "coin"
+    | "globe";
+  title: string;
+  description: string;
+}
 export interface FeatureItem {
   id: string;
   iconName: "api" | "massOrder" | "dripFeed" | "instant" | "refill" | "support";

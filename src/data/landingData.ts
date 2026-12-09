@@ -5,7 +5,6 @@ import {
   StepItem,
   OrbitPaymentNode,
   KeyFeatureItem,
-  AdvantageItem,
   AccordionItem,
   TrustBadgeItem,
   TestimonialItem,
@@ -14,8 +13,73 @@ import {
   PaymentGatewayItem,
   FooterColumn,
 } from "@/types/landing";
-import type { FeatureItem } from "@/types/landing";
+import type { AdvantageItem, FeatureItem } from "@/types/landing";
 
+export const ADVANTAGES_DATA: AdvantageItem[] = [
+  {
+    id: "high-quality-engagements",
+    iconKey: "star",
+    title: "High-Quality Engagements",
+    description:
+      "Every service on our panel delivers real-looking engagement backed by both real accounts and bot-based sources, whichever fits your goal. Drop rates stay below 5% across most services, meaning the numbers you order hold after delivery. Whether you need volume at speed or quality that lasts, both options are available on the same panel.",
+  },
+  {
+    id: "wide-range-of-services",
+    iconKey: "chart",
+    title: "Wide Range of Services",
+    description:
+      "From Instagram and TikTok to LinkedIn, Spotify, Discord, Threads, and even website traffic, our SMM panel covers every major platform in one place. No need to juggle multiple providers for different campaigns.",
+  },
+  {
+    id: "user-friendly-dashboard",
+    iconKey: "rocket",
+    title: "User-Friendly Dashboard",
+    description:
+      "Everything runs from one dashboard: add funds, place orders, track deliveries, check refunds, raise support tickets, and stay updated on announcements, all from desktop or mobile. No complicated navigation, no switching between pages. First-time users find their way around without any guidance",
+  },
+  {
+    id: "cost-effective-services",
+    iconKey: "moneyBag",
+    title: "Cost-Effective SMM Services (From $0.01)",
+    description:
+      "You do not need a big budget to grow on social media. Every service on our panel starts at just $0.01, with a minimum order of 100 units, so you can test any service without overspending. Regular buyers get exclusive discounts, and bulk orders run at wholesale rates, meaning the more you order, the more you save.",
+  },
+  {
+    id: "payment-systems",
+    iconKey: "wallet",
+    title: "10+ methods Payment Systems",
+    description:
+      "Pay your way with Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, CellFin, MTB, Dmoney, MCash, and more. Whether you are paying from Bangladesh or anywhere internationally, a familiar option is always available. Every deposit is instant and fee-free, verified through Pay Station and EPS gateways.",
+  },
+  {
+    id: "orders-start-in-1-minute",
+    iconKey: "clock",
+    title: "Orders start in 1 minute",
+    description:
+      "Most orders start within 1 minute of placement. Every service page lists its own delivery speed upfront, so you always know what to expect before ordering. No guessing, no waiting around for updates, just place your order and watch it run live from your dashboard.",
+  },
+  {
+    id: "fast-24-7-support",
+    iconKey: "phone",
+    title: "Avg response under 5 minutes (24/7 Support)",
+    description:
+      "Our support team is available around the clock across Telegram and Facebook. Reach us on Telegram, and most responses come back instantly maximum wait time is 5 minutes. Whether you are troubleshooting an order at midnight or managing a campaign over the weekend, someone is always ready. Support is available in English, Bangla, Hindi, and Urdu.",
+  },
+  {
+    id: "refund-opportunity",
+    iconKey: "coin",
+    title: "Refund Opportunity",
+    description:
+      "Every order on our panel is covered. If your order fails, delivers partially, or runs into a payment issue, you are eligible for a refund, no exceptions. Submit your request directly from the dashboard or contact our support team, and the amount gets credited to your panel balance within 12 hours. Every service qualifies, no fine print.",
+  },
+  {
+    id: "country-specific-services",
+    iconKey: "globe",
+    title: "Country-Specific Services",
+    description:
+      "Not all engagement is equal. Our panel offers country-specific services across 20+ countries, including the USA, UK, India, Brazil, the Arab, and more. So, your followers, likes, and views come from the audience that actually matters to your campaign.",
+  },
+];
 export const PANEL_FEATURES: FeatureItem[] = [
   {
     id: "api-integration",
@@ -390,71 +454,6 @@ export const KEY_FEATURES_DATA: KeyFeatureItem[] = [
   },
 ];
 
-export const ADVANTAGES_DATA: AdvantageItem[] = [
-  {
-    id: "high-quality",
-    title: "High-Quality Engagements",
-    description:
-      "Every service on our panel delivers real-looking engagement backed by both real accounts and bot-based sources, whichever fits your goal. Drop rates stay below 5% across most services, meaning the numbers you order hold after delivery. Whether you need volume at speed or quality that lasts, both options are available on the same panel.",
-    iconName: "star",
-  },
-  {
-    id: "wide-range",
-    title: "Wide Range of Services",
-    description:
-      "From Instagram and TikTok to LinkedIn, Spotify, Discord, Threads, and even website traffic, our SMM panel covers every major platform in one place. No need to juggle multiple providers for different campaigns.",
-    iconName: "layers",
-  },
-  {
-    id: "dashboard",
-    title: "User-Friendly Dashboard",
-    description:
-      "Everything runs from one dashboard: add funds, place orders, track deliveries, check refunds, raise support tickets, and stay updated on announcements, all from desktop or mobile. No complicated navigation, no waiting around for updates, just place your order and watch it run live from your dashboard.",
-    iconName: "rocket",
-  },
-  {
-    id: "cost-effective",
-    title: "Cost-Effective SMM Services (From $0.01)",
-    description:
-      "You do not need a big budget to grow on social media. Every service on our panel starts at just $0.01, with a minimum order of 100 units, so you can test any service without overspending. Regular buyers get exclusive discounts, and bulk orders run at wholesale rates, meaning the more you order, the more you save.",
-    iconName: "dollar",
-  },
-  {
-    id: "payment-systems",
-    title: "10+ methods Payment Systems",
-    description:
-      "Pay your way with Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, CellFin, MTB, Dmoney, MCash, and more. Whether you are paying from Bangladesh or anywhere internationally, a familiar option is always available. Every deposit is instant and fee-free, verified through Pay Station and EPS gateways.",
-    iconName: "card",
-  },
-  {
-    id: "fast-start",
-    title: "Orders start in 1 minute",
-    description:
-      "Most orders start within 1 minute of placement. Every service page lists its own delivery speed upfront, so you always know what to expect before ordering. No guessing, no waiting around for updates, just place your order and watch it run live from your dashboard.",
-    iconName: "clock",
-  },
-  {
-    id: "support",
-    title: "Avg response under 5 minutes (24/7 Support)",
-    description:
-      "Our support team is available around the clock across Telegram and Facebook. Reach us on Telegram, and most responses come back instantly maximum wait time is 5 minutes. Whether you are troubleshooting an order at midnight or managing a campaign over the weekend, someone is always ready. Support is available in English, Bangla, Hindi, and Urdu.",
-    iconName: "headset",
-  },
-  {
-    id: "refund",
-    title: "Refund Opportunity",
-    description:
-      "Every order on our panel is covered. If your order fails, delivers partially, or runs into a payment issue, you are eligible for a refund, no exceptions. Submit your request directly from the dashboard or contact our support team, and the amount gets credited to your panel balance within 12 hours. Every service qualifies, no fine print.",
-    iconName: "shield",
-  },
-  {
-    id: "country-specific",
-    title: "Country-Specific Services",
-    description:
-      "Not all engagement is equal. Our panel offers country-specific services across 20+ countries, including the USA, UK, India, Brazil, the Arab, and more. So, your followers, likes, and views come from the audience that actually matters to your campaign.",
-    iconName: "globe",
-  },
-];
 
 export const WHO_CAN_BENEFIT_ITEMS: AccordionItem[] = [
   {
