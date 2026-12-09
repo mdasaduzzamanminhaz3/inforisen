@@ -15,7 +15,44 @@ import {
 } from "@/types/landing";
 import type { AdvantageItem, FeatureItem } from "@/types/landing";
 import type { BenefitAudienceItem } from "@/types/landing";
+import type { CountryPanelItem } from "@/types/landing";
+import type { FaqItem } from "@/types/landing";
 
+
+export const COUNTRY_PANELS_DATA: CountryPanelItem[] = [
+  {
+    id: "best-smm-panel-usa",
+    countryKey: "usa",
+    title: "Best SMM Panel in the USA",
+    description:
+      "YouTube dominates social media growth in the US market. covers subscribers, watch time, views, and live stream services, everything American creators and brands need to grow and monetise faster.",
+    side: "left",
+  },
+  {
+    id: "best-smm-panel-india",
+    countryKey: "india",
+    title: "Best SMM Panel in India",
+    description:
+      "Indian users can deposit instantly using Visa, Mastercard, and all major international payment methods. inforisen delivers SMM services across Instagram, Facebook, TikTok, and YouTube, tailored for India's fast-growing creator and business market.",
+    side: "right",
+  },
+  {
+    id: "best-smm-panel-bangladesh",
+    countryKey: "bangladesh",
+    title: "Best SMM Panel in Bangladesh",
+    description:
+      "bKash, Nagad, Rocket, and Upay all accepted. Bangladeshi resellers, creators, and businesses can instantly fund their accounts and place orders across all major platforms without payment friction.",
+    side: "left",
+  },
+  {
+    id: "best-smm-panel-uk",
+    countryKey: "england",
+    title: "Best SMM Panel in the UK",
+    description:
+      "Facebook remains the dominant platform for UK businesses and brands. provides page likes, followers, post reactions, live stream views, and ad engagement built for UK-based sellers and marketers running active Facebook campaigns.",
+    side: "right",
+  },
+];
 export const BENEFIT_AUDIENCE_ITEMS: BenefitAudienceItem[] = [
   {
     id: "digital-marketing-agencies",
@@ -539,45 +576,55 @@ export const TRUST_BADGES: TrustBadgeItem[] = [
   { id: "facebook", platform: "Facebook", rating: 5 },
 ];
 
+
+
 export const TESTIMONIALS_DATA: TestimonialItem[] = [
   {
-    id: "t1",
-    name: "Emily",
-    role: "Social Media Influencer",
-    quote:
-      "I've been using Inforisen's SMM panel services for a few months now, and the results blow me away. My social media following has grown significantly, and the engagement on my posts has skyrocketed. Thank you for delivering such amazing results!",
-    rating: 5,
-    avatarSrc: "/images/avatar-2.png",
-  },
-  {
-    id: "t2",
+    id: "zin-min-khant-1",
     name: "Zin Min Khant",
     role: "Business Owner",
     quote:
-      "I've been using Inforisen's SMM panel services for a few months now, and the results blow me away. My social media following has grown significantly, and the engagement on my posts has skyrocketed. Thank you for delivering such amazing results!",
+      "I've been using inforisen's SMM panel services for a few months now, and the results blow me away. My social media following has grown significantly, and the engagement on my posts has skyrocketed. Thank you for delivering such amazing results!",
     rating: 5,
-    avatarSrc: "/images/avatar-1.png",
+    avatarSrc: "https://randomuser.me/api/portraits/women/44.jpg",
   },
   {
-    id: "t3",
+    id: "emily-1",
     name: "Emily",
     role: "Social Media Influencer",
     quote:
-      "I've been using Inforisen's SMM panel services for a few months now, and the results blow me away. My social media following has grown significantly, and the engagement on my posts has skyrocketed. Thank you for delivering such amazing results!",
+      "I've been using inforisen's SMM panel services for a few months now, and the results blow me away. My social media following has grown significantly, and the engagement on my posts has skyrocketed. Thank you for delivering such amazing results!",
     rating: 5,
-    avatarSrc: "/images/avatar-2.png",
+    avatarSrc: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
-    id: "t4",
+    id: "zin-min-khant-2",
     name: "Zin Min Khant",
     role: "Business Owner",
     quote:
-      "I've been using Inforisen's SMM panel services for a few months now, and the results blow me away. My social media following has grown significantly, and the engagement on my posts has skyrocketed. Thank you for delivering such amazing results!",
+      "I've been using inforisen's SMM panel services for a few months now, and the results blow me away. My social media following has grown significantly, and the engagement on my posts has skyrocketed. Thank you for delivering such amazing results!",
     rating: 5,
-    avatarSrc: "/images/avatar-1.png",
+    avatarSrc: "https://randomuser.me/api/portraits/men/75.jpg",
+  },
+  {
+    id: "emily-2",
+    name: "Emily",
+    role: "Social Media Influencer",
+    quote:
+      "I've been using inforisen's SMM panel services for a few months now, and the results blow me away. My social media following has grown significantly, and the engagement on my posts has skyrocketed. Thank you for delivering such amazing results!",
+    rating: 5,
+    avatarSrc: "https://randomuser.me/api/portraits/women/68.jpg",
+  },
+  {
+    id: "arafat-hossain",
+    name: "Arafat Hossain",
+    role: "Agency Founder",
+    quote:
+      "Fast API execution, reliable refill protection, and instant local payment verification make Inforisen easy to rely on for daily client campaigns across multiple platforms.",
+    rating: 5,
+    avatarSrc: "https://randomuser.me/api/portraits/men/46.jpg",
   },
 ];
-
 export const COUNTRY_TIMELINE_DATA: CountryItem[] = [
   {
     id: "usa",
@@ -613,51 +660,50 @@ export const COUNTRY_TIMELINE_DATA: CountryItem[] = [
   },
 ];
 
-export const FAQ_ITEMS: AccordionItem[] = [
+export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: "what-is-smm",
+    id: "what-is-an-smm-panel",
     question: "What is an SMM panel?",
     answer:
       "An SMM panel is an online platform where you can buy social media services, such as followers, likes, views, comments, and more, for platforms like Instagram, TikTok, YouTube, Facebook, and others. Resellers, agencies, and creators use SMM panels to grow social media presence faster and at a lower cost than traditional marketing.",
   },
   {
-    id: "account-safe",
+    id: "is-my-account-safe",
     question: "Is my account safe? Do you need my password?",
     answer:
-      "Your account is 100% safe. We never ask for your account password or login credentials. You only need to provide the public username or post URL to start receiving engagement.",
+      "Your account stays safe because we never ask for your social media password, banking credentials, or private login details. You only provide the public post, profile, or channel link required to deliver the service.",
   },
   {
-    id: "delivery-speed",
+    id: "how-fast-does-delivery-start",
     question: "How fast does delivery start?",
     answer:
-      "Most orders begin processing automatically within 1 minute of submission. Estimated start times and delivery speeds are clearly displayed in each service description.",
+      "Most orders begin processing within 1 minute of placement. Each service description shows its expected start time and delivery speed upfront so you know what to expect before ordering.",
   },
   {
-    id: "refills",
+    id: "do-you-offer-refills",
     question: "Do you offer refills?",
     answer:
-      "Yes! Hundreds of our services include a 30-day to lifetime refill guarantee. If any drop occurs within the refill period, simply click the Refill button on your dashboard for a free top-up.",
+      "Yes, eligible refill-guaranteed services include refill protection within their stated warranty window. If a drop happens on a qualifying order, you can request a refill directly from your dashboard.",
   },
   {
-    id: "refund",
+    id: "can-i-get-a-refund",
     question: "Can I get a refund?",
     answer:
-      "If an order cannot be completed or is partially delivered, the remaining balance is automatically or manually refunded to your Inforisen wallet within 12 hours.",
+      "Yes. If an order fails to start, completes partially, or encounters an issue, the unused or affected balance is credited back to your panel wallet so you can reuse it on any service.",
   },
   {
-    id: "drip-feed",
+    id: "what-is-drip-feed-delivery",
     question: "What is drip feed delivery?",
     answer:
-      "Drip feed lets you break a large order into smaller batches delivered at set intervals (e.g., 500 likes every 60 minutes) so your account growth looks completely organic.",
+      "Drip feed splits a larger order into smaller automated batches over time rather than sending everything all at once. This helps keep growth paced and steady across your campaign.",
   },
   {
-    id: "min-order",
+    id: "what-is-the-minimum-order",
     question: "What is the minimum order?",
     answer:
-      "You can start testing our services with deposits as low as $1 and minimum order quantities starting at just 100 units from $0.01.",
+      "Services on the panel start at very low minimums—often from 100 units and starting around $0.01 depending on the service—making it easy to test and scale at your own pace.",
   },
 ];
-
 export const BLOG_POSTS_DATA: BlogPostItem[] = [
   {
     id: "blog-1",

@@ -4,13 +4,13 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
-  HiOutlineCog,
-  HiOutlineClipboardList,
-  HiOutlineClock,
-  HiOutlineLightningBolt,
-  HiOutlineShieldCheck,
-  HiOutlineRefresh,
-} from "react-icons/hi";
+  FcSettings,
+  FcList,
+  FcClock,
+  FcFlashOn,
+  FcRefresh,
+  FcApproval,
+} from "react-icons/fc";
 import { PANEL_FEATURES } from "@/data/landingData";
 import type { FeatureItem } from "@/types/landing";
 
@@ -18,39 +18,32 @@ const FEATURE_ICON_MAP: Record<
   FeatureItem["iconName"],
   {
     Icon: React.FC<{ className?: string }>;
-    badgeBg: string;
-    iconColor: string;
+    tileClass: string;
   }
 > = {
   api: {
-    Icon: HiOutlineCog,
-    badgeBg: "from-[#1E3A5F] to-[#13253D] border-[#38BDF8]/35",
-    iconColor: "text-[#38BDF8]",
+    Icon: FcSettings,
+    tileClass: "border-[#8A481E]/60 bg-[#231914]",
   },
   massOrder: {
-    Icon: HiOutlineClipboardList,
-    badgeBg: "from-[#1E3B2C] to-[#11241B] border-[#34D399]/35",
-    iconColor: "text-[#34D399]",
+    Icon: FcList,
+    tileClass: "border-white/15 bg-[#2A2624]",
   },
   dripFeed: {
-    Icon: HiOutlineClock,
-    badgeBg: "from-[#4A210B] to-[#271005] border-[#FF7A2F]/45",
-    iconColor: "text-[#FF7A2F]",
+    Icon: FcClock,
+    tileClass: "border-[#8A481E]/55 bg-[#241B15]",
   },
   instant: {
-    Icon: HiOutlineLightningBolt,
-    badgeBg: "from-[#4A210B] to-[#271005] border-[#FF7A2F]/45",
-    iconColor: "text-[#FF7A2F]",
+    Icon: FcFlashOn,
+    tileClass: "border-[#8A481E]/60 bg-[#231914]",
   },
   refill: {
-    Icon: HiOutlineRefresh,
-    badgeBg: "from-[#1E3A5F] to-[#13253D] border-[#38BDF8]/35",
-    iconColor: "text-[#38BDF8]",
+    Icon: FcRefresh,
+    tileClass: "border-white/15 bg-[#2A2624]",
   },
   support: {
-    Icon: HiOutlineShieldCheck,
-    badgeBg: "from-[#1E3B2C] to-[#11241B] border-[#34D399]/35",
-    iconColor: "text-[#34D399]",
+    Icon: FcApproval,
+    tileClass: "border-[#8A481E]/55 bg-[#241B15]",
   },
 };
 
@@ -65,7 +58,10 @@ const TOP_SPARKLES = [
 const CARDS_PER_PAGE = 3;
 
 export const FeaturesSection: React.FC = () => {
-  const totalPages = Math.max(1, Math.ceil(PANEL_FEATURES.length / CARDS_PER_PAGE));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(PANEL_FEATURES.length / CARDS_PER_PAGE)
+  );
   const [activePage, setActivePage] = useState(0);
 
   const visibleFeatures = PANEL_FEATURES.slice(
@@ -87,14 +83,14 @@ export const FeaturesSection: React.FC = () => {
       aria-label="Key Features of Our SMM Panel"
       className="relative overflow-hidden bg-[#070504] py-16 sm:py-24"
     >
-      {/* Side & Center Ambient Warm Glows */}
+      {/* Warm Ambient Side Glows Matching Screenshot */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -left-28 h-[340px] w-[340px] -translate-y-1/2 rounded-full bg-[#C2410C]/25 blur-[120px]"
+        className="pointer-events-none absolute top-1/2 -left-24 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[#B45309]/25 blur-[130px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-28 h-[340px] w-[340px] -translate-y-1/2 rounded-full bg-[#C2410C]/25 blur-[120px]"
+        className="pointer-events-none absolute top-1/2 -right-24 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[#B45309]/25 blur-[130px]"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -158,7 +154,7 @@ export const FeaturesSection: React.FC = () => {
             {visibleFeatures.map((feature, index) => {
               const iconConfig = FEATURE_ICON_MAP[feature.iconName];
               const IconComponent = iconConfig.Icon;
-              const isFirstCard = index === 0;
+              const isHighlighted = index === 0;
 
               return (
                 <motion.div
@@ -171,17 +167,17 @@ export const FeaturesSection: React.FC = () => {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   whileHover={{ y: -3 }}
-                  className={`group relative flex min-h-[290px] flex-col rounded-2xl bg-[#14100E]/95 p-6 sm:p-7 transition-all duration-300 ${
-                    isFirstCard
-                      ? "border border-[#FF6B1A]/75 shadow-[0_0_24px_rgba(255,107,26,0.14)]"
-                      : "border border-white/[0.08] hover:border-[#FF6B1A]/50"
+                  className={`group relative flex min-h-[295px] flex-col rounded-2xl bg-[#181412] p-6 sm:p-7 transition-all duration-300 ${
+                    isHighlighted
+                      ? "border border-[#9A4E22] shadow-[0_0_24px_rgba(217,107,39,0.12)]"
+                      : "border border-white/[0.08] hover:border-[#9A4E22]/70"
                   }`}
                 >
-                  {/* Top-Left Icon Badge */}
+                  {/* Top-Left Icon Tile */}
                   <div
-                    className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl border bg-gradient-to-br ${iconConfig.badgeBg} shadow-inner transition-transform duration-300 group-hover:scale-105`}
+                    className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${iconConfig.tileClass}`}
                   >
-                    <IconComponent className={`h-6 w-6 ${iconConfig.iconColor}`} />
+                    <IconComponent className="h-6 w-6" />
                   </div>
 
                   {/* Feature Title */}

@@ -45,7 +45,15 @@ export interface KeyFeatureItem {
   description: string;
   iconType: "api" | "mass" | "drip";
 }
-
+export interface TestimonialItem {
+  id: string;
+  name: string;
+  role: string;
+  quote: string;
+  rating: number;
+  avatarSrc: string;
+  avatar?: string;
+}
 export interface AdvantageItem {
   id: string;
   title: string;
@@ -110,7 +118,13 @@ export interface CountryItem {
   side: "left" | "right";
   flagCode: "US" | "IN" | "BD" | "UK";
 }
-
+export interface CountryPanelItem {
+  id: string;
+  countryKey: "usa" | "india" | "bangladesh" | "england";
+  title: string;
+  description: string;
+  side: "left" | "right";
+}
 export interface BlogPostItem {
   id: string;
   category: string;
@@ -120,7 +134,13 @@ export interface BlogPostItem {
   imageSrc: string;
   slug: string;
 }
-
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  title?: string;
+  description?: string;
+}
 export interface PaymentGatewayItem {
   id: string;
   name: string;
