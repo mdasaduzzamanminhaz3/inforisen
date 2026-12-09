@@ -5,6 +5,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { PaymentMethodsSection } from "@/components/sections/PaymentMethodsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StatsSection } from "@/components/sections/StatsSection";
+import { StorySection } from "@/components/sections/StorySection";
 
 export default function HomePage() {
   return (
@@ -17,6 +18,7 @@ export default function HomePage() {
         <HowItWorksSection/>
         <PaymentMethodsSection/>
         <FeaturesSection/>
+        <StorySection/>
       </main>
     </div>
   );
