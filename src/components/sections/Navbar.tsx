@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Lock, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/data/landingData";
+import Link from "next/link";
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -195,14 +196,14 @@ export const Navbar: React.FC = () => {
                   </a>
                 ))}
                 <div className="pt-2 border-t border-white/10">
-                  <a
+                  <Link
                     href="#hero"
                     onClick={() => setMobileMenuOpen(false)}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl btn-orange-glow py-2.5 text-sm font-semibold text-white"
                   >
                     <Lock className="h-3.5 w-3.5" />
                     <span>Sign Up</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </motion.div>

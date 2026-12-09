@@ -13,8 +13,8 @@ import {
   PaymentGatewayItem,
   FooterColumn,
 } from "@/types/landing";
-import type { AdvantageItem, FeatureItem } from "@/types/landing";
-import type { BenefitAudienceItem } from "@/types/landing";
+import type { AdvantageItem, BenefitAudienceItem, FeatureItem } from "@/types/landing";
+
 import type { CountryPanelItem } from "@/types/landing";
 import type { FaqItem } from "@/types/landing";
 
@@ -206,7 +206,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "API", href: "#features" },
   { label: "About Us", href: "#story" },
   { label: "Contact Us", href: "#faq" },
-  { label: "Blog", href: "#blog" },
+  { label: "Blog", href: "#blogs" },
 ];
 
 export const STATS_DATA: StatItem[] = [

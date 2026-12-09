@@ -54,39 +54,31 @@ export interface TestimonialItem {
   avatarSrc: string;
   avatar?: string;
 }
+export type AdvantageIconKey =
+  | "star"
+  | "chart"
+  | "rocket"
+  | "moneyBag"
+  | "wallet"
+  | "clock"
+  | "phone"
+  | "coin"
+  | "globe";
+
 export interface AdvantageItem {
   id: string;
-  title: string;
-  description: string;
-  iconName:
-    | "star"
-    | "layers"
-    | "rocket"
-    | "dollar"
-    | "card"
-    | "clock"
-    | "headset"
-    | "shield"
-    | "globe";
-}
-export interface AdvantageItem {
-  id: string;
-  iconKey:
-    | "star"
-    | "chart"
-    | "rocket"
-    | "moneyBag"
-    | "wallet"
-    | "clock"
-    | "phone"
-    | "coin"
-    | "globe";
+  iconKey: AdvantageIconKey;
   title: string;
   description: string;
 }
 export interface FeatureItem {
   id: string;
   iconName: "api" | "massOrder" | "dripFeed" | "instant" | "refill" | "support";
+  title: string;
+  description: string;
+}
+export interface BenefitAudienceItem {
+  id: string;
   title: string;
   description: string;
 }

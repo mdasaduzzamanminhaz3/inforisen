@@ -1,0 +1,348 @@
+"use client";
+
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Send, Globe } from "lucide-react";
+
+const QUICK_LINKS = [
+  { label: "Home", href: "#hero" },
+  { label: "Services", href: "#services" },
+  { label: "Sign Up", href: "#hero" },
+];
+
+const HELP_LINKS = [
+  { label: "API", href: "#features" },
+  { label: "Payment Method", href: "#payment-gateways" },
+  { label: "Blog", href: "#blogs" },
+  { label: "Tutorial Video", href: "#how-it-works" },
+];
+
+const OUR_SERVICES_LINKS = [
+  { label: "Facebook SMM Panel", href: "#services" },
+  { label: "Youtube SMM Channel", href: "#services" },
+  { label: "TikTok SMM Channel", href: "#services" },
+  { label: "X(Twitter) SMM Channel", href: "#services" },
+  { label: "Telegram SMM Channel", href: "#services" },
+  { label: "Spotify SMM Channel", href: "#services" },
+];
+
+const SERVICE_AREA_LINKS = [
+  { label: "SMM Panel BD", href: "#country-panels" },
+  { label: "SMM Panel UK", href: "#country-panels" },
+  { label: "SMM Panel India", href: "#country-panels" },
+  { label: "SMM Panel Indonesia", href: "#country-panels" },
+  { label: "SMM Panel Thailand", href: "#country-panels" },
+  { label: "SMM Panel Pakistan", href: "#country-panels" },
+];
+
+type SocialId = "facebook" | "instagram" | "linkedin" | "x" | "telegram" | "youtube";
+
+const SOCIAL_ITEMS: Array<{
+  id: SocialId;
+  label: string;
+  href: string;
+  badgeClass: string;
+}> = [
+  {
+    id: "facebook",
+    label: "Facebook",
+    href: "#footer",
+    badgeClass: "bg-[#2563EB]/20 text-[#60A5FA] border-[#3B82F6]/30",
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "#footer",
+    badgeClass: "bg-[#DB2777]/20 text-[#F472B6] border-[#EC4899]/30",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "#footer",
+    badgeClass: "bg-[#0284C7]/20 text-[#38BDF8] border-[#0EA5E9]/30",
+  },
+  {
+    id: "x",
+    label: "X",
+    href: "#footer",
+    badgeClass: "bg-white/10 text-zinc-200 border-white/15",
+  },
+  {
+    id: "telegram",
+    label: "Telegram",
+    href: "#footer",
+    badgeClass: "bg-[#0EA5E9]/20 text-[#7DD3FC] border-[#38BDF8]/30",
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    href: "#footer",
+    badgeClass: "bg-[#DC2626]/20 text-[#F87171] border-[#EF4444]/30",
+  },
+];
+
+const renderSocialIcon = (id: SocialId) => {
+  switch (id) {
+    case "facebook":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+          <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H6v3.2h2.8V22h4.7z" />
+        </svg>
+      );
+    case "instagram":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          className="h-3.5 w-3.5 stroke-current fill-none"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" className="fill-current stroke-none" />
+        </svg>
+      );
+    case "linkedin":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+          <path d="M6.9 8.5H3.8V19h3.1V8.5zM5.3 4a1.8 1.8 0 100 3.6A1.8 1.8 0 005.3 4zM19.8 13c0-2.9-1.6-4.8-4.1-4.8-1.9 0-2.8 1-3.3 1.8V8.5H9.3c0 .9 0 10.5 0 10.5h3.1v-5.9c0-.3 0-.6.1-.8.2-.6.8-1.3 1.8-1.3 1.3 0 1.8 1 1.8 2.4V19H19.8V13z" />
+        </svg>
+      );
+    case "x":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+          <path d="M18.2 3h3.1l-6.8 7.8L22.5 21h-6.3l-4.9-6.4L5.7 21H2.6l7.3-8.4L2 3h6.4l4.4 5.9L18.2 3zm-1.1 16.1h1.7L7.5 4.8H5.7l11.4 14.3z" />
+        </svg>
+      );
+    case "telegram":
+      return <Send className="h-3.5 w-3.5" />;
+    case "youtube":
+      return (
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+          <path d="M21.6 7.2a2.9 2.9 0 00-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 00-2 2A30 30 0 002 12a30 30 0 00.4 4.8 2.9 2.9 0 002 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 002-2A30 30 0 0022 12a30 30 0 00-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z" />
+        </svg>
+      );
+    default:
+      return <Globe className="h-3.5 w-3.5" />;
+  }
+};
+
+export const Footer: React.FC = () => {
+  const [logoError, setLogoError] = useState(false);
+  const [fullLogoError, setFullLogoError] = useState(false);
+
+  return (
+    <footer
+      id="footer"
+      aria-label="Site Footer"
+      className="relative overflow-hidden bg-[#070504] pt-16 sm:pt-20"
+    >
+      {/* Top & Bottom Warm Ambient Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 left-1/3 h-[300px] w-[540px] rounded-full bg-[#B45309]/14 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/2 h-[340px] w-[780px] -translate-x-1/2 rounded-full bg-[#D97706]/24 blur-[120px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Top Row: Brand Logo + Description (Left) & Social Media Tiles (Right) */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col justify-between gap-8 pb-10 md:flex-row md:items-start"
+        >
+          <div className="max-w-sm">
+            <a href="#hero" className="inline-flex items-center">
+              {!logoError ? (
+                <img
+                  src="/images/footer-logo.png"
+                  alt="Inforisen"
+                  onError={() => setLogoError(true)}
+                  className="h-9 w-auto object-contain sm:h-10"
+                />
+              ) : (
+                <span className="text-2xl font-extrabold tracking-tight text-[#A85527]">
+                  Inforisen
+                </span>
+              )}
+            </a>
+
+            <p className="mt-3 text-xs leading-[1.68] text-zinc-400">
+              We are the World&apos;s best and cheapest wholesale SMM Panel
+              services provider. All of our panels are cost-effective and
+              genuine, with no bots or fake content.
+            </p>
+          </div>
+
+          <div className="md:text-left">
+            <p className="text-xs font-semibold text-white">
+              Follow Us On Social Media
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {SOCIAL_ITEMS.map(({ id, label, href, badgeClass }) => (
+                <motion.a
+                  key={id}
+                  href={href}
+                  aria-label={label}
+                  whileHover={{ y: -2, scale: 1.05 }}
+                  className={`flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${badgeClass}`}
+                >
+                  {renderSocialIcon(id)}
+                </motion.a>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Warm Divider Line */}
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#8A461C]/65 to-transparent" />
+
+        {/* Middle 5-Column Directory */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-2 gap-8 py-12 sm:grid-cols-3 lg:grid-cols-5"
+        >
+          {/* Column 1: Address & Email */}
+          <div className="col-span-2 sm:col-span-1">
+            <h3 className="text-xs font-bold text-[#FF6B1A]">Address</h3>
+            <p className="mt-3 text-xs leading-[1.65] text-zinc-300">
+              Daffodil Smart City, Birulia, Savar,
+              <span className="block">Dhaka-1216, Bangladesh</span>
+            </p>
+
+            <h4 className="mt-4 text-xs font-bold text-[#FF6B1A]">Email</h4>
+            <a
+              href="mailto:info@dummy.com"
+              className="mt-1.5 inline-block text-xs text-zinc-300 transition-colors hover:text-white"
+            >
+              info@dummy.com
+            </a>
+          </div>
+
+          {/* Column 2: Quick Links */}
+          <div>
+            <h3 className="text-xs font-bold text-[#FF6B1A]">Quick Links</h3>
+            <ul className="mt-3 space-y-2.5 text-xs text-zinc-300">
+              {QUICK_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className="transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Help */}
+          <div>
+            <h3 className="text-xs font-bold text-[#FF6B1A]">Help</h3>
+            <ul className="mt-3 space-y-2.5 text-xs text-zinc-300">
+              {HELP_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className="transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Our Services */}
+          <div>
+            <h3 className="text-xs font-bold text-[#FF6B1A]">Our Services</h3>
+            <ul className="mt-3 space-y-2.5 text-xs text-zinc-300">
+              {OUR_SERVICES_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className="transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 5: Service Area */}
+          <div>
+            <h3 className="text-xs font-bold text-[#FF6B1A]">Service Area</h3>
+            <ul className="mt-3 space-y-2.5 text-xs text-zinc-300">
+              {SERVICE_AREA_LINKS.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className="transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </motion.div>
+
+        {/* Copyright & Legal Sub-Bar */}
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] py-5 text-[11px] text-zinc-400 sm:flex-row sm:items-center">
+          <p>
+            © Copyright 2026 inforisen | Owned and Operated by IT ORM | Trade
+            License (TRAD/CHTG/001212/2025)
+          </p>
+
+          <div className="flex items-center gap-5 text-zinc-300">
+            <a
+              href="#footer"
+              className="transition-colors hover:text-[#FF6B1A]"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="#footer"
+              className="transition-colors hover:text-[#FF6B1A]"
+            >
+              Terms &amp; Conditions
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Oversized Brand Banner: footer-full-logo-image */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="relative mt-2 w-full overflow-hidden pt-4"
+      >
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          {!fullLogoError ? (
+            <img
+              src="/images/footer-full-logo-image.png"
+              alt="Inforisen"
+              onError={() => setFullLogoError(true)}
+              className="mx-auto max-h-[210px] w-full object-contain object-bottom sm:max-h-[260px]"
+            />
+          ) : (
+            <div className="py-8 text-center text-6xl font-extrabold tracking-tight text-[#8A461C]/50 sm:text-8xl">
+              Inforisen
+            </div>
+          )}
+        </div>
+      </motion.div>
+    </footer>
+  );
+};
