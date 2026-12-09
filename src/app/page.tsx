@@ -1,4 +1,5 @@
 import { AdvantagesSection } from "@/components/sections/AdvantagesSection";
+import { AffiliateSection } from "@/components/sections/AffiliateSection";
 import { FeaturesSection } from "@/components/sections/FeaturesSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
@@ -8,6 +9,7 @@ import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StatsSection } from "@/components/sections/StatsSection";
 import { StorySection } from "@/components/sections/StorySection";
 import { WhoCanBenefitSection } from "@/components/sections/WhoCanBenefitSection";
+import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
 
 export default function HomePage() {
   return (
@@ -23,6 +25,8 @@ export default function HomePage() {
         <StorySection/>
         <AdvantagesSection/>
         <WhoCanBenefitSection/>
+        <AffiliateSection/>
+        <WhyChooseUsSection/>
       </main>
     </div>
   );

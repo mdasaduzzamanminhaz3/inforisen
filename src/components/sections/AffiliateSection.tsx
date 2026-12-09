@@ -1,0 +1,178 @@
+"use client";
+
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Lock } from "lucide-react";
+import { GlowButton } from "@/components/ui/GlowButton";
+
+const HEADER_SPARKLES = [
+  { size: "h-2 w-2", delay: 0 },
+  { size: "h-3 w-3", delay: 0.35 },
+  { size: "h-4 w-4", delay: 0.7 },
+  { size: "h-2.5 w-2.5", delay: 1.05 },
+  { size: "h-2 w-2", delay: 1.4 },
+];
+
+export const AffiliateSection: React.FC = () => {
+  const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
+
+  const handleImgError = (key: string) => {
+    setImgErrors((prev) => ({ ...prev, [key]: true }));
+  };
+
+  return (
+    <section
+      id="affiliate-panel"
+      aria-label="Affiliate and Child Panel Program"
+      className="relative overflow-hidden bg-[#070504] py-20 sm:py-28"
+    >
+      {/* Top-Right Warm Ambient Light Wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-[3%] h-[420px] w-[660px] rotate-12 bg-[radial-gradient(ellipse_at_center,rgba(194,65,12,0.28)_0%,rgba(124,45,18,0.09)_50%,transparent_76%)] blur-2xl"
+      />
+
+      {/* Center Subtle Grid Matching Image */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-14 bottom-14 left-[36%] right-[29%] hidden opacity-30 lg:block bg-[linear-gradient(to_right,rgba(255,255,255,0.11)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.11)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column: Sparkles, Badge, Heading, Copy & CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="text-left lg:col-span-6"
+          >
+            {/* Top Sparkles Row */}
+            <div aria-hidden="true" className="mb-3 flex items-center gap-2">
+              {HEADER_SPARKLES.map((star, idx) => (
+                <motion.svg
+                  key={idx}
+                  viewBox="0 0 24 24"
+                  fill="#D96B27"
+                  animate={{ scale: [0.9, 1.12, 0.9], opacity: [0.5, 1, 0.5] }}
+                  transition={{
+                    duration: 2.8,
+                    repeat: Infinity,
+                    delay: star.delay,
+                    ease: "easeInOut",
+                  }}
+                  className={star.size}
+                >
+                  <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+                </motion.svg>
+              ))}
+            </div>
+
+            {/* Eyebrow Pill */}
+            <span className="inline-block rounded-md border border-white/10 bg-[#181310] px-3 py-1 text-[11px] font-medium text-zinc-300">
+              Affiliate &amp; Child Panel
+            </span>
+
+            {/* Headline */}
+            <h2 className="mt-4 max-w-lg text-2xl font-bold leading-[1.22] tracking-tight text-white sm:text-3xl lg:text-[34px]">
+              Want To Earn Money With{" "}
+              <span className="text-[#FF6B1A]">Affiliate</span>
+              <span className="block text-[#FF6B1A]">
+                &amp; Child Panel In Bangladesh?
+              </span>
+            </h2>
+
+            {/* Description & Limited Offer Line */}
+            <p className="mt-4 max-w-md text-xs leading-[1.68] text-zinc-300 sm:text-[13px]">
+              If you&apos;re interested in partnering with us and starting to
+              earn through our Affiliate or Child Panel program, this is the
+              perfect opportunity for you. We provide high profit margins, a
+              private child panel setup, and a super easy earning system — even
+              if you have no technical skills.
+            </p>
+
+            <p className="mt-3 text-xs font-medium text-zinc-300">
+              Contact Us Now &amp; Start Earning Instantly (Limited Offer).
+            </p>
+
+            {/* Primary CTA */}
+            <div className="mt-6">
+              <GlowButton
+                variant="primary"
+                href="#hero"
+                className="rounded-lg px-4 py-2 text-xs font-semibold"
+              >
+                <Lock className="h-3.5 w-3.5 text-white" />
+                <span>Sign Up for Free</span>
+              </GlowButton>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Exact Visual Layout Matching Screenshot */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="relative flex items-center justify-center lg:col-span-6"
+          >
+            <div className="relative flex h-[340px] w-full max-w-[430px] items-end justify-center sm:h-[370px]">
+              {/* Orange Rounded Rectangle Backdrop */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[54px] left-1/2 h-[255px] w-[235px] -translate-x-[42%] rounded-[24px] bg-gradient-to-b from-[#F58216] via-[#EA650C] to-[#C84B08] shadow-[0_16px_45px_rgba(234,101,12,0.22)] sm:top-[58px] sm:h-[270px] sm:w-[250px]"
+              />
+
+              {/* Center Foreground: affiliate-women */}
+              {!imgErrors["affiliate-women"] ? (
+                <img
+                  src="/images/affiliate-women.png"
+                  alt="Affiliate partner giving thumbs up"
+                  onError={() => handleImgError("affiliate-women")}
+                  className="relative z-10 h-full w-auto max-w-[275px] translate-x-2 object-contain object-bottom drop-shadow-[0_16px_28px_rgba(0,0,0,0.75)]"
+                />
+              ) : (
+                <div className="relative z-10 mb-8 flex h-64 w-52 items-center justify-center rounded-2xl border border-dashed border-white/30 bg-[#19120E] p-4 text-center text-xs text-zinc-300">
+                  Place <code className="text-white">public/images/affiliate-women.png</code>
+                </div>
+              )}
+
+              {/* Top-Right Floating Badge: network-connection */}
+              {!imgErrors["network-connection"] && (
+                <motion.img
+                  src="/images/network-connection.png"
+                  alt="Affiliate network connection"
+                  onError={() => handleImgError("network-connection")}
+                  animate={{ y: [0, -4, 0] }}
+                  transition={{
+                    duration: 3.6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="pointer-events-none absolute top-[22px] right-[18px] z-20 h-[96px] w-[96px] object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.75)] sm:top-[24px] sm:right-[26px] sm:h-[108px] sm:w-[108px]"
+                />
+              )}
+
+              {/* Bottom-Left Overlapping Control Console: operating-device */}
+              {!imgErrors["operating-device"] && (
+                <motion.img
+                  src="/images/operating-device.png"
+                  alt="Child panel control console"
+                  onError={() => handleImgError("operating-device")}
+                  animate={{ y: [0, 4, 0] }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="pointer-events-none absolute bottom-[6px] left-[36px] z-20 h-[108px] w-[108px] object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)] sm:bottom-[8px] sm:left-[52px] sm:h-[118px] sm:w-[118px]"
+                />
+              )}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
