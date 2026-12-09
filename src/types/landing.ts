@@ -127,12 +127,13 @@ export interface CountryPanelItem {
 }
 export interface BlogPostItem {
   id: string;
-  category: string;
+  imageSrc: string;
+  imageAlt: string;
+  badge: string;
   date: string;
   title: string;
   excerpt: string;
-  imageSrc: string;
-  slug: string;
+  content: string;
 }
 export interface FaqItem {
   id: string;

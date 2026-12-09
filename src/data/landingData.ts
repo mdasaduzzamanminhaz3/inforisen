@@ -704,40 +704,47 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Services on the panel start at very low minimums—often from 100 units and starting around $0.01 depending on the service—making it easy to test and scale at your own pace.",
   },
 ];
+
 export const BLOG_POSTS_DATA: BlogPostItem[] = [
   {
-    id: "blog-1",
-    category: "Smm Panel",
+    id: "what-is-smm-panel",
+    imageSrc: "/images/brain.png",
+    imageAlt: "What is SMM Panel illustration",
+    badge: "Smm Panel",
     date: "Sunday, 08 Mar 2026",
     title: "What is SMM Panel? Why SMM Panels are important in 2024?",
     excerpt:
       "In today's digital age, Social Media Marketing (SMM) is a fundamental part of any marketing strategy. A Social Media Marketing panel (SMM Panel) is a...",
-    imageSrc: "/images/blog-1.png",
-    slug: "what-is-smm-panel",
+    content:
+      "In today's digital age, Social Media Marketing (SMM) is a fundamental part of any marketing strategy. A Social Media Marketing panel (SMM Panel) is an online platform where creators, businesses, and resellers can order social growth services like views, followers, likes, and engagement from one unified dashboard with fast turnaround and wholesale pricing.",
   },
   {
-    id: "blog-2",
-    category: "Marketing",
+    id: "tiktok-smm-panel-thailand",
+    imageSrc: "/images/marketing.png",
+    imageAlt: "TikTok SMM Panel Service illustration",
+    badge: "Marketing",
     date: "Sunday, 08 Mar 2026",
-    title: "Buy the Best and Cheapest TikTok SMM Panel Service in Thailand from",
+    title:
+      "Buy the Best and Cheapest TikTok SMM Panel Service in Thailand from",
     excerpt:
       "Welcome to the most complete guide on TikTok SMM Panels! If you want to improve your TikTok presence, gain more followers, likes, views, and comments,...",
-    imageSrc: "/images/blog-2.png",
-    slug: "cheapest-tiktok-smm-panel-thailand",
+    content:
+      "Welcome to the most complete guide on TikTok SMM Panels! If you want to improve your TikTok presence, gain more followers, likes, views, and comments without overspending, choosing a dependable provider with clear delivery speeds, drip-feed options, and responsive support helps keep your campaigns moving smoothly.",
   },
   {
-    id: "blog-3",
-    category: "Smm Panel",
+    id: "facebook-smm-panel-bangladesh",
+    imageSrc: "/images/dimond.png",
+    imageAlt: "Facebook SMM Panel Service Bangladesh illustration",
+    badge: "Smm Panel",
     date: "Sunday, 08 Mar 2026",
     title:
       "Complete Guideline to Buy the Best and Cheapest Facebook SMM Panel Service in Bangladesh",
     excerpt:
       "Are you struggling to make your Facebook posts viral? A Facebook SMM panel might be your secret weapon! Here is the most complete guidance about the F...",
-    imageSrc: "/images/blog-3.png",
-    slug: "facebook-smm-panel-bangladesh",
+    content:
+      "Are you struggling to make your Facebook posts viral? A Facebook SMM panel might be your secret weapon! Here is the most complete guidance about finding reliable services, local payment options like bKash and Nagad, transparent refill rules, and practical steps to support page reach and engagement in Bangladesh.",
   },
 ];
-
 export const PAYSTATION_GATEWAYS: PaymentGatewayItem[] = [
   { id: "ps-visa", name: "VISA", accentColor: "#1A1F71" },
   { id: "ps-mc", name: "Mastercard", accentColor: "#EB001B" },

@@ -1,5 +1,6 @@
 import { AdvantagesSection } from "@/components/sections/AdvantagesSection";
 import { AffiliateSection } from "@/components/sections/AffiliateSection";
+import { BlogSection } from "@/components/sections/BlogSection";
 import { CountryPanelsSection } from "@/components/sections/CountryPanelsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FeaturesSection } from "@/components/sections/FeaturesSection";
@@ -33,6 +34,7 @@ export default function HomePage() {
         <TestimonialsSection/>
         <CountryPanelsSection/>
         <FaqSection/>
+        <BlogSection/>
       </main>
     </div>
   );
