@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
@@ -20,6 +20,25 @@ export const FaqSection: React.FC = () => {
     FAQ_ITEMS[0]?.id ?? null
   );
   const [bgError, setBgError] = useState(false);
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsLight(
+        document.documentElement.getAttribute("data-theme") === "light"
+      );
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const handleToggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -29,7 +48,9 @@ export const FaqSection: React.FC = () => {
     <section
       id="faq"
       aria-label="Most Asked Questions On Our SMM Panel"
-      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className={`relative scroll-mt-24 overflow-hidden py-20 sm:py-28 transition-colors duration-300 ${
+        isLight ? "bg-[#FAF6F1] text-[#181310]" : "bg-[#070504] text-white"
+      }`}
     >
       {/* Background Image: most-ask-bg */}
       {!bgError && (
@@ -43,10 +64,21 @@ export const FaqSection: React.FC = () => {
             fill
             sizes="100vw"
             onError={() => setBgError(true)}
-            className="object-cover object-center opacity-75"
+            className={`object-cover object-center ${
+              isLight ? "opacity-20" : "opacity-75"
+            }`}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070504]/80 via-[#070504]/45 to-[#070504]/55" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070504]/65 via-transparent to-[#070504]/75" />
+          {isLight ? (
+            <>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#FAF6F1]/92 via-[#FAF6F1]/78 to-[#FAF6F1]/88" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6F1]/85 via-transparent to-[#FAF6F1]/90" />
+            </>
+          ) : (
+            <>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#070504]/80 via-[#070504]/45 to-[#070504]/55" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#070504]/65 via-transparent to-[#070504]/75" />
+            </>
+          )}
         </div>
       )}
 
@@ -65,7 +97,7 @@ export const FaqSection: React.FC = () => {
                 <motion.svg
                   key={idx}
                   viewBox="0 0 24 24"
-                  fill="#D96B27"
+                  fill={isLight ? "#EA580C" : "#D96B27"}
                   animate={{ scale: [0.9, 1.12, 0.9], opacity: [0.5, 1, 0.5] }}
                   transition={{
                     duration: 2.8,
@@ -80,16 +112,32 @@ export const FaqSection: React.FC = () => {
               ))}
             </div>
 
-            <span className="inline-block rounded-md border border-white/10 bg-[#181310]/90 px-3 py-1 text-[11px] font-medium text-zinc-300">
+            <span
+              className={`inline-block rounded-md border px-3 py-1 text-[11px] font-medium ${
+                isLight
+                  ? "border-[#E6C9B3] bg-white text-[#4A3F37] shadow-2xs"
+                  : "border-white/10 bg-[#181310]/90 text-zinc-300"
+              }`}
+            >
               Frequently Asked Question
             </span>
 
-            <h2 className="mt-4 text-2xl font-bold leading-[1.22] tracking-tight text-white sm:text-3xl lg:text-[34px]">
-              <span className="text-[#FF6B1A]">Most Asked Questions</span>
+            <h2
+              className={`mt-4 text-2xl font-bold leading-[1.22] tracking-tight sm:text-3xl lg:text-[34px] ${
+                isLight ? "text-[#181310]" : "text-white"
+              }`}
+            >
+              <span className={isLight ? "text-[#E05309]" : "text-[#FF6B1A]"}>
+                Most Asked Questions
+              </span>
               <span className="block">On Our SMM Panel</span>
             </h2>
 
-            <p className="mt-3.5 max-w-xs text-xs leading-[1.68] text-zinc-300 sm:text-[13px]">
+            <p
+              className={`mt-3.5 max-w-xs text-xs leading-[1.68] sm:text-[13px] ${
+                isLight ? "text-[#4A3F37]" : "text-zinc-300"
+              }`}
+            >
               See our replies to some of the most asked questions about SMM
               panels.
             </p>
@@ -98,7 +146,7 @@ export const FaqSection: React.FC = () => {
               <GlowButton
                 variant="primary"
                 href="#hero"
-                className="rounded-lg px-4 py-2 text-xs font-semibold"
+                className="rounded-lg px-4 py-2 text-xs font-semibold text-white"
               >
                 <span>Contact Us</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -123,8 +171,10 @@ export const FaqSection: React.FC = () => {
                   key={item.id}
                   className={`overflow-hidden transition-all duration-300 ${
                     isOpen
-                      ? "rounded-xl bg-[#D95B16] text-white shadow-[0_14px_34px_rgba(217,91,22,0.3)]"
-                      : "border-b border-white/[0.09] bg-transparent hover:border-[#FF6B1A]/35"
+                      ? "rounded-xl bg-[#D95B16] text-white shadow-[0_14px_34px_rgba(217,91,22,0.28)]"
+                      : isLight
+                        ? "border-b border-[#E2C2AA] bg-transparent hover:border-[#FF6B1A]/60"
+                        : "border-b border-white/[0.09] bg-transparent hover:border-[#FF6B1A]/35"
                   }`}
                 >
                   <button
@@ -138,7 +188,11 @@ export const FaqSection: React.FC = () => {
                   >
                     <span
                       className={`text-sm font-bold tracking-tight sm:text-[15px] ${
-                        isOpen ? "text-white" : "text-white/95"
+                        isOpen
+                          ? "text-white"
+                          : isLight
+                            ? "text-[#181310]"
+                            : "text-white/95"
                       }`}
                     >
                       {item.question}

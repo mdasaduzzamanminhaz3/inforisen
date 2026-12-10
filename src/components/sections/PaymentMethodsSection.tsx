@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -94,6 +94,25 @@ const TOP_SPARKLES = [
 export const PaymentMethodsSection: React.FC = () => {
   const [bgError, setBgError] = useState(false);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsLight(
+        document.documentElement.getAttribute("data-theme") === "light"
+      );
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const handleImgError = (id: string) => {
     setImgErrors((prev) => ({ ...prev, [id]: true }));
@@ -103,7 +122,9 @@ export const PaymentMethodsSection: React.FC = () => {
     <section
       id="payment-methods"
       aria-label="Payment Methods"
-      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-16 sm:py-24"
+      className={`relative scroll-mt-24 overflow-hidden py-16 sm:py-24 transition-colors duration-300 ${
+        isLight ? "bg-[#FAF6F1] text-[#181310]" : "bg-[#070504] text-white"
+      }`}
     >
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Top Sparkles + Header Copy + CTA */}
@@ -122,7 +143,7 @@ export const PaymentMethodsSection: React.FC = () => {
               <motion.svg
                 key={idx}
                 viewBox="0 0 24 24"
-                fill="#D96B27"
+                fill={isLight ? "#EA580C" : "#D96B27"}
                 animate={{ scale: [0.9, 1.12, 0.9], opacity: [0.5, 1, 0.5] }}
                 transition={{
                   duration: 2.8,
@@ -137,25 +158,47 @@ export const PaymentMethodsSection: React.FC = () => {
             ))}
           </div>
 
-          <span className="inline-block rounded-md border border-white/10 bg-[#181310] px-3 py-1 text-[11px] font-medium text-zinc-300">
+          <span
+            className={`inline-block rounded-md border px-3 py-1 text-[11px] font-medium ${
+              isLight
+                ? "border-[#E6C9B3] bg-white text-[#4A3F37] shadow-2xs"
+                : "border-white/10 bg-[#181310] text-zinc-300"
+            }`}
+          >
             Payment Methods
           </span>
 
-          <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#FF6B1A] sm:text-3xl lg:text-[34px]">
+          <h2
+            className={`mt-4 text-2xl font-bold tracking-tight sm:text-3xl lg:text-[34px] ${
+              isLight ? "text-[#E05309]" : "text-[#FF6B1A]"
+            }`}
+          >
             10+ Payment Methods Available
           </h2>
 
-          <p className="mt-1.5 text-lg font-bold tracking-tight text-white sm:text-2xl">
+          <p
+            className={`mt-1.5 text-lg font-bold tracking-tight sm:text-2xl ${
+              isLight ? "text-[#181310]" : "text-white"
+            }`}
+          >
             For International User and Local Users
           </p>
 
-          <p className="mx-auto mt-3 max-w-xl text-[11.5px] leading-relaxed text-zinc-300 sm:text-xs">
+          <p
+            className={`mx-auto mt-3 max-w-xl text-[11.5px] leading-relaxed sm:text-xs ${
+              isLight ? "text-[#4A3F37]" : "text-zinc-300"
+            }`}
+          >
             Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket,
             Upay, OK Wallet, Tap, Islamic Wallet, CellFin, MTB, CityTouch,
             Dmoney, MCash, DBL Nexus, and MeghnaPay — all accepted.
           </p>
 
-          <p className="mt-2 text-[11px] font-medium text-zinc-400">
+          <p
+            className={`mt-2 text-[11px] font-medium ${
+              isLight ? "text-[#6B5D52]" : "text-zinc-400"
+            }`}
+          >
             Every transaction is verified through Pay Station and EPS gateways.
           </p>
 
@@ -163,7 +206,7 @@ export const PaymentMethodsSection: React.FC = () => {
             <GlowButton
               variant="primary"
               href="#home"
-              className="rounded-lg px-4 py-2 text-xs font-semibold"
+              className="rounded-lg px-4 py-2 text-xs font-semibold text-white"
             >
               <span>Create An Account</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -171,7 +214,7 @@ export const PaymentMethodsSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Orbital Payment Badges Stage (Aspect-matched to payment-bg-image) */}
+        {/* Orbital Payment Badges Stage */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -187,20 +230,26 @@ export const PaymentMethodsSection: React.FC = () => {
               fill
               sizes="(max-width: 920px) 100vw, 920px"
               onError={() => setBgError(true)}
-              className="pointer-events-none object-contain object-center"
+              className={`pointer-events-none object-contain object-center ${
+                isLight ? "opacity-45 invert" : "opacity-100"
+              }`}
             />
           )}
 
-          {/* Orbit Connector White Dots */}
+          {/* Orbit Connector Dots */}
           {ORBIT_DOTS.map((dotClass, idx) => (
             <span
               key={idx}
               aria-hidden="true"
-              className={`pointer-events-none absolute z-10 h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.85)] sm:h-2 sm:w-2 ${dotClass}`}
+              className={`pointer-events-none absolute z-10 h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2 ${
+                isLight
+                  ? "bg-[#E05309] shadow-[0_0_6px_rgba(224,83,9,0.5)]"
+                  : "bg-white shadow-[0_0_6px_rgba(255,255,255,0.85)]"
+              } ${dotClass}`}
             />
           ))}
 
-          {/* Full-Round White/Gray Badges */}
+          {/* Full-Round Badges */}
           {PAYMENT_ORBIT_ITEMS.map((item) => {
             const hasError = imgErrors[item.id];
             return (
@@ -215,7 +264,11 @@ export const PaymentMethodsSection: React.FC = () => {
                 }}
                 whileHover={{ scale: 1.06 }}
                 title={item.label}
-                className={`group absolute z-20 flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-b from-[#FFFFFF] via-[#F3F4F6] to-[#E5E7EB] p-1.5 shadow-[0_0_16px_rgba(255,255,255,0.35),0_6px_16px_rgba(0,0,0,0.75)] sm:h-12 sm:w-12 sm:p-2 md:h-14 md:w-14 ${item.positionClass}`}
+                className={`group absolute z-20 flex h-9 w-9 items-center justify-center overflow-hidden rounded-full p-1.5 sm:h-12 sm:w-12 sm:p-2 md:h-14 md:w-14 ${
+                  isLight
+                    ? "border border-[#E6C9B3] bg-gradient-to-b from-[#FFFFFF] via-[#FAF6F1] to-[#F3EAE0] shadow-[0_6px_18px_rgba(24,19,16,0.12)]"
+                    : "bg-gradient-to-b from-[#FFFFFF] via-[#F3F4F6] to-[#E5E7EB] shadow-[0_0_16px_rgba(255,255,255,0.35),0_6px_16px_rgba(0,0,0,0.75)]"
+                } ${item.positionClass}`}
               >
                 {!hasError ? (
                   <Image

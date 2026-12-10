@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Lock } from "lucide-react";
@@ -18,6 +18,25 @@ const HEADER_SPARKLES = [
 
 export const AffiliateSection: React.FC = () => {
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsLight(
+        document.documentElement.getAttribute("data-theme") === "light"
+      );
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const handleImgError = (key: string) => {
     setImgErrors((prev) => ({ ...prev, [key]: true }));
@@ -27,18 +46,31 @@ export const AffiliateSection: React.FC = () => {
     <section
       id="affiliate-panel"
       aria-label="Affiliate and Child Panel Program"
-      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className={`relative scroll-mt-24 overflow-hidden py-20 sm:py-28 transition-colors duration-300 ${
+        isLight ? "bg-[#FAF6F1] text-[#181310]" : "bg-[#070504] text-white"
+      }`}
     >
       {/* Top-Right Warm Ambient Light Wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[3%] h-[420px] w-[660px] rotate-12 bg-[radial-gradient(ellipse_at_center,rgba(194,65,12,0.28)_0%,rgba(124,45,18,0.09)_50%,transparent_76%)] blur-2xl"
-      />
+      {!isLight ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-[3%] h-[420px] w-[660px] rotate-12 bg-[radial-gradient(ellipse_at_center,rgba(194,65,12,0.28)_0%,rgba(124,45,18,0.09)_50%,transparent_76%)] blur-2xl"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 right-[5%] h-[380px] w-[600px] rotate-12 bg-[radial-gradient(ellipse_at_center,rgba(255,107,26,0.14)_0%,rgba(234,88,12,0.04)_55%,transparent_76%)] blur-2xl"
+        />
+      )}
 
-      {/* Center Subtle Grid Matching Image */}
+      {/* Center Subtle Grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-14 bottom-14 left-[36%] right-[29%] hidden opacity-30 lg:block bg-[linear-gradient(to_right,rgba(255,255,255,0.11)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.11)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
+        className={`pointer-events-none absolute top-14 bottom-14 left-[36%] right-[29%] hidden lg:block [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)] ${
+          isLight
+            ? "opacity-45 bg-[linear-gradient(to_right,rgba(24,19,16,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(24,19,16,0.08)_1px,transparent_1px)]"
+            : "opacity-30 bg-[linear-gradient(to_right,rgba(255,255,255,0.11)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.11)_1px,transparent_1px)]"
+        }`}
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -57,7 +89,7 @@ export const AffiliateSection: React.FC = () => {
                 <motion.svg
                   key={idx}
                   viewBox="0 0 24 24"
-                  fill="#D96B27"
+                  fill={isLight ? "#EA580C" : "#D96B27"}
                   animate={{ scale: [0.9, 1.12, 0.9], opacity: [0.5, 1, 0.5] }}
                   transition={{
                     duration: 2.8,
@@ -73,21 +105,41 @@ export const AffiliateSection: React.FC = () => {
             </div>
 
             {/* Eyebrow Pill */}
-            <span className="inline-block rounded-md border border-white/10 bg-[#181310] px-3 py-1 text-[11px] font-medium text-zinc-300">
+            <span
+              className={`inline-block rounded-md border px-3 py-1 text-[11px] font-medium ${
+                isLight
+                  ? "border-[#E6C9B3] bg-white text-[#4A3F37] shadow-2xs"
+                  : "border-white/10 bg-[#181310] text-zinc-300"
+              }`}
+            >
               Affiliate &amp; Child Panel
             </span>
 
             {/* Headline */}
-            <h2 className="mt-4 max-w-lg text-2xl font-bold leading-[1.22] tracking-tight text-white sm:text-3xl lg:text-[34px]">
+            <h2
+              className={`mt-4 max-w-lg text-2xl font-bold leading-[1.22] tracking-tight sm:text-3xl lg:text-[34px] ${
+                isLight ? "text-[#181310]" : "text-white"
+              }`}
+            >
               Want To Earn Money With{" "}
-              <span className="text-[#FF6B1A]">Affiliate</span>
-              <span className="block text-[#FF6B1A]">
+              <span className={isLight ? "text-[#E05309]" : "text-[#FF6B1A]"}>
+                Affiliate
+              </span>
+              <span
+                className={`block ${
+                  isLight ? "text-[#E05309]" : "text-[#FF6B1A]"
+                }`}
+              >
                 &amp; Child Panel In Bangladesh?
               </span>
             </h2>
 
             {/* Description & Limited Offer Line */}
-            <p className="mt-4 max-w-md text-xs leading-[1.68] text-zinc-300 sm:text-[13px]">
+            <p
+              className={`mt-4 max-w-md text-xs leading-[1.68] sm:text-[13px] ${
+                isLight ? "text-[#4A3F37]" : "text-zinc-300"
+              }`}
+            >
               If you&apos;re interested in partnering with us and starting to
               earn through our Affiliate or Child Panel program, this is the
               perfect opportunity for you. We provide high profit margins, a
@@ -95,7 +147,11 @@ export const AffiliateSection: React.FC = () => {
               if you have no technical skills.
             </p>
 
-            <p className="mt-3 text-xs font-medium text-zinc-300">
+            <p
+              className={`mt-3 text-xs font-medium ${
+                isLight ? "text-[#2C241E]" : "text-zinc-300"
+              }`}
+            >
               Contact Us Now &amp; Start Earning Instantly (Limited Offer).
             </p>
 
@@ -104,7 +160,7 @@ export const AffiliateSection: React.FC = () => {
               <GlowButton
                 variant="primary"
                 href="#hero"
-                className="rounded-lg px-4 py-2 text-xs font-semibold"
+                className="rounded-lg px-4 py-2 text-xs font-semibold text-white"
               >
                 <Lock className="h-3.5 w-3.5 text-white" />
                 <span>Sign Up for Free</span>
@@ -112,7 +168,7 @@ export const AffiliateSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Exact Visual Layout Matching Screenshot */}
+          {/* Right Column: Visual Composition */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -124,7 +180,11 @@ export const AffiliateSection: React.FC = () => {
               {/* Orange Rounded Rectangle Backdrop */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-[54px] left-1/2 h-[255px] w-[235px] -translate-x-[42%] rounded-[24px] bg-gradient-to-b from-[#F58216] via-[#EA650C] to-[#C84B08] shadow-[0_16px_45px_rgba(234,101,12,0.22)] sm:top-[58px] sm:h-[270px] sm:w-[250px]"
+                className={`pointer-events-none absolute top-[54px] left-1/2 h-[255px] w-[235px] -translate-x-[42%] rounded-[24px] bg-gradient-to-b from-[#F58216] via-[#EA650C] to-[#C84B08] sm:top-[58px] sm:h-[270px] sm:w-[250px] ${
+                  isLight
+                    ? "shadow-[0_18px_40px_rgba(234,101,12,0.28)]"
+                    : "shadow-[0_16px_45px_rgba(234,101,12,0.22)]"
+                }`}
               />
 
               {/* Center Foreground: affiliate-women */}
@@ -136,12 +196,22 @@ export const AffiliateSection: React.FC = () => {
                   height={370}
                   sizes="(max-width: 640px) 240px, 275px"
                   onError={() => handleImgError("affiliate-women")}
-                  className="relative z-10 h-full w-auto max-w-[275px] translate-x-2 object-contain object-bottom drop-shadow-[0_16px_28px_rgba(0,0,0,0.75)]"
+                  className={`relative z-10 h-full w-auto max-w-[275px] translate-x-2 object-contain object-bottom ${
+                    isLight
+                      ? "drop-shadow-[0_14px_22px_rgba(24,19,16,0.28)]"
+                      : "drop-shadow-[0_16px_28px_rgba(0,0,0,0.75)]"
+                  }`}
                 />
               ) : (
-                <div className="relative z-10 mb-8 flex h-64 w-52 items-center justify-center rounded-2xl border border-dashed border-white/30 bg-[#19120E] p-4 text-center text-xs text-zinc-300">
+                <div
+                  className={`relative z-10 mb-8 flex h-64 w-52 items-center justify-center rounded-2xl border border-dashed p-4 text-center text-xs ${
+                    isLight
+                      ? "border-[#E05309]/40 bg-white text-[#4A3F37]"
+                      : "border-white/30 bg-[#19120E] text-zinc-300"
+                  }`}
+                >
                   Place{" "}
-                  <code className="text-white">
+                  <code className={isLight ? "text-[#181310]" : "text-white"}>
                     public/images/affiliate-women.png
                   </code>
                 </div>
@@ -162,7 +232,11 @@ export const AffiliateSection: React.FC = () => {
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="pointer-events-none absolute top-[20px] right-[12px] z-20 h-[88px] w-[88px] object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.75)] sm:top-[24px] sm:right-[26px] sm:h-[108px] sm:w-[108px]"
+                  className={`pointer-events-none absolute top-[20px] right-[12px] z-20 h-[88px] w-[88px] object-contain sm:top-[24px] sm:right-[26px] sm:h-[108px] sm:w-[108px] ${
+                    isLight
+                      ? "drop-shadow-[0_10px_18px_rgba(24,19,16,0.22)]"
+                      : "drop-shadow-[0_12px_20px_rgba(0,0,0,0.75)]"
+                  }`}
                 />
               )}
 
@@ -181,7 +255,11 @@ export const AffiliateSection: React.FC = () => {
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="pointer-events-none absolute bottom-[6px] left-[16px] z-20 h-[96px] w-[96px] object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)] sm:bottom-[8px] sm:left-[52px] sm:h-[118px] sm:w-[118px]"
+                  className={`pointer-events-none absolute bottom-[6px] left-[16px] z-20 h-[96px] w-[96px] object-contain sm:bottom-[8px] sm:left-[52px] sm:h-[118px] sm:w-[118px] ${
+                    isLight
+                      ? "drop-shadow-[0_12px_20px_rgba(24,19,16,0.24)]"
+                      : "drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]"
+                  }`}
                 />
               )}
             </div>

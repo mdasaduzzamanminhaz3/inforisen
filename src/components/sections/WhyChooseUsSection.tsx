@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
@@ -68,6 +68,25 @@ const SUNBURST_RAYS = [
 
 export const WhyChooseUsSection: React.FC = () => {
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsLight(
+        document.documentElement.getAttribute("data-theme") === "light"
+      );
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const handleImgError = (id: string) => {
     setImgErrors((prev) => ({ ...prev, [id]: true }));
@@ -77,20 +96,30 @@ export const WhyChooseUsSection: React.FC = () => {
     <section
       id="why-choose-us"
       aria-label="Why Users Choose Us"
-      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className={`relative scroll-mt-24 overflow-hidden py-20 sm:py-28 transition-colors duration-300 ${
+        isLight ? "bg-[#FAF6F1] text-[#181310]" : "bg-[#070504] text-white"
+      }`}
     >
-      {/* Warm Sunburst / Radial Glow Backdrop Matching Screenshot */}
+      {/* Warm Sunburst / Radial Glow Backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -top-24 left-1/2 h-[420px] w-[960px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(217,107,39,0.28)_0%,rgba(146,64,14,0.12)_48%,transparent_75%)] blur-2xl" />
+        <div
+          className={`absolute -top-24 left-1/2 h-[420px] w-[960px] -translate-x-1/2 rounded-full blur-2xl ${
+            isLight
+              ? "bg-[radial-gradient(ellipse_at_center,rgba(255,107,26,0.16)_0%,rgba(234,88,12,0.06)_48%,transparent_75%)]"
+              : "bg-[radial-gradient(ellipse_at_center,rgba(217,107,39,0.28)_0%,rgba(146,64,14,0.12)_48%,transparent_75%)]"
+          }`}
+        />
 
         {SUNBURST_RAYS.map((ray, idx) => (
           <div
             key={idx}
             style={{ transform: `translateX(-50%) rotate(${ray.angle})` }}
-            className={`absolute -top-28 left-1/2 h-[640px] origin-top ${ray.width} ${ray.opacity} bg-gradient-to-b from-[#F59E0B]/30 via-[#EA580C]/15 to-transparent blur-xl`}
+            className={`absolute -top-28 left-1/2 h-[640px] origin-top ${ray.width} ${
+              isLight ? "opacity-15" : ray.opacity
+            } bg-gradient-to-b from-[#F59E0B]/30 via-[#EA580C]/15 to-transparent blur-xl`}
           />
         ))}
       </div>
@@ -112,7 +141,7 @@ export const WhyChooseUsSection: React.FC = () => {
               <motion.svg
                 key={idx}
                 viewBox="0 0 24 24"
-                fill="#D96B27"
+                fill={isLight ? "#EA580C" : "#D96B27"}
                 animate={{ scale: [0.9, 1.12, 0.9], opacity: [0.5, 1, 0.5] }}
                 transition={{
                   duration: 2.8,
@@ -127,11 +156,21 @@ export const WhyChooseUsSection: React.FC = () => {
             ))}
           </div>
 
-          <span className="inline-block rounded-md border border-white/10 bg-[#181310]/90 px-3 py-1 text-[11px] font-medium text-zinc-300">
+          <span
+            className={`inline-block rounded-md border px-3 py-1 text-[11px] font-medium ${
+              isLight
+                ? "border-[#E6C9B3] bg-white/95 text-[#4A3F37] shadow-2xs"
+                : "border-white/10 bg-[#181310]/90 text-zinc-300"
+            }`}
+          >
             Why Choose Us
           </span>
 
-          <h2 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[34px]">
+          <h2
+            className={`mt-4 text-2xl font-bold tracking-tight sm:text-3xl lg:text-[34px] ${
+              isLight ? "text-[#181310]" : "text-white"
+            }`}
+          >
             Why Users Choose Us?
           </h2>
         </motion.div>
@@ -154,7 +193,11 @@ export const WhyChooseUsSection: React.FC = () => {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={{ y: -3 }}
-                className="group relative flex min-h-[168px] flex-col items-center justify-center rounded-xl border border-white/[0.14] bg-gradient-to-b from-[#17120F]/80 via-[#100C0A]/75 to-[#0B0807]/85 px-6 py-8 backdrop-blur-sm transition-all duration-300 hover:border-[#FF6B1A]/55 sm:min-h-[185px]"
+                className={`group relative flex min-h-[168px] flex-col items-center justify-center rounded-xl border px-6 py-8 backdrop-blur-sm transition-all duration-300 sm:min-h-[185px] ${
+                  isLight
+                    ? "border-[#E6C9B3] bg-white/95 shadow-[0_12px_30px_rgba(24,19,16,0.06)] hover:border-[#FF6B1A]"
+                    : "border-white/[0.14] bg-gradient-to-b from-[#17120F]/80 via-[#100C0A]/75 to-[#0B0807]/85 hover:border-[#FF6B1A]/55"
+                }`}
               >
                 {/* Platform Logo Image */}
                 <div className="flex min-h-[44px] items-center justify-center">
@@ -166,10 +209,18 @@ export const WhyChooseUsSection: React.FC = () => {
                       height={platform.height}
                       sizes={platform.sizes}
                       onError={() => handleImgError(platform.id)}
-                      className={platform.logoClass}
+                      className={`${platform.logoClass} ${
+                        isLight && platform.id !== "google"
+                          ? "brightness-0 opacity-85"
+                          : ""
+                      }`}
                     />
                   ) : (
-                    <span className="text-2xl font-bold tracking-tight text-white">
+                    <span
+                      className={`text-2xl font-bold tracking-tight ${
+                        isLight ? "text-[#181310]" : "text-white"
+                      }`}
+                    >
                       {platform.name}
                     </span>
                   )}
@@ -183,7 +234,11 @@ export const WhyChooseUsSection: React.FC = () => {
                   {Array.from({ length: starCount }).map((_, starIdx) => (
                     <Star
                       key={starIdx}
-                      className="h-4 w-4 fill-[#F97316] text-[#F97316] sm:h-[18px] sm:w-[18px]"
+                      className={`h-4 w-4 sm:h-[18px] sm:w-[18px] ${
+                        isLight
+                          ? "fill-[#E05309] text-[#E05309]"
+                          : "fill-[#F97316] text-[#F97316]"
+                      }`}
                       aria-hidden="true"
                     />
                   ))}

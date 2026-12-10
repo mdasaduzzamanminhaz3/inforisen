@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
@@ -20,32 +20,39 @@ const FEATURE_ICON_MAP: Record<
   FeatureIconKey,
   {
     Icon: React.FC<{ className?: string }>;
-    tileClass: string;
+    darkTileClass: string;
+    lightTileClass: string;
   }
 > = {
   api: {
     Icon: FcSettings,
-    tileClass: "border-[#8A481E]/60 bg-[#231914]",
+    darkTileClass: "border-[#8A481E]/60 bg-[#231914]",
+    lightTileClass: "border-[#E6C9B3] bg-[#FAF6F1]",
   },
   massOrder: {
     Icon: FcList,
-    tileClass: "border-white/15 bg-[#2A2624]",
+    darkTileClass: "border-white/15 bg-[#2A2624]",
+    lightTileClass: "border-[#E6C9B3] bg-[#F5EDE4]",
   },
   dripFeed: {
     Icon: FcClock,
-    tileClass: "border-[#8A481E]/55 bg-[#241B15]",
+    darkTileClass: "border-[#8A481E]/55 bg-[#241B15]",
+    lightTileClass: "border-[#E6C9B3] bg-[#FAF6F1]",
   },
   instant: {
     Icon: FcFlashOn,
-    tileClass: "border-[#8A481E]/60 bg-[#231914]",
+    darkTileClass: "border-[#8A481E]/60 bg-[#231914]",
+    lightTileClass: "border-[#E6C9B3] bg-[#FAF6F1]",
   },
   refill: {
     Icon: FcRefresh,
-    tileClass: "border-white/15 bg-[#2A2624]",
+    darkTileClass: "border-white/15 bg-[#2A2624]",
+    lightTileClass: "border-[#E6C9B3] bg-[#F5EDE4]",
   },
   support: {
     Icon: FcApproval,
-    tileClass: "border-[#8A481E]/55 bg-[#241B15]",
+    darkTileClass: "border-[#8A481E]/55 bg-[#241B15]",
+    lightTileClass: "border-[#E6C9B3] bg-[#FAF6F1]",
   },
 };
 
@@ -65,6 +72,25 @@ export const FeaturesSection: React.FC = () => {
     Math.ceil(PANEL_FEATURES.length / CARDS_PER_PAGE)
   );
   const [activePage, setActivePage] = useState(0);
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsLight(
+        document.documentElement.getAttribute("data-theme") === "light"
+      );
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const visibleFeatures = PANEL_FEATURES.slice(
     activePage * CARDS_PER_PAGE,
@@ -83,17 +109,28 @@ export const FeaturesSection: React.FC = () => {
     <section
       id="features"
       aria-label="Key Features of Our SMM Panel"
-      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-16 sm:py-24"
+      className={`relative scroll-mt-24 overflow-hidden py-16 sm:py-24 transition-colors duration-300 ${
+        isLight ? "bg-[#FAF6F1] text-[#181310]" : "bg-[#070504] text-white"
+      }`}
     >
-      {/* Warm Ambient Side Glows Matching Screenshot */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -left-24 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[#B45309]/25 blur-[130px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-24 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[#B45309]/25 blur-[130px]"
-      />
+      {/* Warm Ambient Side Glows */}
+      {!isLight ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 -left-24 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[#B45309]/25 blur-[130px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 -right-24 h-[380px] w-[380px] -translate-y-1/2 rounded-full bg-[#B45309]/25 blur-[130px]"
+          />
+        </>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-24 left-1/2 h-[300px] w-[620px] -translate-x-1/2 rounded-full bg-[#FF6B1A]/10 blur-[125px]"
+        />
+      )}
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Top Sparkles + Badge + Title + Subtitle */}
@@ -112,7 +149,7 @@ export const FeaturesSection: React.FC = () => {
               <motion.svg
                 key={idx}
                 viewBox="0 0 24 24"
-                fill="#D96B27"
+                fill={isLight ? "#EA580C" : "#D96B27"}
                 animate={{ scale: [0.9, 1.12, 0.9], opacity: [0.5, 1, 0.5] }}
                 transition={{
                   duration: 2.8,
@@ -127,16 +164,32 @@ export const FeaturesSection: React.FC = () => {
             ))}
           </div>
 
-          <span className="inline-block rounded-md border border-white/10 bg-[#181310] px-3 py-1 text-[11px] font-medium text-zinc-300">
+          <span
+            className={`inline-block rounded-md border px-3 py-1 text-[11px] font-medium ${
+              isLight
+                ? "border-[#E6C9B3] bg-white text-[#4A3F37] shadow-2xs"
+                : "border-white/10 bg-[#181310] text-zinc-300"
+            }`}
+          >
             Key Features
           </span>
 
-          <h2 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[34px]">
+          <h2
+            className={`mt-4 text-2xl font-bold tracking-tight sm:text-3xl lg:text-[34px] ${
+              isLight ? "text-[#181310]" : "text-white"
+            }`}
+          >
             Key Features of{" "}
-            <span className="text-[#FF6B1A]">Our SMM Panel</span>
+            <span className={isLight ? "text-[#E05309]" : "text-[#FF6B1A]"}>
+              Our SMM Panel
+            </span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+          <p
+            className={`mx-auto mt-3 max-w-xl text-xs leading-relaxed sm:text-[13px] ${
+              isLight ? "text-[#4A3F37]" : "text-zinc-300"
+            }`}
+          >
             From API integration to drip-feed control, every feature in our SMM
             panel is built to give resellers, creators, and agencies full
             control over how their orders run.
@@ -172,26 +225,40 @@ export const FeaturesSection: React.FC = () => {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   whileHover={{ y: -3 }}
-                  className={`group relative flex min-h-[295px] flex-col rounded-2xl bg-[#181412] p-6 sm:p-7 transition-all duration-300 ${
-                    isHighlighted
-                      ? "border border-[#9A4E22] shadow-[0_0_24px_rgba(217,107,39,0.12)]"
-                      : "border border-white/[0.08] hover:border-[#9A4E22]/70"
+                  className={`group relative flex min-h-[295px] flex-col rounded-2xl p-6 sm:p-7 transition-all duration-300 ${
+                    isLight
+                      ? isHighlighted
+                        ? "border border-[#FF6B1A]/75 bg-white shadow-[0_14px_30px_rgba(234,88,12,0.11)]"
+                        : "border border-[#E6C9B3] bg-white shadow-[0_10px_24px_rgba(24,19,16,0.05)] hover:border-[#FF6B1A]/65"
+                      : isHighlighted
+                        ? "border border-[#9A4E22] bg-[#181412] shadow-[0_0_24px_rgba(217,107,39,0.12)]"
+                        : "border border-white/[0.08] bg-[#181412] hover:border-[#9A4E22]/70"
                   }`}
                 >
                   {/* Top-Left Icon Tile */}
                   <div
-                    className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${iconConfig.tileClass}`}
+                    className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${
+                      isLight ? iconConfig.lightTileClass : iconConfig.darkTileClass
+                    }`}
                   >
                     <IconComponent className="h-6 w-6" />
                   </div>
 
                   {/* Feature Title */}
-                  <h3 className="text-base font-bold tracking-tight text-[#FF6B1A]">
+                  <h3
+                    className={`text-base font-bold tracking-tight ${
+                      isLight ? "text-[#D94E07]" : "text-[#FF6B1A]"
+                    }`}
+                  >
                     {feature.title}
                   </h3>
 
                   {/* Feature Description */}
-                  <p className="mt-2.5 text-xs leading-[1.68] text-zinc-300">
+                  <p
+                    className={`mt-2.5 text-xs leading-[1.68] ${
+                      isLight ? "text-[#4A3F37]" : "text-zinc-300"
+                    }`}
+                  >
                     {feature.description}
                   </p>
                 </motion.div>
@@ -206,7 +273,11 @@ export const FeaturesSection: React.FC = () => {
             type="button"
             onClick={handlePrev}
             aria-label="Previous features"
-            className="flex h-6 w-6 items-center justify-center rounded text-zinc-400 transition-colors hover:text-white cursor-pointer"
+            className={`flex h-6 w-6 items-center justify-center rounded transition-colors cursor-pointer ${
+              isLight
+                ? "text-[#6B5D52] hover:text-[#181310]"
+                : "text-zinc-400 hover:text-white"
+            }`}
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -224,7 +295,9 @@ export const FeaturesSection: React.FC = () => {
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     isCurrent
                       ? "w-5 bg-[#FF6B1A]"
-                      : "w-2 bg-zinc-600 hover:bg-zinc-400"
+                      : isLight
+                        ? "w-2 bg-[#D6BEAA] hover:bg-[#A68E7B]"
+                        : "w-2 bg-zinc-600 hover:bg-zinc-400"
                   }`}
                 />
               );
@@ -235,7 +308,11 @@ export const FeaturesSection: React.FC = () => {
             type="button"
             onClick={handleNext}
             aria-label="Next features"
-            className="flex h-6 w-6 items-center justify-center rounded text-zinc-400 transition-colors hover:text-white cursor-pointer"
+            className={`flex h-6 w-6 items-center justify-center rounded transition-colors cursor-pointer ${
+              isLight
+                ? "text-[#6B5D52] hover:text-[#181310]"
+                : "text-zinc-400 hover:text-white"
+            }`}
           >
             <ChevronRight className="h-4 w-4" />
           </button>

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { GlowButtonProps } from "@/data/landingData";
 
@@ -13,13 +13,35 @@ export const GlowButton: React.FC<GlowButtonProps> = ({
   type = "button",
   ...rest
 }) => {
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsLight(
+        document.documentElement.getAttribute("data-theme") === "light"
+      );
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   const baseClasses =
     "relative inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 select-none overflow-hidden cursor-pointer";
 
   const variantClasses =
     variant === "primary"
       ? "btn-orange-glow text-white"
-      : "btn-dark-glass text-zinc-200 hover:text-white";
+      : isLight
+        ? "border border-[#E6C9B3] bg-white/90 text-[#181310] shadow-2xs hover:border-[#FF6B1A] hover:bg-[#FFF8F2] hover:text-[#E05309]"
+        : "btn-dark-glass text-zinc-200 hover:text-white";
 
   const content = (
     <>

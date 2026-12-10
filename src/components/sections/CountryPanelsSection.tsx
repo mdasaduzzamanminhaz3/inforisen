@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { COUNTRY_PANELS_DATA } from "@/data/landingData";
@@ -28,6 +28,25 @@ const SUMMARY_FLAGS: Array<{
 export const CountryPanelsSection: React.FC = () => {
   const timelineRef = useRef<HTMLDivElement>(null);
   const [flagErrors, setFlagErrors] = useState<Record<string, boolean>>({});
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsLight(
+        document.documentElement.getAttribute("data-theme") === "light"
+      );
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const usaItem = COUNTRY_PANELS_DATA.find((d) => d.countryKey === "usa");
   const indiaItem = COUNTRY_PANELS_DATA.find((d) => d.countryKey === "india");
@@ -53,21 +72,32 @@ export const CountryPanelsSection: React.FC = () => {
     <section
       id="country-panels"
       aria-label="Best SMM Panel Provider By Countries"
-      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className={`relative scroll-mt-24 overflow-hidden py-20 sm:py-28 transition-colors duration-300 ${
+        isLight ? "bg-[#FAF6F1] text-[#181310]" : "bg-[#070504] text-white"
+      }`}
     >
-      {/* Top & Left Warm Ambient Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[340px] w-[760px] -translate-x-1/2 rounded-full bg-[#B45309]/18 blur-[135px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-44 -left-24 h-[380px] w-[380px] rounded-full bg-[#B45309]/22 blur-[130px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-32 -right-24 h-[320px] w-[320px] rounded-full bg-[#C2410C]/14 blur-[130px]"
-      />
+      {/* Top & Side Warm Ambient Glows */}
+      {!isLight ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-1/2 h-[340px] w-[760px] -translate-x-1/2 rounded-full bg-[#B45309]/18 blur-[135px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-44 -left-24 h-[380px] w-[380px] rounded-full bg-[#B45309]/22 blur-[130px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-32 -right-24 h-[320px] w-[320px] rounded-full bg-[#C2410C]/14 blur-[130px]"
+          />
+        </>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 left-1/2 h-[300px] w-[680px] -translate-x-1/2 rounded-full bg-[#FF6B1A]/10 blur-[125px]"
+        />
+      )}
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header Block */}
@@ -86,7 +116,7 @@ export const CountryPanelsSection: React.FC = () => {
               <motion.svg
                 key={idx}
                 viewBox="0 0 24 24"
-                fill="#D96B27"
+                fill={isLight ? "#EA580C" : "#D96B27"}
                 animate={{ scale: [0.9, 1.12, 0.9], opacity: [0.5, 1, 0.5] }}
                 transition={{
                   duration: 2.8,
@@ -101,27 +131,45 @@ export const CountryPanelsSection: React.FC = () => {
             ))}
           </div>
 
-          <span className="inline-block rounded-md border border-white/10 bg-[#181310] px-3 py-1 text-[11px] font-medium text-zinc-300">
+          <span
+            className={`inline-block rounded-md border px-3 py-1 text-[11px] font-medium ${
+              isLight
+                ? "border-[#E6C9B3] bg-white text-[#4A3F37] shadow-2xs"
+                : "border-white/10 bg-[#181310] text-zinc-300"
+            }`}
+          >
             SMM Panel Provider
           </span>
 
-          <h2 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[34px]">
+          <h2
+            className={`mt-4 text-2xl font-bold tracking-tight sm:text-3xl lg:text-[34px] ${
+              isLight ? "text-[#181310]" : "text-white"
+            }`}
+          >
             Best SMM Panel Provider{" "}
-            <span className="text-[#FF6B1A]">By Countries</span>
+            <span className={isLight ? "text-[#E05309]" : "text-[#FF6B1A]"}>
+              By Countries
+            </span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+          <p
+            className={`mx-auto mt-3 max-w-xl text-xs leading-relaxed sm:text-[13px] ${
+              isLight ? "text-[#4A3F37]" : "text-zinc-300"
+            }`}
+          >
             The best SMM panel provider by country varies based on specific
             needs and preferences, but several stand out in key regions
           </p>
         </motion.div>
 
-        {/* Staggered Timeline Diagram Matching Reference Screenshot */}
+        {/* Staggered Timeline Diagram */}
         <div ref={timelineRef} className="relative mt-14 sm:mt-16">
           {/* Desktop Vertical Center Line with Scroll Fill */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-[92px] bottom-[84px] left-1/2 hidden w-[1.5px] -translate-x-1/2 bg-[#7C3A12]/45 md:block"
+            className={`pointer-events-none absolute top-[92px] bottom-[84px] left-1/2 hidden w-[1.5px] -translate-x-1/2 md:block ${
+              isLight ? "bg-[#E2C2AA]" : "bg-[#7C3A12]/45"
+            }`}
           >
             <motion.div
               style={{ scaleY: smoothLineProgress, transformOrigin: "top" }}
@@ -139,6 +187,7 @@ export const CountryPanelsSection: React.FC = () => {
                   side="left"
                   dotTopClass="top-[88px]"
                   delay={0.04}
+                  isLight={isLight}
                 />
               )}
 
@@ -148,6 +197,7 @@ export const CountryPanelsSection: React.FC = () => {
                   side="left"
                   dotTopClass="top-[82px]"
                   delay={0.14}
+                  isLight={isLight}
                 />
               )}
             </div>
@@ -160,6 +210,7 @@ export const CountryPanelsSection: React.FC = () => {
                   side="right"
                   dotTopClass="top-[80px]"
                   delay={0.09}
+                  isLight={isLight}
                 />
               )}
 
@@ -169,6 +220,7 @@ export const CountryPanelsSection: React.FC = () => {
                   side="right"
                   dotTopClass="top-[78px]"
                   delay={0.18}
+                  isLight={isLight}
                 />
               )}
             </div>
@@ -189,12 +241,24 @@ export const CountryPanelsSection: React.FC = () => {
                     delay: idx * 0.06,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="rounded-2xl border border-[#8A461C]/50 bg-[#120D0A] p-5"
+                  className={`rounded-2xl border p-5 ${
+                    isLight
+                      ? "border-[#E6C9B3] bg-white shadow-[0_10px_24px_rgba(24,19,16,0.06)]"
+                      : "border-[#8A461C]/50 bg-[#120D0A]"
+                  }`}
                 >
-                  <h3 className="text-base font-bold tracking-tight text-[#FF6B1A]">
+                  <h3
+                    className={`text-base font-bold tracking-tight ${
+                      isLight ? "text-[#D94E07]" : "text-[#FF6B1A]"
+                    }`}
+                  >
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-[1.68] text-zinc-300">
+                  <p
+                    className={`mt-2 text-xs leading-[1.68] ${
+                      isLight ? "text-[#4A3F37]" : "text-zinc-300"
+                    }`}
+                  >
                     {item.description}
                   </p>
                 </motion.div>
@@ -208,9 +272,17 @@ export const CountryPanelsSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-14 max-w-4xl rounded-xl border border-white/[0.08] bg-gradient-to-b from-[#17120F]/90 to-[#0C0907]/95 px-5 py-6 text-center sm:mt-16 sm:px-8"
+          className={`mx-auto mt-14 max-w-4xl rounded-xl border px-5 py-6 text-center sm:mt-16 sm:px-8 ${
+            isLight
+              ? "border-[#E6C9B3] bg-white shadow-[0_10px_26px_rgba(24,19,16,0.05)]"
+              : "border-white/[0.08] bg-gradient-to-b from-[#17120F]/90 to-[#0C0907]/95"
+          }`}
         >
-          <p className="mx-auto max-w-3xl text-[11.5px] leading-relaxed text-zinc-300 sm:text-xs">
+          <p
+            className={`mx-auto max-w-3xl text-[11.5px] leading-relaxed sm:text-xs ${
+              isLight ? "text-[#4A3F37]" : "text-zinc-300"
+            }`}
+          >
             These providers excel in their respective countries by offering
             tailored solutions, understanding local dynamics, and delivering
             results that meet the unique needs of businesses and individuals in
@@ -233,7 +305,11 @@ export const CountryPanelsSection: React.FC = () => {
                     ease: "easeOut",
                   }}
                   whileHover={{ y: -2, scale: 1.04 }}
-                  className="relative flex h-9 w-14 items-center justify-center overflow-hidden rounded-[3px] border border-white/15 bg-[#191412] shadow sm:h-11 sm:w-[68px]"
+                  className={`relative flex h-9 w-14 items-center justify-center overflow-hidden rounded-[3px] border shadow sm:h-11 sm:w-[68px] ${
+                    isLight
+                      ? "border-[#E2C2AA] bg-[#FAF6F1]"
+                      : "border-white/15 bg-[#191412]"
+                  }`}
                 >
                   {!hasError ? (
                     <Image
@@ -245,7 +321,11 @@ export const CountryPanelsSection: React.FC = () => {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <span className="text-[11px] font-bold uppercase text-white">
+                    <span
+                      className={`text-[11px] font-bold uppercase ${
+                        isLight ? "text-[#181310]" : "text-white"
+                      }`}
+                    >
                       {flag.key}
                     </span>
                   )}
@@ -264,6 +344,7 @@ interface CountryBranchCardProps {
   side: "left" | "right";
   dotTopClass: string;
   delay: number;
+  isLight: boolean;
 }
 
 const CountryBranchCard: React.FC<CountryBranchCardProps> = ({
@@ -271,6 +352,7 @@ const CountryBranchCard: React.FC<CountryBranchCardProps> = ({
   side,
   dotTopClass,
   delay,
+  isLight,
 }) => {
   const isLeft = side === "left";
 
@@ -283,10 +365,14 @@ const CountryBranchCard: React.FC<CountryBranchCardProps> = ({
       whileHover={{ y: -2 }}
       className="relative"
     >
-      {/* Curved Orange Glow Bracket on Outer Edge Matching Screenshot */}
+      {/* Curved Orange Glow Bracket on Outer Edge */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute -top-2 -bottom-2 w-[38px] rounded-[24px] border-[#D96B27]/75 shadow-[0_0_18px_rgba(217,107,39,0.28)] ${
+        className={`pointer-events-none absolute -top-2 -bottom-2 w-[38px] rounded-[24px] ${
+          isLight
+            ? "border-[#EA580C]/55 shadow-[0_0_14px_rgba(234,88,12,0.14)]"
+            : "border-[#D96B27]/75 shadow-[0_0_18px_rgba(217,107,39,0.28)]"
+        } ${
           isLeft
             ? "-right-3 rounded-l-none border-t-[1.5px] border-r-[2px] border-b-[1.5px]"
             : "-left-3 rounded-r-none border-t-[1.5px] border-b-[1.5px] border-l-[2px]"
@@ -301,27 +387,43 @@ const CountryBranchCard: React.FC<CountryBranchCardProps> = ({
         }`}
       >
         <div
-          className={`h-[1.5px] w-full bg-[#C2591B]/70 ${
-            isLeft ? "pr-2" : "pl-2"
-          }`}
+          className={`h-[1.5px] w-full ${
+            isLight ? "bg-[#EA580C]/55" : "bg-[#C2591B]/70"
+          } ${isLeft ? "pr-2" : "pl-2"}`}
         />
         <motion.span
           initial={{ scale: 0.7 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.35, delay: delay + 0.1 }}
-          className={`absolute h-3 w-3 rounded-full bg-[#FF6B1A] shadow-[0_0_12px_rgba(255,107,26,0.9)] ${
-            isLeft ? "right-0 translate-x-1/2" : "left-0 -translate-x-1/2"
-          }`}
+          className={`absolute h-3 w-3 rounded-full bg-[#FF6B1A] ${
+            isLight
+              ? "shadow-[0_0_10px_rgba(255,107,26,0.55)]"
+              : "shadow-[0_0_12px_rgba(255,107,26,0.9)]"
+          } ${isLeft ? "right-0 translate-x-1/2" : "left-0 -translate-x-1/2"}`}
         />
       </div>
 
-      {/* Main Dark Card */}
-      <div className="relative rounded-2xl border border-[#8A461C]/40 bg-gradient-to-b from-[#17120F] via-[#100C0A] to-[#0B0807] p-6 transition-colors duration-300 hover:border-[#FF6B1A]/70">
-        <h3 className="text-base font-bold tracking-tight text-[#FF6B1A]">
+      {/* Main Card */}
+      <div
+        className={`relative rounded-2xl border p-6 transition-colors duration-300 ${
+          isLight
+            ? "border-[#E6C9B3] bg-white shadow-[0_12px_28px_rgba(24,19,16,0.06)] hover:border-[#FF6B1A]/70"
+            : "border-[#8A461C]/40 bg-gradient-to-b from-[#17120F] via-[#100C0A] to-[#0B0807] hover:border-[#FF6B1A]/70"
+        }`}
+      >
+        <h3
+          className={`text-base font-bold tracking-tight ${
+            isLight ? "text-[#D94E07]" : "text-[#FF6B1A]"
+          }`}
+        >
           {item.title}
         </h3>
-        <p className="mt-2.5 text-xs leading-[1.68] text-zinc-300">
+        <p
+          className={`mt-2.5 text-xs leading-[1.68] ${
+            isLight ? "text-[#4A3F37]" : "text-zinc-300"
+          }`}
+        >
           {item.description}
         </p>
       </div>

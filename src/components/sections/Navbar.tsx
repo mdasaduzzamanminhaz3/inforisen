@@ -6,15 +6,49 @@ import { Lock, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/data/landingData";
 import Link from "next/link";
 
+const THEME_STORAGE_KEY = "inforisen-theme";
+
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState("#home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isDayMode, setIsDayMode] = useState(true);
+  const [isDayMode, setIsDayMode] = useState(false);
 
   const clickLockRef = useRef(false);
   const lockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const applyTheme = useCallback((dayMode: boolean) => {
+    const themeValue = dayMode ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", themeValue);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, themeValue);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+      const initialDayMode = savedTheme === "light";
+      setIsDayMode(initialDayMode);
+      document.documentElement.setAttribute(
+        "data-theme",
+        initialDayMode ? "light" : "dark"
+      );
+    } catch {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  }, []);
+
+  const handleToggleTheme = useCallback(() => {
+    setIsDayMode((prev) => {
+      const nextDayMode = !prev;
+      applyTheme(nextDayMode);
+      return nextDayMode;
+    });
+  }, [applyTheme]);
 
   const lockActiveHash = useCallback((href: string) => {
     setActiveHash(href);
@@ -31,7 +65,6 @@ export const Navbar: React.FC = () => {
     }
   }, []);
 
-  // ১. এই হ্যান্ডলারটি যুক্ত করা হয়েছে মোবাইল/ট্যাবলেট লিংকের জন্য
   const handleMobileNavClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
       if (!href.startsWith("#")) {
@@ -76,7 +109,9 @@ export const Navbar: React.FC = () => {
         const el = document.getElementById(id);
         return el ? { href: item.href, el } : null;
       })
-      .filter((entry): entry is { href: string; el: HTMLElement } => entry !== null);
+      .filter(
+        (entry): entry is { href: string; el: HTMLElement } => entry !== null
+      );
 
     if (sectionEntries.length === 0) return;
 
@@ -174,9 +209,13 @@ export const Navbar: React.FC = () => {
     >
       <div
         className={`relative mx-auto max-w-6xl rounded-2xl lg:rounded-full border transition-all duration-300 ${
-          scrolled
-            ? "border-[#FF6B1A]/25 bg-[#0C0907]/92 backdrop-blur-xl px-4 sm:px-6 py-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.88),0_0_24px_rgba(243,88,10,0.12)]"
-            : "border-white/[0.08] bg-[#0B0806]/85 backdrop-blur-md px-4 sm:px-6 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.65)]"
+          isDayMode
+            ? scrolled
+              ? "border-[#FF6B1A]/35 bg-[#FFFDFB]/95 backdrop-blur-xl px-4 sm:px-6 py-2.5 shadow-[0_12px_32px_rgba(24,19,16,0.1),0_0_20px_rgba(255,107,26,0.08)]"
+              : "border-[#E6C9B3] bg-[#FFFDFB]/90 backdrop-blur-md px-4 sm:px-6 py-3 shadow-[0_8px_24px_rgba(24,19,16,0.07)]"
+            : scrolled
+              ? "border-[#FF6B1A]/25 bg-[#0C0907]/92 backdrop-blur-xl px-4 sm:px-6 py-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.88),0_0_24px_rgba(243,88,10,0.12)]"
+              : "border-white/[0.08] bg-[#0B0806]/85 backdrop-blur-md px-4 sm:px-6 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.65)]"
         }`}
       >
         {/* Subtle Bottom Center Warm Amber Glow Contained Inside Curve */}
@@ -184,7 +223,11 @@ export const Navbar: React.FC = () => {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-full overflow-hidden rounded-2xl lg:rounded-full"
         >
-          <div className="mx-auto h-20 w-[420px] translate-y-12 rounded-full bg-[#D97724]/20 blur-2xl" />
+          <div
+            className={`mx-auto h-20 w-[420px] translate-y-12 rounded-full blur-2xl ${
+              isDayMode ? "bg-[#FF6B1A]/12" : "bg-[#D97724]/20"
+            }`}
+          />
         </div>
 
         <div className="relative z-10 flex items-center justify-between gap-3">
@@ -192,7 +235,9 @@ export const Navbar: React.FC = () => {
           <a
             href="#home"
             onClick={() => lockActiveHash("#home")}
-            className="group flex shrink-0 items-center text-lg sm:text-[21px] font-extrabold tracking-tight text-white"
+            className={`group flex shrink-0 items-center text-lg sm:text-[21px] font-extrabold tracking-tight transition-colors ${
+              isDayMode ? "text-[#181310]" : "text-white"
+            }`}
           >
             <span className="transition-colors duration-300 group-hover:text-[#FF7A2F]">
               Inforisen
@@ -212,7 +257,13 @@ export const Navbar: React.FC = () => {
                   href={item.href}
                   onClick={() => lockActiveHash(item.href)}
                   className={`relative whitespace-nowrap text-[13.5px] font-medium transition-colors duration-200 ${
-                    isActive ? "text-white" : "text-zinc-300 hover:text-white"
+                    isActive
+                      ? isDayMode
+                        ? "text-[#E05309]"
+                        : "text-white"
+                      : isDayMode
+                        ? "text-[#4A3F37] hover:text-[#181310]"
+                        : "text-zinc-300 hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -237,9 +288,16 @@ export const Navbar: React.FC = () => {
             <a
               href="#home"
               onClick={() => lockActiveHash("#home")}
-              className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap text-[13.5px] font-semibold text-white transition-colors hover:text-[#FF7A2F]"
+              className={`hidden sm:inline-flex items-center gap-2 whitespace-nowrap text-[13.5px] font-semibold transition-colors hover:text-[#FF7A2F] ${
+                isDayMode ? "text-[#181310]" : "text-white"
+              }`}
             >
-              <Lock className="h-3.5 w-3.5 text-zinc-300" aria-hidden="true" />
+              <Lock
+                className={`h-3.5 w-3.5 ${
+                  isDayMode ? "text-[#4A3F37]" : "text-zinc-300"
+                }`}
+                aria-hidden="true"
+              />
               <span>Sign Up</span>
             </a>
 
@@ -247,8 +305,8 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               aria-label="Toggle Theme Switch"
-              aria-pressed={!isDayMode}
-              onClick={() => setIsDayMode((prev) => !prev)}
+              aria-pressed={isDayMode}
+              onClick={handleToggleTheme}
               className="relative h-7 w-[58px] sm:h-8 sm:w-[68px] shrink-0 overflow-hidden rounded-full border border-amber-400/40 p-1 shadow-inner transition-all duration-500 cursor-pointer"
               style={{
                 background: isDayMode
@@ -320,7 +378,11 @@ export const Navbar: React.FC = () => {
               aria-label="Toggle Menu"
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="inline-flex lg:hidden items-center justify-center rounded-xl border border-white/10 bg-[#16110E] p-2 text-zinc-300 hover:border-[#FF6B1A]/50 hover:text-white transition-colors cursor-pointer"
+              className={`inline-flex lg:hidden items-center justify-center rounded-xl border p-2 transition-colors cursor-pointer ${
+                isDayMode
+                  ? "border-[#E6C9B3] bg-[#FAF6F1] text-[#4A3F37] hover:border-[#FF6B1A]/60 hover:text-[#181310]"
+                  : "border-white/10 bg-[#16110E] text-zinc-300 hover:border-[#FF6B1A]/50 hover:text-white"
+              }`}
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -340,7 +402,9 @@ export const Navbar: React.FC = () => {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 lg:hidden overflow-hidden border-t border-white/10 mt-3 pt-3 pb-2"
+              className={`relative z-10 lg:hidden overflow-hidden border-t mt-3 pt-3 pb-2 ${
+                isDayMode ? "border-[#E6C9B3]" : "border-white/10"
+              }`}
             >
               <nav
                 aria-label="Mobile Navigation"
@@ -352,12 +416,13 @@ export const Navbar: React.FC = () => {
                     <a
                       key={item.href}
                       href={item.href}
-                      // ২. এখানে handleMobileNavClick বসানো হয়েছে
                       onClick={(e) => handleMobileNavClick(e, item.href)}
                       className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                         isActive
-                          ? "bg-[#FF6B1A]/15 text-[#FF6B1A]"
-                          : "text-zinc-200 hover:bg-white/5 hover:text-[#FF6B1A]"
+                          ? "bg-[#FF6B1A]/15 text-[#E05309]"
+                          : isDayMode
+                            ? "text-[#2C241E] hover:bg-[#F3EAE0] hover:text-[#E05309]"
+                            : "text-zinc-200 hover:bg-white/5 hover:text-[#FF6B1A]"
                       }`}
                     >
                       <span>{item.label}</span>
@@ -367,10 +432,13 @@ export const Navbar: React.FC = () => {
                     </a>
                   );
                 })}
-                <div className="pt-2 mt-1 border-t border-white/10">
+                <div
+                  className={`pt-2 mt-1 border-t ${
+                    isDayMode ? "border-[#E6C9B3]" : "border-white/10"
+                  }`}
+                >
                   <Link
                     href="#home"
-                    // ৩. ড্রয়ারের Sign Up লিংকেও ড্রয়ার বন্ধ করে স্মুথ স্ক্রলের ব্যবস্থা রাখা হয়েছে
                     onClick={(e) => {
                       e.preventDefault();
                       lockActiveHash("#home");

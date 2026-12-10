@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
@@ -18,7 +18,26 @@ export const TestimonialsSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [avatarErrors, setAvatarErrors] = useState<Record<string, boolean>>({});
   const [isDragging, setIsDragging] = useState(false);
+  const [isLight, setIsLight] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsLight(
+        document.documentElement.getAttribute("data-theme") === "light"
+      );
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const totalItems = TESTIMONIALS_DATA.length;
 
@@ -86,26 +105,40 @@ export const TestimonialsSection: React.FC = () => {
       <>
         <div className="relative">
           <div
-            className={`rounded-2xl border bg-gradient-to-b from-[#16100C] via-[#0C0907] to-[#080605] p-5 sm:p-7 transition-colors duration-300 ${
-              isEdgeCard
-                ? "border-white/[0.08]"
-                : "border-[#9C5221]/75 shadow-[0_0_32px_rgba(217,107,39,0.08)]"
+            className={`rounded-2xl border p-5 sm:p-7 transition-colors duration-300 ${
+              isLight
+                ? isEdgeCard
+                  ? "border-[#E6C9B3] bg-white"
+                  : "border-[#FF6B1A]/55 bg-white shadow-[0_14px_34px_rgba(24,19,16,0.08)]"
+                : isEdgeCard
+                  ? "border-white/[0.08] bg-gradient-to-b from-[#16100C] via-[#0C0907] to-[#080605]"
+                  : "border-[#9C5221]/75 bg-gradient-to-b from-[#16100C] via-[#0C0907] to-[#080605] shadow-[0_0_32px_rgba(217,107,39,0.08)]"
             }`}
           >
-            <div className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#1B1715] px-2.5 py-1.5">
+            <div
+              className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 ${
+                isLight
+                  ? "border-[#FDBA74] bg-[#FFF7ED]"
+                  : "border-white/10 bg-[#1B1715]"
+              }`}
+            >
               {Array.from({ length: ratingCount }).map((_, starIdx) => (
                 <Star
                   key={starIdx}
-                  className="h-3.5 w-3.5 fill-white text-white"
+                  className={`h-3.5 w-3.5 ${
+                    isLight
+                      ? "fill-[#EA580C] text-[#EA580C]"
+                      : "fill-white text-white"
+                  }`}
                   aria-hidden="true"
                 />
               ))}
             </div>
 
             <p
-              className={`mt-4 text-[12.5px] leading-[1.68] text-zinc-200 ${
-                fullWidthMobile ? "min-h-0" : "min-h-[108px]"
-              }`}
+              className={`mt-4 text-[12.5px] leading-[1.68] ${
+                isLight ? "text-[#2C241E]" : "text-zinc-200"
+              } ${fullWidthMobile ? "min-h-0" : "min-h-[108px]"}`}
             >
               &ldquo;{item.quote}&rdquo;
             </p>
@@ -113,7 +146,9 @@ export const TestimonialsSection: React.FC = () => {
 
           <div
             aria-hidden="true"
-            className="ml-6 h-0 w-0 border-x-[9px] border-t-[10px] border-x-transparent border-t-[#191513]"
+            className={`ml-6 h-0 w-0 border-x-[9px] border-t-[10px] border-x-transparent transition-colors duration-300 ${
+              isLight ? "border-t-white" : "border-t-[#191513]"
+            }`}
           />
         </div>
 
@@ -121,8 +156,12 @@ export const TestimonialsSection: React.FC = () => {
           <div
             className={`relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 transition-colors duration-300 ${
               isEdgeCard
-                ? "border-zinc-600/50 bg-zinc-800"
-                : "border-[#F97316] bg-zinc-800"
+                ? isLight
+                  ? "border-[#D6C2B2] bg-[#EFE6DC]"
+                  : "border-zinc-600/50 bg-zinc-800"
+                : isLight
+                  ? "border-[#EA580C] bg-[#EFE6DC]"
+                  : "border-[#F97316] bg-zinc-800"
             }`}
           >
             {!hasAvatarError && imageUrl ? (
@@ -135,19 +174,37 @@ export const TestimonialsSection: React.FC = () => {
                 className="object-cover grayscale"
               />
             ) : (
-              <span className="text-xs font-bold text-white">{initials}</span>
+              <span
+                className={`text-xs font-bold ${
+                  isLight ? "text-[#181310]" : "text-white"
+                }`}
+              >
+                {initials}
+              </span>
             )}
           </div>
 
           <div className="min-w-0">
             <h3
               className={`truncate text-sm font-bold tracking-tight transition-colors duration-300 ${
-                isEdgeCard ? "text-[#C86D38]" : "text-[#FF6B1A]"
+                isEdgeCard
+                  ? isLight
+                    ? "text-[#9A4E22]"
+                    : "text-[#C86D38]"
+                  : isLight
+                    ? "text-[#D94E07]"
+                    : "text-[#FF6B1A]"
               }`}
             >
               {item.name}
             </h3>
-            <p className="truncate text-[11px] text-zinc-400">{item.role}</p>
+            <p
+              className={`truncate text-[11px] ${
+                isLight ? "text-[#6B5D52]" : "text-zinc-400"
+              }`}
+            >
+              {item.role}
+            </p>
           </div>
         </div>
       </>
@@ -158,12 +215,16 @@ export const TestimonialsSection: React.FC = () => {
     <section
       id="testimonials"
       aria-label="Client Feedback and Testimonials"
-      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className={`relative scroll-mt-24 overflow-hidden py-20 sm:py-28 transition-colors duration-300 ${
+        isLight ? "bg-[#FAF6F1] text-[#181310]" : "bg-[#070504] text-white"
+      }`}
     >
       {/* Top & Center Warm Ambient Glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[340px] w-[720px] -translate-x-1/2 rounded-full bg-[#B45309]/20 blur-[130px]"
+        className={`pointer-events-none absolute -top-24 left-1/2 h-[340px] w-[720px] -translate-x-1/2 rounded-full blur-[130px] ${
+          isLight ? "bg-[#FF6B1A]/12" : "bg-[#B45309]/20"
+        }`}
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px]">
@@ -183,7 +244,7 @@ export const TestimonialsSection: React.FC = () => {
               <motion.svg
                 key={idx}
                 viewBox="0 0 24 24"
-                fill="#D96B27"
+                fill={isLight ? "#EA580C" : "#D96B27"}
                 animate={{ scale: [0.9, 1.1, 0.9], opacity: [0.55, 1, 0.55] }}
                 transition={{
                   duration: 2.8,
@@ -198,19 +259,37 @@ export const TestimonialsSection: React.FC = () => {
             ))}
           </div>
 
-          <span className="inline-block rounded-md border border-white/10 bg-[#181310] px-3 py-1 text-[11px] font-medium text-zinc-300">
+          <span
+            className={`inline-block rounded-md border px-3 py-1 text-[11px] font-medium ${
+              isLight
+                ? "border-[#E6C9B3] bg-white text-[#4A3F37] shadow-2xs"
+                : "border-white/10 bg-[#181310] text-zinc-300"
+            }`}
+          >
             Testimonial
           </span>
 
-          <h2 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[34px]">
+          <h2
+            className={`mt-4 text-2xl font-bold tracking-tight sm:text-3xl lg:text-[34px] ${
+              isLight ? "text-[#181310]" : "text-white"
+            }`}
+          >
             Client feedback on our
           </h2>
 
-          <p className="mt-1 text-xl font-bold tracking-tight text-[#FF6B1A] sm:text-2xl lg:text-[28px]">
+          <p
+            className={`mt-1 text-xl font-bold tracking-tight sm:text-2xl lg:text-[28px] ${
+              isLight ? "text-[#E05309]" : "text-[#FF6B1A]"
+            }`}
+          >
             Cheap SMM Panel Services
           </p>
 
-          <p className="mx-auto mt-3 max-w-lg text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+          <p
+            className={`mx-auto mt-3 max-w-lg text-xs leading-relaxed sm:text-[13px] ${
+              isLight ? "text-[#4A3F37]" : "text-zinc-300"
+            }`}
+          >
             Nothing speaks louder than the voices of satisfied customers. At
             inforisen, we pride ourselves on the positive impacts we&apos;ve
             made on our clients.
@@ -240,7 +319,11 @@ export const TestimonialsSection: React.FC = () => {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous testimonial"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-[#16110E] text-zinc-200 transition-colors hover:border-[#FF6B1A]/60 hover:text-white"
+                className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border transition-colors ${
+                  isLight
+                    ? "border-[#E6C9B3] bg-white text-[#2C241E] hover:border-[#FF6B1A] hover:text-[#E05309]"
+                    : "border-white/10 bg-[#16110E] text-zinc-200 hover:border-[#FF6B1A]/60 hover:text-white"
+                }`}
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -258,7 +341,9 @@ export const TestimonialsSection: React.FC = () => {
                       className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
                         isCurrent
                           ? "w-5 bg-[#FF6B1A]"
-                          : "w-2 bg-zinc-600 hover:bg-zinc-400"
+                          : isLight
+                            ? "w-2 bg-[#D6C2B2] hover:bg-[#B89F8B]"
+                            : "w-2 bg-zinc-600 hover:bg-zinc-400"
                       }`}
                     />
                   );
@@ -269,7 +354,11 @@ export const TestimonialsSection: React.FC = () => {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next testimonial"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-[#16110E] text-zinc-200 transition-colors hover:border-[#FF6B1A]/60 hover:text-white"
+                className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border transition-colors ${
+                  isLight
+                    ? "border-[#E6C9B3] bg-white text-[#2C241E] hover:border-[#FF6B1A] hover:text-[#E05309]"
+                    : "border-white/10 bg-[#16110E] text-zinc-200 hover:border-[#FF6B1A]/60 hover:text-white"
+                }`}
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -288,7 +377,7 @@ export const TestimonialsSection: React.FC = () => {
                 layout
                 initial={{ opacity: 0 }}
                 animate={{
-                  opacity: isEdgeCard ? 0.34 : 1,
+                  opacity: isEdgeCard ? (isLight ? 0.55 : 0.34) : 1,
                   scale: isEdgeCard ? 0.985 : 1,
                 }}
                 transition={{
@@ -345,11 +434,27 @@ export const TestimonialsSection: React.FC = () => {
             }}
             className="relative flex h-5 cursor-pointer items-center select-none"
           >
-            <div className="relative h-[3px] w-full rounded-full bg-zinc-800">
+            <div
+              className={`relative h-[3px] w-full rounded-full ${
+                isLight ? "bg-[#E6D6C8]" : "bg-zinc-800"
+              }`}
+            >
               <div className="grid h-full grid-cols-4">
-                <span className="border-r border-zinc-500/50" />
-                <span className="border-r border-zinc-500/50" />
-                <span className="border-r border-zinc-500/50" />
+                <span
+                  className={`border-r ${
+                    isLight ? "border-[#CBB5A3]/70" : "border-zinc-500/50"
+                  }`}
+                />
+                <span
+                  className={`border-r ${
+                    isLight ? "border-[#CBB5A3]/70" : "border-zinc-500/50"
+                  }`}
+                />
+                <span
+                  className={`border-r ${
+                    isLight ? "border-[#CBB5A3]/70" : "border-zinc-500/50"
+                  }`}
+                />
                 <span />
               </div>
 
@@ -363,7 +468,11 @@ export const TestimonialsSection: React.FC = () => {
               style={{ left: `${progressPercent}%` }}
               className="pointer-events-none absolute -translate-x-1/2 transition-all duration-300"
             >
-              <div className="h-3.5 w-3.5 rounded-full border-2 border-[#7C3AED] bg-[#070504] shadow-[0_0_10px_rgba(124,58,237,0.65)]" />
+              <div
+                className={`h-3.5 w-3.5 rounded-full border-2 border-[#7C3AED] shadow-[0_0_10px_rgba(124,58,237,0.65)] ${
+                  isLight ? "bg-white" : "bg-[#070504]"
+                }`}
+              />
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Send, Globe } from "lucide-react";
@@ -48,43 +48,50 @@ const SOCIAL_ITEMS: Array<{
   id: SocialId;
   label: string;
   href: string;
-  badgeClass: string;
+  darkBadgeClass: string;
+  lightBadgeClass: string;
 }> = [
   {
     id: "facebook",
     label: "Facebook",
     href: "#footer",
-    badgeClass: "bg-[#2563EB]/20 text-[#60A5FA] border-[#3B82F6]/30",
+    darkBadgeClass: "bg-[#2563EB]/20 text-[#60A5FA] border-[#3B82F6]/30",
+    lightBadgeClass: "bg-white text-[#1D4ED8] border-[#E6C9B3] shadow-2xs",
   },
   {
     id: "instagram",
     label: "Instagram",
     href: "#footer",
-    badgeClass: "bg-[#DB2777]/20 text-[#F472B6] border-[#EC4899]/30",
+    darkBadgeClass: "bg-[#DB2777]/20 text-[#F472B6] border-[#EC4899]/30",
+    lightBadgeClass: "bg-white text-[#BE185D] border-[#E6C9B3] shadow-2xs",
   },
   {
     id: "linkedin",
     label: "LinkedIn",
     href: "#footer",
-    badgeClass: "bg-[#0284C7]/20 text-[#38BDF8] border-[#0EA5E9]/30",
+    darkBadgeClass: "bg-[#0284C7]/20 text-[#38BDF8] border-[#0EA5E9]/30",
+    lightBadgeClass: "bg-white text-[#0369A1] border-[#E6C9B3] shadow-2xs",
   },
   {
     id: "x",
     label: "X",
     href: "#footer",
-    badgeClass: "bg-white/10 text-zinc-200 border-white/15",
+    darkBadgeClass: "bg-white/10 text-zinc-200 border-white/15",
+    lightBadgeClass: "bg-white text-[#181310] border-[#E6C9B3] shadow-2xs",
   },
   {
     id: "telegram",
     label: "Telegram",
     href: "#footer",
-    badgeClass: "bg-[#0EA5E9]/20 text-[#7DD3FC] border-[#38BDF8]/30",
+    darkBadgeClass: "bg-[#0EA5E9]/20 text-[#7DD3FC] border-[#38BDF8]/30",
+    lightBadgeClass: "bg-white text-[#0284C7] border-[#E6C9B3] shadow-2xs",
   },
   {
     id: "youtube",
     label: "YouTube",
     href: "#footer",
-    badgeClass: "bg-[#DC2626]/20 text-[#F87171] border-[#EF4444]/30",
+    darkBadgeClass: "bg-[#DC2626]/20 text-[#F87171] border-[#EF4444]/30",
+    lightBadgeClass: "bg-white text-[#B91C1C] border-[#E6C9B3] shadow-2xs",
   },
 ];
 
@@ -153,22 +160,61 @@ const renderSocialIcon = (id: SocialId) => {
 export const Footer: React.FC = () => {
   const [logoError, setLogoError] = useState(false);
   const [fullLogoError, setFullLogoError] = useState(false);
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsLight(
+        document.documentElement.getAttribute("data-theme") === "light"
+      );
+    };
+
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const headingClass = `text-xs font-bold ${
+    isLight ? "text-[#D94E07]" : "text-[#FF6B1A]"
+  }`;
+  const linkClass = `transition-colors ${
+    isLight ? "hover:text-[#181310]" : "hover:text-white"
+  }`;
 
   return (
     <footer
       id="footer"
       aria-label="Site Footer"
-      className="relative w-full scroll-mt-24 overflow-hidden border-t border-white/[0.06] bg-[#070504] pt-16 sm:pt-20"
+      className={`relative w-full scroll-mt-24 overflow-hidden border-t pt-16 sm:pt-20 transition-colors duration-300 ${
+        isLight
+          ? "border-[#E6C9B3] bg-[#FAF6F1] text-[#181310]"
+          : "border-white/[0.06] bg-[#070504] text-white"
+      }`}
     >
       {/* Top & Bottom Full-Width Warm Ambient Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/3 h-[320px] w-[620px] rounded-full bg-[#B45309]/14 blur-[140px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 left-1/2 h-[380px] w-full max-w-[1280px] -translate-x-1/2 rounded-full bg-[#D97706]/24 blur-[130px]"
-      />
+      {!isLight ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-1/3 h-[320px] w-[620px] rounded-full bg-[#B45309]/14 blur-[140px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-28 left-1/2 h-[380px] w-full max-w-[1280px] -translate-x-1/2 rounded-full bg-[#D97706]/24 blur-[130px]"
+          />
+        </>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 left-1/2 h-[320px] w-full max-w-[1100px] -translate-x-1/2 rounded-full bg-[#FF6B1A]/12 blur-[130px]"
+        />
+      )}
 
       {/* Full-Width Inner Wrapper with Responsive Edge Padding */}
       <div className="relative z-10 w-full px-5 sm:px-8 lg:px-14 xl:px-20">
@@ -193,13 +239,21 @@ export const Footer: React.FC = () => {
                   className="h-9 w-auto object-contain sm:h-10"
                 />
               ) : (
-                <span className="text-2xl font-extrabold tracking-tight text-[#A85527]">
+                <span
+                  className={`text-2xl font-extrabold tracking-tight ${
+                    isLight ? "text-[#D94E07]" : "text-[#A85527]"
+                  }`}
+                >
                   Inforisen
                 </span>
               )}
             </a>
 
-            <p className="mt-3 text-xs leading-[1.68] text-zinc-400">
+            <p
+              className={`mt-3 text-xs leading-[1.68] ${
+                isLight ? "text-[#4A3F37]" : "text-zinc-400"
+              }`}
+            >
               We are the World&apos;s best and cheapest wholesale SMM Panel
               services provider. All of our panels are cost-effective and
               genuine, with no bots or fake content.
@@ -207,27 +261,39 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="md:text-right">
-            <p className="text-xs font-semibold text-white">
+            <p
+              className={`text-xs font-semibold ${
+                isLight ? "text-[#181310]" : "text-white"
+              }`}
+            >
               Follow Us On Social Media
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2 md:justify-end">
-              {SOCIAL_ITEMS.map(({ id, label, href, badgeClass }) => (
-                <motion.a
-                  key={id}
-                  href={href}
-                  aria-label={label}
-                  whileHover={{ y: -2, scale: 1.05 }}
-                  className={`flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${badgeClass}`}
-                >
-                  {renderSocialIcon(id)}
-                </motion.a>
-              ))}
+              {SOCIAL_ITEMS.map(
+                ({ id, label, href, darkBadgeClass, lightBadgeClass }) => (
+                  <motion.a
+                    key={id}
+                    href={href}
+                    aria-label={label}
+                    whileHover={{ y: -2, scale: 1.05 }}
+                    className={`flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
+                      isLight ? lightBadgeClass : darkBadgeClass
+                    }`}
+                  >
+                    {renderSocialIcon(id)}
+                  </motion.a>
+                )
+              )}
             </div>
           </div>
         </motion.div>
 
         {/* Full-Width Warm Divider Line */}
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#8A461C]/65 to-transparent" />
+        <div
+          className={`h-px w-full bg-gradient-to-r from-transparent to-transparent ${
+            isLight ? "via-[#E05309]/35" : "via-[#8A461C]/65"
+          }`}
+        />
 
         {/* Middle 5-Column Directory */}
         <motion.div
@@ -239,16 +305,22 @@ export const Footer: React.FC = () => {
         >
           {/* Column 1: Address & Email */}
           <div className="col-span-2 sm:col-span-1">
-            <h3 className="text-xs font-bold text-[#FF6B1A]">Address</h3>
-            <p className="mt-3 text-xs leading-[1.65] text-zinc-300">
+            <h3 className={headingClass}>Address</h3>
+            <p
+              className={`mt-3 text-xs leading-[1.65] ${
+                isLight ? "text-[#4A3F37]" : "text-zinc-300"
+              }`}
+            >
               Daffodil Smart City, Birulia, Savar,
               <span className="block">Dhaka-1216, Bangladesh</span>
             </p>
 
-            <h4 className="mt-4 text-xs font-bold text-[#FF6B1A]">Email</h4>
+            <h4 className={`mt-4 ${headingClass}`}>Email</h4>
             <a
               href="mailto:info@dummy.com"
-              className="mt-1.5 inline-block text-xs text-zinc-300 transition-colors hover:text-white"
+              className={`mt-1.5 inline-block text-xs ${
+                isLight ? "text-[#4A3F37]" : "text-zinc-300"
+              } ${linkClass}`}
             >
               info@dummy.com
             </a>
@@ -256,14 +328,15 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="text-xs font-bold text-[#FF6B1A]">Quick Links</h3>
-            <ul className="mt-3 space-y-2.5 text-xs text-zinc-300">
+            <h3 className={headingClass}>Quick Links</h3>
+            <ul
+              className={`mt-3 space-y-2.5 text-xs ${
+                isLight ? "text-[#4A3F37]" : "text-zinc-300"
+              }`}
+            >
               {QUICK_LINKS.map((item) => (
                 <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className="transition-colors hover:text-white"
-                  >
+                  <a href={item.href} className={linkClass}>
                     {item.label}
                   </a>
                 </li>
@@ -273,14 +346,15 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: Help */}
           <div>
-            <h3 className="text-xs font-bold text-[#FF6B1A]">Help</h3>
-            <ul className="mt-3 space-y-2.5 text-xs text-zinc-300">
+            <h3 className={headingClass}>Help</h3>
+            <ul
+              className={`mt-3 space-y-2.5 text-xs ${
+                isLight ? "text-[#4A3F37]" : "text-zinc-300"
+              }`}
+            >
               {HELP_LINKS.map((item) => (
                 <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className="transition-colors hover:text-white"
-                  >
+                  <a href={item.href} className={linkClass}>
                     {item.label}
                   </a>
                 </li>
@@ -290,14 +364,15 @@ export const Footer: React.FC = () => {
 
           {/* Column 4: Our Services */}
           <div>
-            <h3 className="text-xs font-bold text-[#FF6B1A]">Our Services</h3>
-            <ul className="mt-3 space-y-2.5 text-xs text-zinc-300">
+            <h3 className={headingClass}>Our Services</h3>
+            <ul
+              className={`mt-3 space-y-2.5 text-xs ${
+                isLight ? "text-[#4A3F37]" : "text-zinc-300"
+              }`}
+            >
               {OUR_SERVICES_LINKS.map((item) => (
                 <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className="transition-colors hover:text-white"
-                  >
+                  <a href={item.href} className={linkClass}>
                     {item.label}
                   </a>
                 </li>
@@ -307,14 +382,15 @@ export const Footer: React.FC = () => {
 
           {/* Column 5: Service Area */}
           <div>
-            <h3 className="text-xs font-bold text-[#FF6B1A]">Service Area</h3>
-            <ul className="mt-3 space-y-2.5 text-xs text-zinc-300">
+            <h3 className={headingClass}>Service Area</h3>
+            <ul
+              className={`mt-3 space-y-2.5 text-xs ${
+                isLight ? "text-[#4A3F37]" : "text-zinc-300"
+              }`}
+            >
               {SERVICE_AREA_LINKS.map((item) => (
                 <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className="transition-colors hover:text-white"
-                  >
+                  <a href={item.href} className={linkClass}>
                     {item.label}
                   </a>
                 </li>
@@ -324,22 +400,36 @@ export const Footer: React.FC = () => {
         </motion.div>
 
         {/* Full-Width Copyright & Legal Sub-Bar */}
-        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] py-5 text-[11px] text-zinc-400 sm:flex-row sm:items-center">
+        <div
+          className={`flex flex-col items-start justify-between gap-3 border-t py-5 text-[11px] sm:flex-row sm:items-center ${
+            isLight
+              ? "border-[#E6C9B3] text-[#6B5D52]"
+              : "border-white/[0.08] text-zinc-400"
+          }`}
+        >
           <p>
             © Copyright 2026 inforisen | Owned and Operated by IT ORM | Trade
             License (TRAD/CHTG/001212/2025)
           </p>
 
-          <div className="flex items-center gap-5 text-zinc-300">
+          <div
+            className={`flex items-center gap-5 ${
+              isLight ? "text-[#4A3F37]" : "text-zinc-300"
+            }`}
+          >
             <a
               href="#footer"
-              className="transition-colors hover:text-[#FF6B1A]"
+              className={`transition-colors ${
+                isLight ? "hover:text-[#D94E07]" : "hover:text-[#FF6B1A]"
+              }`}
             >
               Privacy Policy
             </a>
             <a
               href="#footer"
-              className="transition-colors hover:text-[#FF6B1A]"
+              className={`transition-colors ${
+                isLight ? "hover:text-[#D94E07]" : "hover:text-[#FF6B1A]"
+              }`}
             >
               Terms &amp; Conditions
             </a>
@@ -356,17 +446,31 @@ export const Footer: React.FC = () => {
         className="relative mt-2 w-full overflow-hidden pt-2"
       >
         {!fullLogoError ? (
-          <Image
-            src="/images/footer-full-logo-image.png"
-            alt="Inforisen"
-            width={1920}
-            height={360}
-            sizes="100vw"
-            onError={() => setFullLogoError(true)}
-            className="h-auto w-full object-cover object-bottom"
-          />
+          <div className="relative">
+            <Image
+              src="/images/footer-full-logo-image.png"
+              alt="Inforisen"
+              width={1920}
+              height={360}
+              sizes="100vw"
+              onError={() => setFullLogoError(true)}
+              className={`h-auto w-full object-cover object-bottom ${
+                isLight ? "opacity-85" : "opacity-100"
+              }`}
+            />
+            {isLight && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[#FAF6F1]/25 mix-blend-lighten"
+              />
+            )}
+          </div>
         ) : (
-          <div className="w-full py-6 text-center text-[15vw] leading-none font-extrabold tracking-tight text-[#8A461C]/45 select-none">
+          <div
+            className={`w-full py-6 text-center text-[15vw] leading-none font-extrabold tracking-tight select-none ${
+              isLight ? "text-[#D94E07]/25" : "text-[#8A461C]/45"
+            }`}
+          >
             Inforisen
           </div>
         )}
