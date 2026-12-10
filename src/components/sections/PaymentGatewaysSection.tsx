@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const USE_COMBINED_GATEWAY_IMAGES = false;
@@ -65,7 +66,7 @@ const renderGatewayEmblem = (method: PaymentGatewayMethod) => {
   switch (method) {
     case "visa":
       return (
-        <span className="font-serif text-[17px] font-black italic tracking-tight text-[#2563EB] select-none">
+        <span className="select-none font-serif text-[17px] font-black italic tracking-tight text-[#2563EB]">
           VISA
         </span>
       );
@@ -78,30 +79,34 @@ const renderGatewayEmblem = (method: PaymentGatewayMethod) => {
       );
     case "amex":
       return (
-        <div className="flex flex-col items-center leading-[0.95] font-extrabold tracking-tight text-[#38BDF8] select-none">
+        <div className="flex select-none flex-col items-center font-extrabold leading-[0.95] tracking-tight text-[#38BDF8]">
           <span className="text-[7px]">AMERICAN</span>
           <span className="text-[8px]">EXPRESS</span>
         </div>
       );
     case "unionpay":
       return (
-        <div className="inline-flex h-5 overflow-hidden rounded-[3px] text-[7.5px] font-bold text-white shadow-sm select-none">
+        <div className="inline-flex h-5 select-none overflow-hidden rounded-[3px] text-[7.5px] font-bold text-white shadow-sm">
           <span className="flex items-center bg-[#DC2626] px-1">Union</span>
           <span className="flex items-center bg-[#1D4ED8] px-1">Pay</span>
         </div>
       );
     case "bkash":
       return (
-        <div className="flex items-center gap-0.5 text-[#E2136E] select-none">
+        <div className="flex select-none items-center gap-0.5 text-[#E2136E]">
           <span className="text-[13px] font-bold tracking-tight">বিকাশ</span>
-          <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 fill-current">
+          <svg
+            viewBox="0 0 20 20"
+            className="h-3.5 w-3.5 fill-current"
+            aria-hidden="true"
+          >
             <path d="M2 14L11 4L9 11L18 8L7 17L9 11L2 14Z" />
           </svg>
         </div>
       );
     case "nagad":
       return (
-        <div className="flex items-center gap-1 select-none">
+        <div className="flex select-none items-center gap-1">
           <span className="flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-tr from-[#ED1C24] to-[#F7941D] text-[8px] font-black text-white">
             ন
           </span>
@@ -112,7 +117,7 @@ const renderGatewayEmblem = (method: PaymentGatewayMethod) => {
       );
     case "rocket":
       return (
-        <div className="flex flex-col items-center leading-none select-none">
+        <div className="flex select-none flex-col items-center leading-none">
           <span className="text-[6px] font-bold tracking-wider text-[#A855F7]">
             ROCKET
           </span>
@@ -123,16 +128,16 @@ const renderGatewayEmblem = (method: PaymentGatewayMethod) => {
       );
     case "upay":
       return (
-        <div className="flex flex-col items-center rounded bg-white/95 px-1.5 py-0.5 leading-none select-none">
+        <div className="flex select-none flex-col items-center rounded bg-white/95 px-1.5 py-0.5 leading-none">
           <span className="text-[9px] font-black text-[#F59E0B]">
             u<span className="text-[#1E3A8A]">pay</span>
           </span>
-          <span className="text-[5.5px] font-bold text-[#1E3A8A]">উপায়</span>
+          <span className="text-[5.5px] font-bold text-[#1E3A8A]">উপায়</span>
         </div>
       );
     case "okwallet":
       return (
-        <div className="flex items-center gap-0.5 select-none">
+        <div className="flex select-none items-center gap-0.5">
           <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#FACC15] text-[8px] font-black text-[#18181B]">
             ☺
           </span>
@@ -143,13 +148,13 @@ const renderGatewayEmblem = (method: PaymentGatewayMethod) => {
       );
     case "tap":
       return (
-        <div className="flex h-5 w-7 items-center justify-center rounded-[5px] bg-gradient-to-br from-[#EF4444] via-[#EC4899] to-[#22C55E] text-[9.5px] font-black text-white shadow select-none">
+        <div className="flex h-5 w-7 select-none items-center justify-center rounded-[5px] bg-gradient-to-br from-[#EF4444] via-[#EC4899] to-[#22C55E] text-[9.5px] font-black text-white shadow">
           tap
         </div>
       );
     case "islamicwallet":
       return (
-        <div className="flex flex-col items-center rounded bg-white/95 px-1.5 py-0.5 leading-none select-none">
+        <div className="flex select-none flex-col items-center rounded bg-white/95 px-1.5 py-0.5 leading-none">
           <span className="text-[8px] font-extrabold text-[#15803D]">
             Islamic
           </span>
@@ -158,7 +163,7 @@ const renderGatewayEmblem = (method: PaymentGatewayMethod) => {
       );
     case "cellfin":
       return (
-        <div className="flex flex-col items-center rounded bg-white/95 px-1.5 py-0.5 leading-none select-none">
+        <div className="flex select-none flex-col items-center rounded bg-white/95 px-1.5 py-0.5 leading-none">
           <span className="text-[9.5px] font-black tracking-tight text-[#16A34A]">
             CellFin
           </span>
@@ -169,13 +174,13 @@ const renderGatewayEmblem = (method: PaymentGatewayMethod) => {
       );
     case "mtb":
       return (
-        <span className="text-[12px] font-black tracking-wider text-[#EF4444] select-none">
+        <span className="select-none text-[12px] font-black tracking-wider text-[#EF4444]">
           MTB
         </span>
       );
     case "citytouch":
       return (
-        <div className="flex flex-col items-center leading-none select-none">
+        <div className="flex select-none flex-col items-center leading-none">
           <span className="flex h-4 w-4 items-center justify-center rounded bg-[#DC2626] text-[8px] font-bold text-white">
             c
           </span>
@@ -186,26 +191,26 @@ const renderGatewayEmblem = (method: PaymentGatewayMethod) => {
       );
     case "dmoney":
       return (
-        <div className="flex items-center gap-1 select-none">
+        <div className="flex select-none items-center gap-1">
           <span className="h-3.5 w-3.5 rounded-full bg-gradient-to-tr from-[#F97316] to-[#FACC15]" />
           <span className="text-[10.5px] font-bold text-white">Dmoney</span>
         </div>
       );
     case "mcash":
       return (
-        <span className="text-[11.5px] font-black italic tracking-tight text-[#4ADE80] select-none">
+        <span className="select-none text-[11.5px] font-black italic tracking-tight text-[#4ADE80]">
           MCa$h
         </span>
       );
     case "nexus":
       return (
-        <div className="flex h-4 w-7 items-center justify-center rounded-full bg-gradient-to-r from-[#2563EB] via-[#22C55E] to-[#EF4444] text-[7px] font-black text-white select-none">
+        <div className="flex h-4 w-7 select-none items-center justify-center rounded-full bg-gradient-to-r from-[#2563EB] via-[#22C55E] to-[#EF4444] text-[7px] font-black text-white">
           NEXUS
         </div>
       );
     case "meghnapay":
       return (
-        <div className="flex flex-col items-center leading-none select-none">
+        <div className="flex select-none flex-col items-center leading-none">
           <span className="text-[8.5px] font-black text-[#38BDF8]">meghna</span>
           <span className="text-[8.5px] font-extrabold text-[#FACC15]">pay</span>
         </div>
@@ -222,7 +227,7 @@ export const PaymentGatewaysSection: React.FC = () => {
     <section
       id="payment-gateways"
       aria-label="Verified Payment Gateways"
-      className="relative overflow-hidden bg-[#070504] py-16 sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-16 sm:py-24"
     >
       {/* Subtle Warm Ambient Glow */}
       <div
@@ -239,7 +244,7 @@ export const PaymentGatewaysSection: React.FC = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="relative"
         >
-          <div className="relative z-20 mb-[-1px] ml-4 inline-flex flex-col bg-[#070504] px-3 pb-1 sm:ml-6">
+          <div className="relative z-20 -mb-3 ml-4 inline-flex flex-col bg-[#070504] px-3 pb-1 sm:ml-6">
             <span className="text-[9.5px] font-semibold text-white">
               Verified by
             </span>
@@ -256,15 +261,18 @@ export const PaymentGatewaysSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-[22px] border border-[#D96B27]/75 bg-gradient-to-b from-[#130E0A]/90 to-[#0B0806]/95 p-4 shadow-[0_0_28px_rgba(217,107,39,0.08)] sm:p-6">
+          <div className="rounded-[22px] border border-[#D96B27]/75 bg-gradient-to-b from-[#130E0A]/90 to-[#0B0806]/95 p-4 pt-6 shadow-[0_0_28px_rgba(217,107,39,0.08)] sm:p-6 sm:pt-7">
             {USE_COMBINED_GATEWAY_IMAGES && !combinedImgErrors["pay-1"] ? (
-              <img
+              <Image
                 src="/images/pay-1.png"
                 alt="Verified by Pay station payment gateways"
+                width={960}
+                height={180}
+                sizes="(max-width: 768px) 100vw, 960px"
                 onError={() =>
                   setCombinedImgErrors((prev) => ({ ...prev, "pay-1": true }))
                 }
-                className="w-full rounded-xl object-contain"
+                className="h-auto w-full rounded-xl object-contain"
               />
             ) : (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-8">
@@ -284,7 +292,7 @@ export const PaymentGatewaysSection: React.FC = () => {
                   >
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 opacity-55 bg-[radial-gradient(ellipse_at_top_left,rgba(217,107,39,0.22),transparent_65%),repeating-linear-gradient(135deg,rgba(255,107,26,0.06)_0px,rgba(255,107,26,0.06)_6px,transparent_6px,transparent_14px)]"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(217,107,39,0.22),transparent_65%),repeating-linear-gradient(135deg,rgba(255,107,26,0.06)_0px,rgba(255,107,26,0.06)_6px,transparent_6px,transparent_14px)] opacity-55"
                     />
                     <div className="relative z-10 flex items-center justify-center">
                       {renderGatewayEmblem(method)}
@@ -304,12 +312,12 @@ export const PaymentGatewaysSection: React.FC = () => {
           transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="relative"
         >
-          <div className="relative z-20 mb-[-1px] ml-4 inline-flex items-baseline gap-2 bg-[#070504] px-3 pb-1 sm:ml-6">
+          <div className="relative z-20 -mb-3 ml-4 inline-flex items-baseline gap-2 bg-[#070504] px-3 pb-1 sm:ml-6">
             <span className="text-sm font-bold tracking-tight text-[#22C55E] sm:text-base">
               Pay With
             </span>
             <span className="inline-flex items-center gap-1 text-xl font-black italic tracking-tighter text-[#E11D48] sm:text-2xl">
-              <span className="flex flex-col gap-[2px]">
+              <span className="flex flex-col gap-[2px]" aria-hidden="true">
                 <span className="h-[2.5px] w-3 bg-[#15803D]" />
                 <span className="h-[2.5px] w-3 bg-[#15803D]" />
                 <span className="h-[2.5px] w-3 bg-[#15803D]" />
@@ -318,15 +326,18 @@ export const PaymentGatewaysSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="rounded-[22px] border border-[#D96B27]/75 bg-gradient-to-b from-[#130E0A]/90 to-[#0B0806]/95 p-4 shadow-[0_0_28px_rgba(217,107,39,0.08)] sm:p-6">
+          <div className="rounded-[22px] border border-[#D96B27]/75 bg-gradient-to-b from-[#130E0A]/90 to-[#0B0806]/95 p-4 pt-6 shadow-[0_0_28px_rgba(217,107,39,0.08)] sm:p-6 sm:pt-7">
             {USE_COMBINED_GATEWAY_IMAGES && !combinedImgErrors["pay-2"] ? (
-              <img
+              <Image
                 src="/images/pay-2.png"
                 alt="Pay With EPS payment gateways"
+                width={960}
+                height={180}
+                sizes="(max-width: 768px) 100vw, 960px"
                 onError={() =>
                   setCombinedImgErrors((prev) => ({ ...prev, "pay-2": true }))
                 }
-                className="w-full rounded-xl object-contain"
+                className="h-auto w-full rounded-xl object-contain"
               />
             ) : (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-7">
@@ -346,7 +357,7 @@ export const PaymentGatewaysSection: React.FC = () => {
                   >
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 opacity-55 bg-[radial-gradient(ellipse_at_top_left,rgba(217,107,39,0.22),transparent_65%),repeating-linear-gradient(135deg,rgba(255,107,26,0.06)_0px,rgba(255,107,26,0.06)_6px,transparent_6px,transparent_14px)]"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(217,107,39,0.22),transparent_65%),repeating-linear-gradient(135deg,rgba(255,107,26,0.06)_0px,rgba(255,107,26,0.06)_6px,transparent_6px,transparent_14px)] opacity-55"
                     />
                     <div className="relative z-10 flex items-center justify-center">
                       {renderGatewayEmblem(method)}

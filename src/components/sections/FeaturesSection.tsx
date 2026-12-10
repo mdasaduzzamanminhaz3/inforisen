@@ -14,8 +14,10 @@ import {
 import { PANEL_FEATURES } from "@/data/landingData";
 import type { FeatureItem } from "@/types/landing";
 
+type FeatureIconKey = NonNullable<FeatureItem["iconName"]>;
+
 const FEATURE_ICON_MAP: Record<
-  FeatureItem["iconName"],
+  FeatureIconKey,
   {
     Icon: React.FC<{ className?: string }>;
     tileClass: string;
@@ -81,7 +83,7 @@ export const FeaturesSection: React.FC = () => {
     <section
       id="features"
       aria-label="Key Features of Our SMM Panel"
-      className="relative overflow-hidden bg-[#070504] py-16 sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-16 sm:py-24"
     >
       {/* Warm Ambient Side Glows Matching Screenshot */}
       <div
@@ -152,7 +154,10 @@ export const FeaturesSection: React.FC = () => {
             className="mt-11 grid grid-cols-1 gap-5 md:grid-cols-3"
           >
             {visibleFeatures.map((feature, index) => {
-              const iconConfig = FEATURE_ICON_MAP[feature.iconName];
+              const iconConfig =
+                (feature.iconName
+                  ? FEATURE_ICON_MAP[feature.iconName]
+                  : undefined) ?? FEATURE_ICON_MAP.api;
               const IconComponent = iconConfig.Icon;
               const isHighlighted = index === 0;
 
@@ -215,6 +220,7 @@ export const FeaturesSection: React.FC = () => {
                   type="button"
                   onClick={() => setActivePage(pageIdx)}
                   aria-label={`Feature page ${pageIdx + 1}`}
+                  aria-current={isCurrent ? "page" : undefined}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     isCurrent
                       ? "w-5 bg-[#FF6B1A]"

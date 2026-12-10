@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
 import { BENEFIT_AUDIENCE_ITEMS } from "@/data/landingData";
@@ -28,7 +29,7 @@ export const WhoCanBenefitSection: React.FC = () => {
     <section
       id="who-can-benefit"
       aria-label="Who Can Benefit From Our SMM Services"
-      className="relative overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
     >
       {/* Background Capa Wave Image */}
       {!capaError && (
@@ -36,11 +37,13 @@ export const WhoCanBenefitSection: React.FC = () => {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
-          <img
+          <Image
             src="/images/Capa.png"
             alt=""
+            fill
+            sizes="100vw"
             onError={() => setCapaError(true)}
-            className="h-full w-full object-cover object-center opacity-80"
+            className="object-cover object-center opacity-80"
           />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,rgba(217,107,39,0.08)_0%,rgba(7,5,4,0.55)_75%)]" />
         </div>
@@ -56,10 +59,7 @@ export const WhoCanBenefitSection: React.FC = () => {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="text-left lg:col-span-5"
           >
-            <div
-              aria-hidden="true"
-              className="mb-3 flex items-center gap-2"
-            >
+            <div aria-hidden="true" className="mb-3 flex items-center gap-2">
               {TOP_SPARKLES.map((star, idx) => (
                 <motion.svg
                   key={idx}
@@ -97,11 +97,11 @@ export const WhoCanBenefitSection: React.FC = () => {
             <div className="mt-6">
               <GlowButton
                 variant="primary"
-                href="#hero"
+                href="#home"
                 className="rounded-lg px-4 py-2 text-xs font-semibold"
               >
                 <span>Don&apos;t Wait</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </GlowButton>
             </div>
           </motion.div>
@@ -116,6 +116,7 @@ export const WhoCanBenefitSection: React.FC = () => {
           >
             {BENEFIT_AUDIENCE_ITEMS.map((item) => {
               const isOpen = openId === item.id;
+              const panelId = `benefit-panel-${item.id}`;
 
               return (
                 <div
@@ -130,8 +131,9 @@ export const WhoCanBenefitSection: React.FC = () => {
                     type="button"
                     onClick={() => handleToggle(item.id)}
                     aria-expanded={isOpen}
-                    className={`flex w-full items-center justify-between gap-4 text-left cursor-pointer ${
-                      isOpen ? "px-6 pt-5 pb-2" : "px-2 py-4"
+                    aria-controls={panelId}
+                    className={`flex w-full cursor-pointer items-center justify-between gap-4 text-left ${
+                      isOpen ? "px-5 pt-5 pb-2 sm:px-6" : "px-2 py-4"
                     }`}
                   >
                     <span
@@ -150,9 +152,15 @@ export const WhoCanBenefitSection: React.FC = () => {
                       }`}
                     >
                       {isOpen ? (
-                        <Minus className="h-3.5 w-3.5 stroke-[2.75]" />
+                        <Minus
+                          className="h-3.5 w-3.5 stroke-[2.75]"
+                          aria-hidden="true"
+                        />
                       ) : (
-                        <Plus className="h-3.5 w-3.5 stroke-[2.75]" />
+                        <Plus
+                          className="h-3.5 w-3.5 stroke-[2.75]"
+                          aria-hidden="true"
+                        />
                       )}
                     </span>
                   </button>
@@ -161,13 +169,14 @@ export const WhoCanBenefitSection: React.FC = () => {
                     {isOpen && (
                       <motion.div
                         key="content"
+                        id={panelId}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pt-1 pb-5 pr-12 text-xs leading-[1.65] text-white/95 sm:text-[13px]">
+                        <div className="px-5 pt-1 pb-5 pr-6 text-xs leading-[1.65] text-white/95 sm:px-6 sm:pr-12 sm:text-[13px]">
                           {item.description}
                         </div>
                       </motion.div>

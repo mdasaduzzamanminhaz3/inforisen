@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Plus, Minus } from "lucide-react";
 import { FAQ_ITEMS } from "@/data/landingData";
@@ -28,7 +29,7 @@ export const FaqSection: React.FC = () => {
     <section
       id="faq"
       aria-label="Most Asked Questions On Our SMM Panel"
-      className="relative overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
     >
       {/* Background Image: most-ask-bg */}
       {!bgError && (
@@ -36,11 +37,13 @@ export const FaqSection: React.FC = () => {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
-          <img
+          <Image
             src="/images/most-ask-bg.jpg"
             alt=""
+            fill
+            sizes="100vw"
             onError={() => setBgError(true)}
-            className="h-full w-full object-cover object-center opacity-75"
+            className="object-cover object-center opacity-75"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#070504]/80 via-[#070504]/45 to-[#070504]/55" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#070504]/65 via-transparent to-[#070504]/75" />
@@ -113,6 +116,7 @@ export const FaqSection: React.FC = () => {
           >
             {FAQ_ITEMS.map((item) => {
               const isOpen = openId === item.id;
+              const panelId = `faq-panel-${item.id}`;
 
               return (
                 <div
@@ -127,8 +131,9 @@ export const FaqSection: React.FC = () => {
                     type="button"
                     onClick={() => handleToggle(item.id)}
                     aria-expanded={isOpen}
+                    aria-controls={panelId}
                     className={`flex w-full items-center justify-between gap-4 text-left cursor-pointer ${
-                      isOpen ? "px-6 pt-5 pb-2" : "px-2 py-3.5"
+                      isOpen ? "px-5 pt-5 pb-2 sm:px-6" : "px-2 py-3.5"
                     }`}
                   >
                     <span
@@ -158,6 +163,7 @@ export const FaqSection: React.FC = () => {
                     {isOpen && (
                       <motion.div
                         key="faq-content"
+                        id={panelId}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -167,7 +173,7 @@ export const FaqSection: React.FC = () => {
                         }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pt-1 pb-5 pr-12 text-xs leading-[1.65] text-white/95 sm:text-[13px]">
+                        <div className="px-5 pt-1 pb-5 pr-6 text-xs leading-[1.65] text-white/95 sm:px-6 sm:pr-12 sm:text-[13px]">
                           {item.answer}
                         </div>
                       </motion.div>

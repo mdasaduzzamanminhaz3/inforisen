@@ -1,9 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Lock } from "lucide-react";
 import { GlowButton } from "@/components/ui/GlowButton";
+
+const MotionImage = motion.create(Image);
 
 const HEADER_SPARKLES = [
   { size: "h-2 w-2", delay: 0 },
@@ -24,7 +27,7 @@ export const AffiliateSection: React.FC = () => {
     <section
       id="affiliate-panel"
       aria-label="Affiliate and Child Panel Program"
-      className="relative overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
     >
       {/* Top-Right Warm Ambient Light Wash */}
       <div
@@ -126,23 +129,32 @@ export const AffiliateSection: React.FC = () => {
 
               {/* Center Foreground: affiliate-women */}
               {!imgErrors["affiliate-women"] ? (
-                <img
+                <Image
                   src="/images/affiliate-women.png"
                   alt="Affiliate partner giving thumbs up"
+                  width={275}
+                  height={370}
+                  sizes="(max-width: 640px) 240px, 275px"
                   onError={() => handleImgError("affiliate-women")}
                   className="relative z-10 h-full w-auto max-w-[275px] translate-x-2 object-contain object-bottom drop-shadow-[0_16px_28px_rgba(0,0,0,0.75)]"
                 />
               ) : (
                 <div className="relative z-10 mb-8 flex h-64 w-52 items-center justify-center rounded-2xl border border-dashed border-white/30 bg-[#19120E] p-4 text-center text-xs text-zinc-300">
-                  Place <code className="text-white">public/images/affiliate-women.png</code>
+                  Place{" "}
+                  <code className="text-white">
+                    public/images/affiliate-women.png
+                  </code>
                 </div>
               )}
 
               {/* Top-Right Floating Badge: network-connection */}
               {!imgErrors["network-connection"] && (
-                <motion.img
+                <MotionImage
                   src="/images/network-connection.png"
                   alt="Affiliate network connection"
+                  width={108}
+                  height={108}
+                  sizes="(max-width: 640px) 88px, 108px"
                   onError={() => handleImgError("network-connection")}
                   animate={{ y: [0, -4, 0] }}
                   transition={{
@@ -150,15 +162,18 @@ export const AffiliateSection: React.FC = () => {
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="pointer-events-none absolute top-[22px] right-[18px] z-20 h-[96px] w-[96px] object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.75)] sm:top-[24px] sm:right-[26px] sm:h-[108px] sm:w-[108px]"
+                  className="pointer-events-none absolute top-[20px] right-[12px] z-20 h-[88px] w-[88px] object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.75)] sm:top-[24px] sm:right-[26px] sm:h-[108px] sm:w-[108px]"
                 />
               )}
 
               {/* Bottom-Left Overlapping Control Console: operating-device */}
               {!imgErrors["operating-device"] && (
-                <motion.img
+                <MotionImage
                   src="/images/operating-device.png"
                   alt="Child panel control console"
+                  width={118}
+                  height={118}
+                  sizes="(max-width: 640px) 96px, 118px"
                   onError={() => handleImgError("operating-device")}
                   animate={{ y: [0, 4, 0] }}
                   transition={{
@@ -166,7 +181,7 @@ export const AffiliateSection: React.FC = () => {
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="pointer-events-none absolute bottom-[6px] left-[36px] z-20 h-[108px] w-[108px] object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)] sm:bottom-[8px] sm:left-[52px] sm:h-[118px] sm:w-[118px]"
+                  className="pointer-events-none absolute bottom-[6px] left-[16px] z-20 h-[96px] w-[96px] object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)] sm:bottom-[8px] sm:left-[52px] sm:h-[118px] sm:w-[118px]"
                 />
               )}
             </div>

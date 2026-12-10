@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Lock } from "lucide-react";
 import { GlowButton } from "@/components/ui/GlowButton";
@@ -12,7 +13,8 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24"
+      aria-label="Inforisen Hero Section"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] pt-28 pb-16 sm:pt-36 sm:pb-24"
     >
       {/* Background Image Layer + Smooth Edge Vignette */}
       <div
@@ -20,11 +22,14 @@ export const HeroSection: React.FC = () => {
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         {!bgImgError && (
-          <img
+          <Image
             src="/images/bg.png"
             alt=""
+            fill
+            priority
+            sizes="100vw"
             onError={() => setBgImgError(true)}
-            className="h-full w-full object-cover object-center opacity-45"
+            className="object-cover object-center opacity-45"
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-[#070504]/75 via-[#070504]/45 to-[#070504]" />
@@ -85,8 +90,8 @@ export const HeroSection: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="mt-7 flex flex-wrap items-center gap-3.5"
             >
-              <GlowButton id="hero" variant="primary" href="#services">
-                <Lock className="h-3.5 w-3.5 text-white" />
+              <GlowButton variant="primary" href="#services">
+                <Lock className="h-3.5 w-3.5 text-white" aria-hidden="true" />
                 <span>Sign In</span>
               </GlowButton>
 
@@ -105,9 +110,13 @@ export const HeroSection: React.FC = () => {
           >
             {!heroImgError ? (
               <div className="relative w-full max-w-[490px] overflow-hidden rounded-3xl">
-                <img
+                <Image
                   src="/images/Hero-Image.png"
                   alt="Inforisen SMM panel showcase"
+                  width={490}
+                  height={490}
+                  priority
+                  sizes="(max-width: 640px) 100vw, 490px"
                   onError={() => setHeroImgError(true)}
                   className="h-auto w-full object-contain drop-shadow-[0_24px_45px_rgba(0,0,0,0.85)]"
                 />
@@ -119,7 +128,9 @@ export const HeroSection: React.FC = () => {
                 </p>
                 <p className="mt-1 text-xs text-zinc-400">
                   Check file path:{" "}
-                  <code className="text-zinc-200">public/images/hero-image.png</code>
+                  <code className="text-zinc-200">
+                    public/images/Hero-Image.png
+                  </code>
                 </p>
               </div>
             )}

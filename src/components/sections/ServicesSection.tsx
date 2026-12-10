@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { PLATFORM_TABS } from "@/data/landingData";
 import { GlowButton } from "@/components/ui/GlowButton";
+
+const MotionImage = motion.create(Image);
 
 const TOP_SPARKLES = [
   { size: "h-2 w-2", delay: 0 },
@@ -29,7 +32,7 @@ export const ServicesSection: React.FC = () => {
     <section
       id="services"
       aria-label="SMM Panel Services"
-      className="relative overflow-hidden py-16 sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-16 sm:py-24"
     >
       {/* Top & Side Warm Glows */}
       <div
@@ -100,10 +103,11 @@ export const ServicesSection: React.FC = () => {
               <button
                 key={tab.id}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setSelectedId(tab.id)}
-                className={`group inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                className={`group inline-flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all duration-200 ${
                   isActive
-                    ? "btn-orange-glow text-white scale-[1.02]"
+                    ? "btn-orange-glow scale-[1.02] text-white"
                     : "border border-white/[0.08] bg-[#15110E] text-zinc-200 hover:border-[#FF6B1A]/45 hover:bg-[#1E1611] hover:text-white"
                 }`}
               >
@@ -127,7 +131,7 @@ export const ServicesSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-8 overflow-hidden rounded-2xl border border-[#FF6B1A]/20 bg-[#120E0B]/95 p-6 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.85)]"
+          className="relative mt-8 overflow-hidden rounded-2xl border border-[#FF6B1A]/20 bg-[#120E0B]/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.85)] sm:p-10"
         >
           {/* Subtle Warm Inner Glow */}
           <div
@@ -154,9 +158,12 @@ export const ServicesSection: React.FC = () => {
 
                 {/* Top-Left: love */}
                 {!imgErrors.love && (
-                  <motion.img
+                  <MotionImage
                     src="/images/love.png"
                     alt="Engagement love icon"
+                    width={80}
+                    height={80}
+                    sizes="(max-width: 640px) 64px, 80px"
                     onError={() => handleImgError("love")}
                     animate={{ y: [0, -6, 0] }}
                     transition={{
@@ -170,9 +177,12 @@ export const ServicesSection: React.FC = () => {
 
                 {/* Bottom-Left: arrow (Target & Arrow) */}
                 {!imgErrors.arrow && (
-                  <motion.img
+                  <MotionImage
                     src="/images/arrow.png"
                     alt="Targeted reach arrow"
+                    width={128}
+                    height={128}
+                    sizes="(max-width: 640px) 112px, 128px"
                     onError={() => handleImgError("arrow")}
                     animate={{ y: [0, 5, 0] }}
                     transition={{
@@ -186,9 +196,12 @@ export const ServicesSection: React.FC = () => {
 
                 {/* Top/Right Back: facebook-1 */}
                 {!imgErrors["facebook-1"] && (
-                  <motion.img
+                  <MotionImage
                     src="/images/facebook-1.png"
                     alt={`${activeTab.name} social emblem`}
+                    width={112}
+                    height={112}
+                    sizes="(max-width: 640px) 96px, 112px"
                     onError={() => handleImgError("facebook-1")}
                     animate={{ y: [0, -5, 0] }}
                     transition={{
@@ -202,9 +215,12 @@ export const ServicesSection: React.FC = () => {
 
                 {/* Bottom-Right: roket */}
                 {!imgErrors.roket && (
-                  <motion.img
+                  <MotionImage
                     src="/images/roket.png"
                     alt="Fast growth rocket"
+                    width={112}
+                    height={112}
+                    sizes="(max-width: 640px) 96px, 112px"
                     onError={() => handleImgError("roket")}
                     animate={{ y: [0, -7, 0] }}
                     transition={{
@@ -218,15 +234,21 @@ export const ServicesSection: React.FC = () => {
 
                 {/* Center Foreground: services-women */}
                 {!imgErrors["services-women"] ? (
-                  <img
+                  <Image
                     src="/images/services-women.png"
                     alt="SMM specialist with laptop"
+                    width={230}
+                    height={340}
+                    sizes="230px"
                     onError={() => handleImgError("services-women")}
                     className="relative z-10 h-full w-auto max-w-[230px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.85)]"
                   />
                 ) : (
                   <div className="relative z-10 flex h-60 w-52 flex-col items-center justify-center rounded-2xl border border-dashed border-[#FF6B1A]/35 bg-[#19120E] p-4 text-center text-xs text-zinc-400">
-                    Place <code className="text-zinc-200">public/images/services-women.png</code>
+                    Place{" "}
+                    <code className="text-zinc-200">
+                      public/images/services-women.png
+                    </code>
                   </div>
                 )}
               </div>
@@ -248,7 +270,7 @@ export const ServicesSection: React.FC = () => {
                     className="rounded-lg px-4 py-2.5 text-xs font-semibold"
                   >
                     <span>{activeTab.ctaText}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </GlowButton>
                 </div>
               </div>
@@ -257,16 +279,22 @@ export const ServicesSection: React.FC = () => {
         </motion.div>
 
         {/* Bottom CTA */}
-        <div className="mt-8 flex justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 flex justify-center"
+        >
           <GlowButton
             variant="primary"
             href="#features"
             className="rounded-lg px-5 py-2.5 text-xs font-semibold"
           >
             <span>View More Services &amp; Prices</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </GlowButton>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

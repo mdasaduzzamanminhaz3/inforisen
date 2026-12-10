@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { BLOG_POSTS_DATA } from "@/data/landingData";
@@ -23,11 +24,22 @@ export const BlogSection: React.FC = () => {
     setImgErrors((prev) => ({ ...prev, [id]: true }));
   };
 
+  useEffect(() => {
+    if (!selectedPost) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedPost(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedPost]);
+
   return (
     <section
       id="blogs"
       aria-label="Recently Posted Blog"
-      className="relative overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
     >
       {/* Top & Side Warm Ambient Glows */}
       <div
@@ -106,14 +118,18 @@ export const BlogSection: React.FC = () => {
                 className="group flex flex-col text-left"
               >
                 {/* Thumbnail Box + Bottom-Right Category Pill */}
-                <div
+                <button
+                  type="button"
                   onClick={() => setSelectedPost(post)}
-                  className="relative aspect-[16/10.5] w-full cursor-pointer overflow-hidden rounded-2xl border border-white/[0.08] bg-[#161210]"
+                  aria-label={`Read ${post.title}`}
+                  className="relative aspect-[16/10.5] w-full cursor-pointer overflow-hidden rounded-2xl border border-white/[0.08] bg-[#161210] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B1A]"
                 >
                   {!hasError ? (
-                    <img
+                    <Image
                       src={post.imageSrc}
                       alt={post.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       onError={() => handleImgError(post.id)}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
@@ -124,10 +140,10 @@ export const BlogSection: React.FC = () => {
                   )}
 
                   {/* Bottom-Right Tag Badge Matching Screenshot */}
-                  <span className="pointer-events-none absolute right-3 bottom-3 rounded-md bg-white px-2.5 py-1 text-[10.5px] font-semibold text-[#18181B] shadow-md">
+                  <span className="pointer-events-none absolute right-3 bottom-3 z-10 rounded-md bg-white px-2.5 py-1 text-[10.5px] font-semibold text-[#18181B] shadow-md">
                     {post.badge}
                   </span>
-                </div>
+                </button>
 
                 {/* Date */}
                 <p className="mt-4 text-[11px] font-medium text-zinc-400">
@@ -135,11 +151,14 @@ export const BlogSection: React.FC = () => {
                 </p>
 
                 {/* Orange Article Title */}
-                <h3
-                  onClick={() => setSelectedPost(post)}
-                  className="mt-1.5 cursor-pointer text-[14.5px] font-bold leading-[1.4] tracking-tight text-[#FF6B1A] transition-colors group-hover:text-[#FF8542]"
-                >
-                  {post.title}
+                <h3 className="mt-1.5 text-[14.5px] font-bold leading-[1.4] tracking-tight text-[#FF6B1A] transition-colors group-hover:text-[#FF8542]">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPost(post)}
+                    className="cursor-pointer text-left focus:outline-none focus-visible:underline"
+                  >
+                    {post.title}
+                  </button>
                 </h3>
 
                 {/* Excerpt */}
@@ -164,7 +183,13 @@ export const BlogSection: React.FC = () => {
         </div>
 
         {/* Bottom Centered CTA Button */}
-        <div className="mt-11 flex justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-11 flex justify-center"
+        >
           <GlowButton
             variant="primary"
             href="#blogs"
@@ -173,7 +198,7 @@ export const BlogSection: React.FC = () => {
             <span>View Our All Blog Post</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </GlowButton>
-        </div>
+        </motion.div>
       </div>
 
       {/* Blog Article Preview Modal */}
@@ -187,6 +212,9 @@ export const BlogSection: React.FC = () => {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="blog-modal-title"
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -210,7 +238,10 @@ export const BlogSection: React.FC = () => {
                 <span>{selectedPost.date}</span>
               </div>
 
-              <h3 className="mt-3 pr-8 text-lg font-bold leading-snug text-white">
+              <h3
+                id="blog-modal-title"
+                className="mt-3 pr-8 text-lg font-bold leading-snug text-white"
+              >
                 {selectedPost.title}
               </h3>
 

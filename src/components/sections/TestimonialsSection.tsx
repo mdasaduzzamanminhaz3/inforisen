@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { TESTIMONIALS_DATA } from "@/data/landingData";
 
 const TOP_SPARKLES = [
@@ -16,11 +17,15 @@ const TOP_SPARKLES = [
 export const TestimonialsSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [avatarErrors, setAvatarErrors] = useState<Record<string, boolean>>({});
+  const [isDragging, setIsDragging] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
 
   const totalItems = TESTIMONIALS_DATA.length;
 
-  const orderedItems = useMemo(() => {
+  const currentMobileItem =
+    totalItems > 0 ? TESTIMONIALS_DATA[activeIndex % totalItems] : null;
+
+  const orderedDesktopItems = useMemo(() => {
     if (totalItems === 0) return [];
     const displayCount = Math.min(4, totalItems);
     return Array.from({ length: displayCount }, (_, offset) => {
@@ -39,6 +44,16 @@ export const TestimonialsSection: React.FC = () => {
     Math.max(12, Math.round(28 + progressRatio * 58))
   );
 
+  const handlePrev = () => {
+    if (totalItems <= 1) return;
+    setActiveIndex((prev) => (prev - 1 + totalItems) % totalItems);
+  };
+
+  const handleNext = () => {
+    if (totalItems <= 1) return;
+    setActiveIndex((prev) => (prev + 1) % totalItems);
+  };
+
   const handleAvatarError = (id: string) => {
     setAvatarErrors((prev) => ({ ...prev, [id]: true }));
   };
@@ -52,11 +67,98 @@ export const TestimonialsSection: React.FC = () => {
     setActiveIndex(nextIdx);
   };
 
+  const renderAuthorAndCard = (
+    item: (typeof TESTIMONIALS_DATA)[number],
+    options: { isEdgeCard?: boolean; fullWidthMobile?: boolean }
+  ) => {
+    const { isEdgeCard = false, fullWidthMobile = false } = options;
+    const hasAvatarError = avatarErrors[item.id];
+    const imageUrl = item.avatarSrc || item.avatar || "";
+    const ratingCount = Math.min(5, Math.max(0, Number(item.rating) || 0));
+    const initials = item.name
+      .split(" ")
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+
+    return (
+      <>
+        <div className="relative">
+          <div
+            className={`rounded-2xl border bg-gradient-to-b from-[#16100C] via-[#0C0907] to-[#080605] p-5 sm:p-7 transition-colors duration-300 ${
+              isEdgeCard
+                ? "border-white/[0.08]"
+                : "border-[#9C5221]/75 shadow-[0_0_32px_rgba(217,107,39,0.08)]"
+            }`}
+          >
+            <div className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#1B1715] px-2.5 py-1.5">
+              {Array.from({ length: ratingCount }).map((_, starIdx) => (
+                <Star
+                  key={starIdx}
+                  className="h-3.5 w-3.5 fill-white text-white"
+                  aria-hidden="true"
+                />
+              ))}
+            </div>
+
+            <p
+              className={`mt-4 text-[12.5px] leading-[1.68] text-zinc-200 ${
+                fullWidthMobile ? "min-h-0" : "min-h-[108px]"
+              }`}
+            >
+              &ldquo;{item.quote}&rdquo;
+            </p>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="ml-6 h-0 w-0 border-x-[9px] border-t-[10px] border-x-transparent border-t-[#191513]"
+          />
+        </div>
+
+        <div className="mt-2.5 flex items-center gap-3 px-1">
+          <div
+            className={`relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 transition-colors duration-300 ${
+              isEdgeCard
+                ? "border-zinc-600/50 bg-zinc-800"
+                : "border-[#F97316] bg-zinc-800"
+            }`}
+          >
+            {!hasAvatarError && imageUrl ? (
+              <Image
+                src={imageUrl}
+                alt={item.name}
+                fill
+                sizes="44px"
+                onError={() => handleAvatarError(item.id)}
+                className="object-cover grayscale"
+              />
+            ) : (
+              <span className="text-xs font-bold text-white">{initials}</span>
+            )}
+          </div>
+
+          <div className="min-w-0">
+            <h3
+              className={`truncate text-sm font-bold tracking-tight transition-colors duration-300 ${
+                isEdgeCard ? "text-[#C86D38]" : "text-[#FF6B1A]"
+              }`}
+            >
+              {item.name}
+            </h3>
+            <p className="truncate text-[11px] text-zinc-400">{item.role}</p>
+          </div>
+        </div>
+      </>
+    );
+  };
+
   return (
     <section
       id="testimonials"
       aria-label="Client Feedback and Testimonials"
-      className="relative overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
     >
       {/* Top & Center Warm Ambient Glows */}
       <div
@@ -115,18 +217,70 @@ export const TestimonialsSection: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Horizontal Cards Row (2 Center Highlighted + 2 Edge Dimmed Cards) */}
-        <div className="mt-12 flex items-start justify-center gap-4 overflow-hidden px-2 sm:gap-6 lg:gap-7">
-          {orderedItems.map(({ item, slotIndex }) => {
+        {/* Mobile & Tablet (< lg): Single Full-Width Readable Card + Controls */}
+        <div className="mt-10 px-4 lg:hidden">
+          {currentMobileItem && (
+            <motion.div
+              key={currentMobileItem.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-auto w-full max-w-md"
+            >
+              {renderAuthorAndCard(currentMobileItem, {
+                isEdgeCard: false,
+                fullWidthMobile: true,
+              })}
+            </motion.div>
+          )}
+
+          {totalItems > 1 && (
+            <div className="mt-6 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous testimonial"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-[#16110E] text-zinc-200 transition-colors hover:border-[#FF6B1A]/60 hover:text-white"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+
+              <div className="flex items-center gap-1.5">
+                {TESTIMONIALS_DATA.map((entry, idx) => {
+                  const isCurrent = idx === activeIndex;
+                  return (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`Testimonial ${idx + 1}`}
+                      aria-current={isCurrent ? "true" : undefined}
+                      className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+                        isCurrent
+                          ? "w-5 bg-[#FF6B1A]"
+                          : "w-2 bg-zinc-600 hover:bg-zinc-400"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next testimonial"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-[#16110E] text-zinc-200 transition-colors hover:border-[#FF6B1A]/60 hover:text-white"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Desktop (lg+): Horizontal Cards Row (2 Center Highlighted + 2 Edge Dimmed Cards) */}
+        <div className="mt-12 hidden items-start justify-center gap-6 overflow-hidden px-2 lg:flex xl:gap-7">
+          {orderedDesktopItems.map(({ item, slotIndex }) => {
             const isEdgeCard = slotIndex === 0 || slotIndex === 3;
-            const hasAvatarError = avatarErrors[item.id];
-            const imageUrl = item.avatarSrc || item.avatar || "";
-            const initials = item.name
-              .split(" ")
-              .map((part) => part[0])
-              .join("")
-              .slice(0, 2)
-              .toUpperCase();
 
             return (
               <motion.div
@@ -144,95 +298,25 @@ export const TestimonialsSection: React.FC = () => {
                 }}
                 onClick={() => {
                   if (slotIndex === 3) {
-                    setActiveIndex((prev) => (prev + 1) % totalItems);
+                    handleNext();
                   } else if (slotIndex === 0) {
-                    setActiveIndex(
-                      (prev) => (prev - 1 + totalItems) % totalItems
-                    );
+                    handlePrev();
                   }
                 }}
                 className={`flex shrink-0 flex-col ${
                   isEdgeCard
-                    ? "hidden w-[250px] cursor-pointer sm:block md:w-[300px] xl:w-[340px]"
-                    : "w-[310px] sm:w-[360px] md:w-[390px] xl:w-[420px]"
+                    ? "w-[300px] cursor-pointer xl:w-[340px]"
+                    : "w-[390px] xl:w-[420px]"
                 }`}
               >
-                {/* Quote Card Box + Speech Bubble Pointer */}
-                <div className="relative">
-                  <div
-                    className={`rounded-2xl border bg-gradient-to-b from-[#16100C] via-[#0C0907] to-[#080605] p-6 sm:p-7 transition-colors duration-300 ${
-                      isEdgeCard
-                        ? "border-white/[0.08]"
-                        : "border-[#9C5221]/75 shadow-[0_0_32px_rgba(217,107,39,0.08)]"
-                    }`}
-                  >
-                    {/* 5 White Stars Pill */}
-                    <div className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#1B1715] px-2.5 py-1.5">
-                      {Array.from({ length: item.rating }).map((_, starIdx) => (
-                        <Star
-                          key={starIdx}
-                          className="h-3.5 w-3.5 fill-white text-white"
-                        />
-                      ))}
-                    </div>
-
-                    {/* Testimonial Quote */}
-                    <p className="mt-4 min-h-[108px] text-[12px] leading-[1.65] text-zinc-200 sm:text-[12.5px]">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                  </div>
-
-                  {/* Downward Speech Triangle Pointer */}
-                  <div
-                    aria-hidden="true"
-                    className="ml-6 h-0 w-0 border-x-[9px] border-t-[10px] border-x-transparent border-t-[#191513]"
-                  />
-                </div>
-
-                {/* Author Row Below Pointer */}
-                <div className="mt-2.5 flex items-center gap-3 px-1">
-                  <div
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 transition-colors duration-300 ${
-                      isEdgeCard
-                        ? "border-zinc-600/50 bg-zinc-800"
-                        : "border-[#F97316] bg-zinc-800"
-                    }`}
-                  >
-                    {!hasAvatarError && imageUrl ? (
-                      <img
-                        src={imageUrl}
-                        alt={item.name}
-                        loading="lazy"
-                        onError={() => handleAvatarError(item.id)}
-                        className="h-full w-full object-cover grayscale"
-                      />
-                    ) : (
-                      <span className="text-xs font-bold text-white">
-                        {initials}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="min-w-0">
-                    <h3
-                      className={`truncate text-sm font-bold tracking-tight transition-colors duration-300 ${
-                        isEdgeCard ? "text-[#C86D38]" : "text-[#FF6B1A]"
-                      }`}
-                    >
-                      {item.name}
-                    </h3>
-                    <p className="truncate text-[11px] text-zinc-400">
-                      {item.role}
-                    </p>
-                  </div>
-                </div>
+                {renderAuthorAndCard(item, { isEdgeCard })}
               </motion.div>
             );
           })}
         </div>
 
-        {/* Bottom Scrubber / Progress Track */}
-        <div className="mx-auto mt-12 max-w-4xl px-6 sm:px-10">
+        {/* Bottom Scrubber / Progress Track (Desktop) */}
+        <div className="mx-auto mt-12 hidden max-w-4xl px-6 sm:px-10 lg:block">
           <div
             ref={trackRef}
             role="slider"
@@ -241,14 +325,22 @@ export const TestimonialsSection: React.FC = () => {
             aria-valuemin={1}
             aria-valuemax={totalItems}
             aria-valuenow={activeIndex + 1}
+            onPointerDown={(e) => {
+              setIsDragging(true);
+              updateIndexFromClientX(e.clientX);
+            }}
+            onPointerMove={(e) => {
+              if (!isDragging) return;
+              updateIndexFromClientX(e.clientX);
+            }}
+            onPointerUp={() => setIsDragging(false)}
+            onPointerCancel={() => setIsDragging(false)}
             onClick={(e) => updateIndexFromClientX(e.clientX)}
             onKeyDown={(e) => {
               if (e.key === "ArrowRight") {
-                setActiveIndex((prev) => (prev + 1) % totalItems);
+                handleNext();
               } else if (e.key === "ArrowLeft") {
-                setActiveIndex(
-                  (prev) => (prev - 1 + totalItems) % totalItems
-                );
+                handlePrev();
               }
             }}
             className="relative flex h-5 cursor-pointer items-center select-none"

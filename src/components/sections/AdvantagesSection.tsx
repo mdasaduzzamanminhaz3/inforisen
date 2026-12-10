@@ -18,8 +18,10 @@ import { ADVANTAGES_DATA } from "@/data/landingData";
 import { GlowButton } from "@/components/ui/GlowButton";
 import type { AdvantageItem } from "@/types/landing";
 
+type AdvantageIconKey = NonNullable<AdvantageItem["iconKey"]>;
+
 const ADVANTAGE_ICON_MAP: Record<
-  AdvantageItem["iconKey"],
+  AdvantageIconKey,
   React.FC<{ className?: string }>
 > = {
   star: FcRating,
@@ -46,7 +48,7 @@ export const AdvantagesSection: React.FC = () => {
     <section
       id="advantages"
       aria-label="Advantages of Using Our Top SMM Panels Services"
-      className="relative overflow-hidden bg-[#070504] py-16 sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-16 sm:py-24"
     >
       {/* Warm Ambient Side & Center Glows */}
       <div
@@ -111,10 +113,12 @@ export const AdvantagesSection: React.FC = () => {
         </motion.div>
 
         {/* Warm Bronze Framed Outer Container + 3x3 Grid */}
-        <div className="mt-11 rounded-3xl border border-[#7C3A12]/45 bg-gradient-to-b from-[#2B1609]/55 via-[#1C0E06]/45 to-[#120904]/55 p-4 sm:p-7 shadow-[0_0_60px_rgba(180,83,9,0.12)]">
+        <div className="mt-11 rounded-3xl border border-[#8A461C]/50 bg-gradient-to-b from-[#2B1609]/55 via-[#1C0E06]/45 to-[#120904]/55 p-4 shadow-[0_0_60px_rgba(180,83,9,0.12)] sm:p-7">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {ADVANTAGES_DATA.map((item, index) => {
-              const IconComponent = ADVANTAGE_ICON_MAP[item.iconKey];
+              const IconComponent =
+                (item.iconKey ? ADVANTAGE_ICON_MAP[item.iconKey] : undefined) ??
+                FcRating;
 
               return (
                 <motion.div
@@ -128,10 +132,10 @@ export const AdvantagesSection: React.FC = () => {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   whileHover={{ y: -3 }}
-                  className="group relative flex min-h-[275px] flex-col rounded-2xl border border-[#8A4316]/35 bg-gradient-to-b from-[#17110D] via-[#110C09] to-[#0B0705] p-6 transition-all duration-300 hover:border-[#FF6B1A]/65"
+                  className="group relative flex min-h-[275px] flex-col rounded-2xl border border-[#8A461C]/40 bg-gradient-to-b from-[#17110D] via-[#110C09] to-[#0B0705] p-6 transition-all duration-300 hover:border-[#FF6B1A]/70 hover:shadow-[0_12px_30px_rgba(255,107,26,0.08)]"
                 >
                   {/* Top-Left Icon Tile */}
-                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#1F1813] shadow-inner transition-transform duration-300 group-hover:scale-105">
+                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#1F1813] shadow-inner transition-transform duration-300 group-hover:scale-105 group-hover:border-[#FF6B1A]/30">
                     <IconComponent className="h-6 w-6" />
                   </div>
 
@@ -151,7 +155,13 @@ export const AdvantagesSection: React.FC = () => {
         </div>
 
         {/* Bottom Centered CTA Button */}
-        <div className="mt-9 flex justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-9 flex justify-center"
+        >
           <GlowButton
             variant="primary"
             href="#hero"
@@ -160,7 +170,7 @@ export const AdvantagesSection: React.FC = () => {
             <span>Buy Now</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </GlowButton>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

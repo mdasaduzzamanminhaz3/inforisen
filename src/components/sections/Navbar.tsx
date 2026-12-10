@@ -20,6 +20,30 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const handleSelectNav = (href: string) => {
+    setActiveHash(href);
+    setMobileMenuOpen(false);
+  };
+
   return (
     <motion.header
       initial={{ y: -20, opacity: 0 }}
@@ -30,25 +54,26 @@ export const Navbar: React.FC = () => {
       }`}
     >
       <div
-        className={`relative mx-auto max-w-6xl overflow-hidden rounded-2xl md:rounded-full border transition-all duration-300 ${
+        className={`relative mx-auto max-w-6xl rounded-2xl lg:rounded-full border transition-all duration-300 ${
           scrolled
-            ? "border-[#FF6B1A]/25 bg-[#0C0907]/90 backdrop-blur-xl px-4 sm:px-6 py-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.88),0_0_24px_rgba(243,88,10,0.12)]"
-            : "border-white/[0.08] bg-[#0B0806]/80 backdrop-blur-md px-4 sm:px-6 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.65)]"
+            ? "border-[#FF6B1A]/25 bg-[#0C0907]/92 backdrop-blur-xl px-4 sm:px-6 py-2.5 shadow-[0_14px_38px_rgba(0,0,0,0.88),0_0_24px_rgba(243,88,10,0.12)]"
+            : "border-white/[0.08] bg-[#0B0806]/85 backdrop-blur-md px-4 sm:px-6 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.65)]"
         }`}
       >
         {/* Subtle Bottom Center Warm Amber Glow Contained Inside Curve */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-full overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-full overflow-hidden rounded-2xl lg:rounded-full"
         >
           <div className="mx-auto h-20 w-[420px] translate-y-12 rounded-full bg-[#D97724]/20 blur-2xl" />
         </div>
 
-        <div className="relative flex items-center justify-between">
+        <div className="relative z-10 flex items-center justify-between gap-3">
           {/* Left: Brand Logo */}
           <a
             href="#home"
-            className="group flex items-center text-[21px] font-extrabold tracking-tight text-white"
+            onClick={() => handleSelectNav("#home")}
+            className="group flex shrink-0 items-center text-lg sm:text-[21px] font-extrabold tracking-tight text-white"
           >
             <span className="transition-colors duration-300 group-hover:text-[#FF7A2F]">
               Inforisen
@@ -56,15 +81,18 @@ export const Navbar: React.FC = () => {
           </a>
 
           {/* Center: Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-6 xl:gap-8"
+          >
             {NAV_ITEMS.map((item) => {
               const isActive = activeHash === item.href;
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setActiveHash(item.href)}
-                  className={`relative text-[13.5px] font-medium transition-colors duration-200 ${
+                  onClick={() => handleSelectNav(item.href)}
+                  className={`relative whitespace-nowrap text-[13.5px] font-medium transition-colors duration-200 ${
                     isActive ? "text-white" : "text-zinc-300 hover:text-white"
                   }`}
                 >
@@ -80,13 +108,14 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Right: Lock + Sign Up + Desert Day/Night Toggle */}
-          <div className="flex items-center gap-3.5">
+          {/* Right: Lock + Sign Up + Desert Day/Night Toggle + Mobile/Tablet Menu */}
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3.5">
             <a
-              href="#hero"
-              className="hidden sm:inline-flex items-center gap-2 text-[13.5px] font-semibold text-white hover:text-[#FF7A2F] transition-colors"
+              href="#home"
+              onClick={() => handleSelectNav("#home")}
+              className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap text-[13.5px] font-semibold text-white transition-colors hover:text-[#FF7A2F]"
             >
-              <Lock className="h-3.5 w-3.5 text-zinc-300" />
+              <Lock className="h-3.5 w-3.5 text-zinc-300" aria-hidden="true" />
               <span>Sign Up</span>
             </a>
 
@@ -94,8 +123,9 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               aria-label="Toggle Theme Switch"
-              onClick={() => setIsDayMode(!isDayMode)}
-              className="relative h-8 w-[68px] overflow-hidden rounded-full border border-amber-400/40 p-1 shadow-inner transition-all duration-500 cursor-pointer"
+              aria-pressed={!isDayMode}
+              onClick={() => setIsDayMode((prev) => !prev)}
+              className="relative h-7 w-[58px] sm:h-8 sm:w-[68px] shrink-0 overflow-hidden rounded-full border border-amber-400/40 p-1 shadow-inner transition-all duration-500 cursor-pointer"
               style={{
                 background: isDayMode
                   ? "linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #D97706 100%)"
@@ -107,6 +137,7 @@ export const Navbar: React.FC = () => {
                 viewBox="0 0 68 32"
                 className="pointer-events-none absolute inset-0 h-full w-full"
                 fill="none"
+                aria-hidden="true"
               >
                 {isDayMode ? (
                   <>
@@ -147,65 +178,81 @@ export const Navbar: React.FC = () => {
 
               {/* Sliding Sun / Moon Knob */}
               <motion.div
-                animate={{ x: isDayMode ? 34 : 0 }}
+                animate={{ x: isDayMode ? 28 : 0 }}
                 transition={{ type: "spring", stiffness: 450, damping: 28 }}
-                className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)]"
+                className="relative z-10 flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)]"
               >
                 {isDayMode ? (
-                  <span className="h-3.5 w-3.5 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 ring-2 ring-amber-300/60" />
+                  <span className="h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 ring-2 ring-amber-300/60" />
                 ) : (
-                  <span className="h-3.5 w-3.5 rounded-full bg-slate-800 shadow-[inset_-3px_-2px_0_0_#FDE047]" />
+                  <span className="h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full bg-slate-800 shadow-[inset_-3px_-2px_0_0_#FDE047]" />
                 )}
               </motion.div>
             </button>
 
-            {/* Mobile Hamburger Button */}
+            {/* Mobile & Tablet Menu Button */}
             <button
               type="button"
               aria-label="Toggle Menu"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="inline-flex md:hidden items-center justify-center rounded-xl border border-white/10 bg-[#16110E] p-2 text-zinc-300 hover:text-white"
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="inline-flex lg:hidden items-center justify-center rounded-xl border border-white/10 bg-[#16110E] p-2 text-zinc-300 hover:border-[#FF6B1A]/50 hover:text-white transition-colors cursor-pointer"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* Mobile Drawer */}
-        <AnimatePresence>
+        {/* Mobile & Tablet Drawer */}
+        <AnimatePresence initial={false}>
           {mobileMenuOpen && (
             <motion.div
+              key="mobile-nav-drawer"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25 }}
-              className="md:hidden overflow-hidden border-t border-white/10 mt-3 pt-4 pb-2"
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 lg:hidden overflow-hidden border-t border-white/10 mt-3 pt-3 pb-2"
             >
-              <div className="flex flex-col space-y-2.5">
-                {NAV_ITEMS.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => {
-                      setActiveHash(item.href);
-                      setMobileMenuOpen(false);
-                    }}
-                    className="text-sm font-medium text-zinc-300 hover:text-[#FF6B1A] transition-colors py-1"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-                <div className="pt-2 border-t border-white/10">
+              <nav
+                aria-label="Mobile Navigation"
+                className="flex flex-col space-y-1"
+              >
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeHash === item.href;
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => handleSelectNav(item.href)}
+                      className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                        isActive
+                          ? "bg-[#FF6B1A]/15 text-[#FF6B1A]"
+                          : "text-zinc-200 hover:bg-white/5 hover:text-[#FF6B1A]"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B1A]" />
+                      )}
+                    </a>
+                  );
+                })}
+                <div className="pt-2 mt-1 border-t border-white/10">
                   <Link
-                    href="#hero"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl btn-orange-glow py-2.5 text-sm font-semibold text-white"
+                    href="#home"
+                    onClick={() => handleSelectNav("#home")}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E85D0C] to-[#FF6B1A] py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(255,107,26,0.35)] hover:brightness-110 transition-all"
                   >
-                    <Lock className="h-3.5 w-3.5" />
+                    <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Sign Up</span>
                   </Link>
                 </div>
-              </div>
+              </nav>
             </motion.div>
           )}
         </AnimatePresence>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Send, Globe } from "lucide-react";
 
@@ -35,7 +36,13 @@ const SERVICE_AREA_LINKS = [
   { label: "SMM Panel Pakistan", href: "#country-panels" },
 ];
 
-type SocialId = "facebook" | "instagram" | "linkedin" | "x" | "telegram" | "youtube";
+type SocialId =
+  | "facebook"
+  | "instagram"
+  | "linkedin"
+  | "x"
+  | "telegram"
+  | "youtube";
 
 const SOCIAL_ITEMS: Array<{
   id: SocialId;
@@ -85,7 +92,11 @@ const renderSocialIcon = (id: SocialId) => {
   switch (id) {
     case "facebook":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          className="h-3.5 w-3.5 fill-current"
+          aria-hidden="true"
+        >
           <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H6v3.2h2.8V22h4.7z" />
         </svg>
       );
@@ -104,26 +115,38 @@ const renderSocialIcon = (id: SocialId) => {
       );
     case "linkedin":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          className="h-3.5 w-3.5 fill-current"
+          aria-hidden="true"
+        >
           <path d="M6.9 8.5H3.8V19h3.1V8.5zM5.3 4a1.8 1.8 0 100 3.6A1.8 1.8 0 005.3 4zM19.8 13c0-2.9-1.6-4.8-4.1-4.8-1.9 0-2.8 1-3.3 1.8V8.5H9.3c0 .9 0 10.5 0 10.5h3.1v-5.9c0-.3 0-.6.1-.8.2-.6.8-1.3 1.8-1.3 1.3 0 1.8 1 1.8 2.4V19H19.8V13z" />
         </svg>
       );
     case "x":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          className="h-3.5 w-3.5 fill-current"
+          aria-hidden="true"
+        >
           <path d="M18.2 3h3.1l-6.8 7.8L22.5 21h-6.3l-4.9-6.4L5.7 21H2.6l7.3-8.4L2 3h6.4l4.4 5.9L18.2 3zm-1.1 16.1h1.7L7.5 4.8H5.7l11.4 14.3z" />
         </svg>
       );
     case "telegram":
-      return <Send className="h-3.5 w-3.5" />;
+      return <Send className="h-3.5 w-3.5" aria-hidden="true" />;
     case "youtube":
       return (
-        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          className="h-3.5 w-3.5 fill-current"
+          aria-hidden="true"
+        >
           <path d="M21.6 7.2a2.9 2.9 0 00-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 00-2 2A30 30 0 002 12a30 30 0 00.4 4.8 2.9 2.9 0 002 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 002-2A30 30 0 0022 12a30 30 0 00-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z" />
         </svg>
       );
     default:
-      return <Globe className="h-3.5 w-3.5" />;
+      return <Globe className="h-3.5 w-3.5" aria-hidden="true" />;
   }
 };
 
@@ -135,7 +158,7 @@ export const Footer: React.FC = () => {
     <footer
       id="footer"
       aria-label="Site Footer"
-      className="relative overflow-hidden bg-[#070504] pt-16 sm:pt-20"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] pt-16 sm:pt-20"
     >
       {/* Top & Bottom Warm Ambient Glows */}
       <div
@@ -159,9 +182,12 @@ export const Footer: React.FC = () => {
           <div className="max-w-sm">
             <a href="#hero" className="inline-flex items-center">
               {!logoError ? (
-                <img
+                <Image
                   src="/images/footer-logo.png"
                   alt="Inforisen"
+                  width={156}
+                  height={40}
+                  sizes="156px"
                   onError={() => setLogoError(true)}
                   className="h-9 w-auto object-contain sm:h-10"
                 />
@@ -208,7 +234,7 @@ export const Footer: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-2 gap-8 py-12 sm:grid-cols-3 lg:grid-cols-5"
+          className="grid grid-cols-2 gap-6 py-12 sm:grid-cols-3 sm:gap-8 lg:grid-cols-5"
         >
           {/* Column 1: Address & Email */}
           <div className="col-span-2 sm:col-span-1">
@@ -330,11 +356,14 @@ export const Footer: React.FC = () => {
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {!fullLogoError ? (
-            <img
+            <Image
               src="/images/footer-full-logo-image.png"
               alt="Inforisen"
+              width={1152}
+              height={260}
+              sizes="(max-width: 768px) 100vw, 1152px"
               onError={() => setFullLogoError(true)}
-              className="mx-auto max-h-[210px] w-full object-contain object-bottom sm:max-h-[260px]"
+              className="mx-auto h-auto max-h-[210px] w-full object-contain object-bottom sm:max-h-[260px]"
             />
           ) : (
             <div className="py-8 text-center text-6xl font-extrabold tracking-tight text-[#8A461C]/50 sm:text-8xl">

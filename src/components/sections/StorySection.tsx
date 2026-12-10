@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Lock } from "lucide-react";
 import { GlowButton } from "@/components/ui/GlowButton";
@@ -20,7 +21,7 @@ export const StorySection: React.FC = () => {
     <section
       id="about-story"
       aria-label="The Story Behind Inforisen"
-      className="relative overflow-hidden bg-[#070504] py-16 sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-16 sm:py-24"
     >
       {/* Top-Right & Left Ambient Warm Glows */}
       <div
@@ -43,10 +44,7 @@ export const StorySection: React.FC = () => {
             className="text-left lg:col-span-6"
           >
             {/* Top Sparkles Row */}
-            <div
-              aria-hidden="true"
-              className="mb-3 flex items-center gap-2"
-            >
+            <div aria-hidden="true" className="mb-3 flex items-center gap-2">
               {HEADER_SPARKLES.map((star, idx) => (
                 <motion.svg
                   key={idx}
@@ -101,10 +99,10 @@ export const StorySection: React.FC = () => {
             <div className="mt-6">
               <GlowButton
                 variant="primary"
-                href="#hero"
+                href="#home"
                 className="rounded-lg px-4 py-2 text-xs font-semibold"
               >
-                <Lock className="h-3.5 w-3.5 text-white" />
+                <Lock className="h-3.5 w-3.5 text-white" aria-hidden="true" />
                 <span>Sign Up for Free</span>
               </GlowButton>
             </div>
@@ -118,25 +116,25 @@ export const StorySection: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex items-center justify-center py-6 lg:col-span-6"
           >
-            <div className="relative flex h-[340px] w-[340px] items-center justify-center sm:h-[410px] sm:w-[410px]">
+            <div className="relative flex h-[320px] w-[320px] items-center justify-center sm:h-[410px] sm:w-[410px]">
               {/* Subtle Architectural Grid Under Rings */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-6 opacity-15 bg-[linear-gradient(to_right,rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(circle,black_45%,transparent_75%)]"
+                className="pointer-events-none absolute inset-6 bg-[linear-gradient(to_right,rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(circle,black_45%,transparent_75%)] opacity-15"
               />
 
               {/* Concentric Orange Rings */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute h-[380px] w-[380px] rounded-full border border-[#EA580C]/20 sm:h-[430px] sm:w-[430px]"
+                className="pointer-events-none absolute h-[310px] w-[310px] rounded-full border border-[#EA580C]/20 sm:h-[430px] sm:w-[430px]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute h-[310px] w-[310px] rounded-full border border-[#EA580C]/30 sm:h-[355px] sm:w-[355px]"
+                className="pointer-events-none absolute h-[250px] w-[250px] rounded-full border border-[#EA580C]/30 sm:h-[355px] sm:w-[355px]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute h-[240px] w-[240px] rounded-full border border-[#EA580C]/40 sm:h-[275px] sm:w-[275px]"
+                className="pointer-events-none absolute h-[195px] w-[195px] rounded-full border border-[#EA580C]/40 sm:h-[275px] sm:w-[275px]"
               />
 
               {/* Top-Right Decorative Curved Arrow */}
@@ -190,9 +188,12 @@ export const StorySection: React.FC = () => {
                 className="relative z-10 flex h-44 w-44 items-center justify-center rounded-full sm:h-52 sm:w-52"
               >
                 {!coinError ? (
-                  <img
+                  <Image
                     src="/images/bitCoin1.png"
                     alt="Inforisen coin emblem"
+                    width={208}
+                    height={208}
+                    sizes="(max-width: 640px) 176px, 208px"
                     onError={() => setCoinError(true)}
                     className="h-full w-full rounded-full object-contain drop-shadow-[0_0_32px_rgba(255,107,26,0.45)]"
                   />

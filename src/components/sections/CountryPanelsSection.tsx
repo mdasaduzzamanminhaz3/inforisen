@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { COUNTRY_PANELS_DATA } from "@/data/landingData";
 import type { CountryPanelItem } from "@/types/landing";
@@ -14,7 +15,7 @@ const TOP_SPARKLES = [
 ];
 
 const SUMMARY_FLAGS: Array<{
-  key: CountryPanelItem["countryKey"];
+  key: NonNullable<CountryPanelItem["countryKey"]>;
   label: string;
   src: string;
 }> = [
@@ -52,7 +53,7 @@ export const CountryPanelsSection: React.FC = () => {
     <section
       id="country-panels"
       aria-label="Best SMM Panel Provider By Countries"
-      className="relative overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
     >
       {/* Top & Left Warm Ambient Glows */}
       <div
@@ -131,7 +132,7 @@ export const CountryPanelsSection: React.FC = () => {
           {/* Desktop 2-Column Staggered Layout */}
           <div className="hidden md:grid md:grid-cols-12 md:gap-x-6">
             {/* Left Column: USA (top) & Bangladesh (lower) */}
-            <div className="space-y-12 md:col-span-6 md:pr-8">
+            <div className="space-y-12 md:col-span-6 md:pr-11">
               {usaItem && (
                 <CountryBranchCard
                   item={usaItem}
@@ -152,7 +153,7 @@ export const CountryPanelsSection: React.FC = () => {
             </div>
 
             {/* Right Column: Offset downward for India & UK */}
-            <div className="space-y-10 pt-24 md:col-span-6 md:pl-8">
+            <div className="space-y-10 pt-24 md:col-span-6 md:pl-11">
               {indiaItem && (
                 <CountryBranchCard
                   item={indiaItem}
@@ -232,12 +233,14 @@ export const CountryPanelsSection: React.FC = () => {
                     ease: "easeOut",
                   }}
                   whileHover={{ y: -2, scale: 1.04 }}
-                  className="flex h-10 w-16 items-center justify-center overflow-hidden rounded-[3px] border border-white/15 bg-[#191412] shadow sm:h-11 sm:w-[68px]"
+                  className="relative flex h-9 w-14 items-center justify-center overflow-hidden rounded-[3px] border border-white/15 bg-[#191412] shadow sm:h-11 sm:w-[68px]"
                 >
                   {!hasError ? (
-                    <img
+                    <Image
                       src={flag.src}
                       alt={flag.label}
+                      fill
+                      sizes="68px"
                       onError={() => handleFlagError(flag.key)}
                       className="h-full w-full object-cover"
                     />
@@ -285,8 +288,8 @@ const CountryBranchCard: React.FC<CountryBranchCardProps> = ({
         aria-hidden="true"
         className={`pointer-events-none absolute -top-2 -bottom-2 w-[38px] rounded-[24px] border-[#D96B27]/75 shadow-[0_0_18px_rgba(217,107,39,0.28)] ${
           isLeft
-            ? "-right-3 border-r-[2px] border-t-[1.5px] border-b-[1.5px] rounded-l-none"
-            : "-left-3 border-l-[2px] border-t-[1.5px] border-b-[1.5px] rounded-r-none"
+            ? "-right-3 rounded-l-none border-t-[1.5px] border-r-[2px] border-b-[1.5px]"
+            : "-left-3 rounded-r-none border-t-[1.5px] border-b-[1.5px] border-l-[2px]"
         }`}
       />
 
@@ -294,12 +297,12 @@ const CountryBranchCard: React.FC<CountryBranchCardProps> = ({
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute ${dotTopClass} z-10 flex items-center ${
-          isLeft ? "-right-8 w-8 justify-end" : "-left-8 w-8 justify-start"
+          isLeft ? "-right-11 w-11 justify-start" : "-left-11 w-11 justify-end"
         }`}
       >
         <div
           className={`h-[1.5px] w-full bg-[#C2591B]/70 ${
-            isLeft ? "mr-1.5" : "ml-1.5"
+            isLeft ? "pr-2" : "pl-2"
           }`}
         />
         <motion.span
@@ -308,7 +311,7 @@ const CountryBranchCard: React.FC<CountryBranchCardProps> = ({
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.35, delay: delay + 0.1 }}
           className={`absolute h-3 w-3 rounded-full bg-[#FF6B1A] shadow-[0_0_12px_rgba(255,107,26,0.9)] ${
-            isLeft ? "-right-[38px]" : "-left-[38px]"
+            isLeft ? "right-0 translate-x-1/2" : "left-0 -translate-x-1/2"
           }`}
         />
       </div>

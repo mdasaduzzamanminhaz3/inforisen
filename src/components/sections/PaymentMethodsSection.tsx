@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { GlowButton } from "@/components/ui/GlowButton";
@@ -102,7 +103,7 @@ export const PaymentMethodsSection: React.FC = () => {
     <section
       id="payment-methods"
       aria-label="Payment Methods"
-      className="relative overflow-hidden bg-[#070504] py-16 sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-16 sm:py-24"
     >
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Top Sparkles + Header Copy + CTA */}
@@ -161,11 +162,11 @@ export const PaymentMethodsSection: React.FC = () => {
           <div className="mt-5 flex justify-center">
             <GlowButton
               variant="primary"
-              href="#hero"
+              href="#home"
               className="rounded-lg px-4 py-2 text-xs font-semibold"
             >
               <span>Create An Account</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </GlowButton>
           </div>
         </motion.div>
@@ -176,15 +177,17 @@ export const PaymentMethodsSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto mt-6 aspect-[16/5] w-full max-w-[920px] min-h-[230px]"
+          className="relative mx-auto mt-6 aspect-[4/3] w-full max-w-[920px] sm:aspect-[16/6] md:aspect-[16/5]"
         >
           {/* Clean payment-bg-image Layer */}
           {!bgError && (
-            <img
+            <Image
               src="/images/payment-bg-image.png"
               alt="Payment methods orbit background"
+              fill
+              sizes="(max-width: 920px) 100vw, 920px"
               onError={() => setBgError(true)}
-              className="pointer-events-none h-full w-full object-contain object-center"
+              className="pointer-events-none object-contain object-center"
             />
           )}
 
@@ -212,17 +215,19 @@ export const PaymentMethodsSection: React.FC = () => {
                 }}
                 whileHover={{ scale: 1.06 }}
                 title={item.label}
-                className={`group absolute z-20 flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-gradient-to-b from-[#FFFFFF] via-[#F3F4F6] to-[#E5E7EB] p-1.5 shadow-[0_0_16px_rgba(255,255,255,0.35),0_6px_16px_rgba(0,0,0,0.75)] sm:h-13 sm:w-13 sm:p-2 md:h-14 md:w-14 ${item.positionClass}`}
+                className={`group absolute z-20 flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-b from-[#FFFFFF] via-[#F3F4F6] to-[#E5E7EB] p-1.5 shadow-[0_0_16px_rgba(255,255,255,0.35),0_6px_16px_rgba(0,0,0,0.75)] sm:h-12 sm:w-12 sm:p-2 md:h-14 md:w-14 ${item.positionClass}`}
               >
                 {!hasError ? (
-                  <img
+                  <Image
                     src={item.src}
                     alt={item.label}
+                    fill
+                    sizes="56px"
                     onError={() => handleImgError(item.id)}
-                    className="h-full w-full rounded-full object-contain"
+                    className="rounded-full object-contain p-1 sm:p-1.5"
                   />
                 ) : (
-                  <span className="text-[8px] font-extrabold leading-tight text-zinc-800 text-center">
+                  <span className="text-center text-[8px] font-extrabold leading-tight text-zinc-800">
                     {item.label}
                   </span>
                 )}

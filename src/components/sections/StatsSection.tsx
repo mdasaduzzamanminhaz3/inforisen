@@ -16,7 +16,9 @@ import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { GlowButton } from "@/components/ui/GlowButton";
 import type { StatItem } from "@/types/landing";
 
-const ICON_MAP: Record<StatItem["iconName"], React.FC<{ className?: string }>> = {
+type StatIconKey = NonNullable<StatItem["iconName"]>;
+
+const ICON_MAP: Record<StatIconKey, React.FC<{ className?: string }>> = {
   users: HiOutlineUserGroup,
   settings: HiOutlineCog,
   userCheck: HiOutlineUsers,
@@ -27,7 +29,7 @@ const ICON_MAP: Record<StatItem["iconName"], React.FC<{ className?: string }>> =
 
 const SPARKLES = [
   { className: "top-14 left-[13%] h-3.5 w-3.5 opacity-60", delay: 0 },
-  { className: "top-4 h-2.5 w-2.5 left-[52%] opacity-65", delay: 0.4 },
+  { className: "top-4 left-[52%] h-2.5 w-2.5 opacity-65", delay: 0.4 },
   { className: "top-28 left-[24%] h-7 w-7 opacity-85", delay: 0.8 },
   { className: "top-16 left-[38%] h-4 w-4 opacity-55", delay: 1.1 },
   { className: "top-8 right-[6%] h-3 w-3 opacity-60", delay: 0.6 },
@@ -40,7 +42,9 @@ export const StatsSection: React.FC = () => {
   const bottomTwoStats = STATS_DATA.slice(4, 6);
 
   const renderStatCard = (stat: StatItem, index: number) => {
-    const IconComponent = ICON_MAP[stat.iconName];
+    const IconComponent =
+      (stat.iconName ? ICON_MAP[stat.iconName] : undefined) ??
+      HiOutlineUserGroup;
 
     return (
       <motion.div
@@ -68,7 +72,7 @@ export const StatsSection: React.FC = () => {
 
         {/* Top Centered React Icon */}
         <div className="relative z-10 mb-2.5 flex h-9 w-9 items-center justify-center text-[#FF7A2F] transition-transform duration-300 group-hover:scale-110">
-          <IconComponent className="h-7 w-7" />
+          <IconComponent className="h-7 w-7" aria-hidden="true" />
         </div>
 
         {/* Stat Label */}
@@ -88,7 +92,7 @@ export const StatsSection: React.FC = () => {
     <section
       id="story"
       aria-label="Global Growth Platform & Statistics"
-      className="relative overflow-hidden py-16 sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-16 sm:py-24"
     >
       {/* Left & Right Side Orange Ambient Glows */}
       <div
@@ -166,34 +170,40 @@ export const StatsSection: React.FC = () => {
                 className="rounded-lg px-4 py-2 text-xs font-semibold"
               >
                 <span>Get In Touch</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </GlowButton>
             </div>
           </motion.div>
         </div>
 
-        {/* Stats Cards Grid: 4 Top + 2 Centered Bottom */}
-        <div className="mt-14 space-y-5">
+        {/* Stats Cards Grid: 4 Top + 2 Centered Bottom (Exact Column Width Match) */}
+        <div className="mt-14 space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {topFourStats.map((stat, idx) => renderStatCard(stat, idx))}
           </div>
 
-          <div className="mx-auto grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="mx-auto grid grid-cols-1 gap-4 sm:grid-cols-2 lg:max-w-[calc(50%-0.5rem)]">
             {bottomTwoStats.map((stat, idx) => renderStatCard(stat, idx + 4))}
           </div>
         </div>
 
         {/* Bottom Centered CTA Button */}
-        <div className="mt-9 flex justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-9 flex justify-center"
+        >
           <GlowButton
             variant="primary"
             href="#services"
             className="rounded-lg px-5 py-2.5 text-xs font-semibold"
           >
             <span>Starting Prices</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </GlowButton>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

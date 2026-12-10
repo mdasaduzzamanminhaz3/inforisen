@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 
@@ -9,6 +10,9 @@ interface ReviewPlatformCard {
   name: string;
   src: string;
   rating: number;
+  width: number;
+  height: number;
+  sizes: string;
   logoClass: string;
 }
 
@@ -18,6 +22,9 @@ const REVIEW_PLATFORMS: ReviewPlatformCard[] = [
     name: "Google",
     src: "/images/google.png",
     rating: 5,
+    width: 175,
+    height: 44,
+    sizes: "175px",
     logoClass: "h-10 sm:h-11 w-auto max-w-[175px] object-contain",
   },
   {
@@ -25,6 +32,9 @@ const REVIEW_PLATFORMS: ReviewPlatformCard[] = [
     name: "Trustpilot",
     src: "/images/trustpilot.png",
     rating: 5,
+    width: 210,
+    height: 40,
+    sizes: "210px",
     logoClass: "h-9 sm:h-10 w-auto max-w-[210px] object-contain",
   },
   {
@@ -32,6 +42,9 @@ const REVIEW_PLATFORMS: ReviewPlatformCard[] = [
     name: "Facebook",
     src: "/images/facebook.png",
     rating: 5,
+    width: 190,
+    height: 44,
+    sizes: "190px",
     logoClass: "h-10 sm:h-11 w-auto max-w-[190px] object-contain",
   },
 ];
@@ -64,7 +77,7 @@ export const WhyChooseUsSection: React.FC = () => {
     <section
       id="why-choose-us"
       aria-label="Why Users Choose Us"
-      className="relative overflow-hidden bg-[#070504] py-20 sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-20 sm:py-28"
     >
       {/* Warm Sunburst / Radial Glow Backdrop Matching Screenshot */}
       <div
@@ -127,6 +140,7 @@ export const WhyChooseUsSection: React.FC = () => {
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
           {REVIEW_PLATFORMS.map((platform, index) => {
             const hasError = imgErrors[platform.id];
+            const starCount = Math.min(5, Math.max(0, platform.rating));
 
             return (
               <motion.div
@@ -145,9 +159,12 @@ export const WhyChooseUsSection: React.FC = () => {
                 {/* Platform Logo Image */}
                 <div className="flex min-h-[44px] items-center justify-center">
                   {!hasError ? (
-                    <img
+                    <Image
                       src={platform.src}
                       alt={`${platform.name} rating`}
+                      width={platform.width}
+                      height={platform.height}
+                      sizes={platform.sizes}
                       onError={() => handleImgError(platform.id)}
                       className={platform.logoClass}
                     />
@@ -160,13 +177,14 @@ export const WhyChooseUsSection: React.FC = () => {
 
                 {/* 5 Orange Stars Row */}
                 <div
-                  aria-label={`${platform.rating} out of 5 stars on ${platform.name}`}
+                  aria-label={`${starCount} out of 5 stars on ${platform.name}`}
                   className="mt-4 flex items-center justify-center gap-1.5"
                 >
-                  {Array.from({ length: platform.rating }).map((_, starIdx) => (
+                  {Array.from({ length: starCount }).map((_, starIdx) => (
                     <Star
                       key={starIdx}
                       className="h-4 w-4 fill-[#F97316] text-[#F97316] sm:h-[18px] sm:w-[18px]"
+                      aria-hidden="true"
                     />
                   ))}
                 </div>

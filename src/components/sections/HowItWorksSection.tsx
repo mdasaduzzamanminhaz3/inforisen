@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { HOW_IT_WORKS_STEPS } from "@/data/landingData";
@@ -21,7 +22,7 @@ export const HowItWorksSection: React.FC = () => {
     <section
       id="how-it-works"
       aria-label="How does SMM Panel Work"
-      className="relative overflow-hidden py-16 sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-[#070504] py-16 sm:py-24"
     >
       {/* Background Globe Image + Subtle Dark Overlay */}
       <div
@@ -29,9 +30,12 @@ export const HowItWorksSection: React.FC = () => {
         className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
       >
         {!globeError && (
-          <img
+          <Image
             src="/images/Group.png"
             alt=""
+            width={720}
+            height={720}
+            sizes="(max-width: 640px) 580px, 720px"
             onError={() => setGlobeError(true)}
             className="h-[580px] w-[580px] max-w-none object-contain opacity-30 sm:h-[720px] sm:w-[720px]"
           />
@@ -97,12 +101,12 @@ export const HowItWorksSection: React.FC = () => {
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={{ y: -3 }}
-              className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#130F0C]/90 p-6 sm:p-7 transition-all duration-300 hover:border-[#FF6B1A]/40"
+              className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#130F0C]/90 p-6 transition-all duration-300 hover:border-[#FF6B1A]/40 sm:p-7"
             >
               {/* Subtle Diamond Pattern Overlay */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-20 bg-[radial-gradient(#ffffff_0.8px,transparent_0.8px),radial-gradient(#ffffff_0.8px,#130F0C_0.8px)] [background-size:18px_18px] [background-position:0_0,9px_9px]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff_0.8px,transparent_0.8px),radial-gradient(#ffffff_0.8px,#130F0C_0.8px)] [background-position:0_0,9px_9px] [background-size:18px_18px] opacity-20"
               />
 
               <div className="relative z-10 flex items-start gap-4">
@@ -127,7 +131,10 @@ export const HowItWorksSection: React.FC = () => {
                         href="#hero"
                         className="rounded-lg px-4 py-2 text-xs font-semibold"
                       >
-                        <Lock className="h-3.5 w-3.5 text-white" />
+                        <Lock
+                          className="h-3.5 w-3.5 text-white"
+                          aria-hidden="true"
+                        />
                         <span>{step.ctaText}</span>
                       </GlowButton>
                     ) : (
@@ -146,16 +153,22 @@ export const HowItWorksSection: React.FC = () => {
         </div>
 
         {/* Bottom Centered CTA */}
-        <div className="mt-10 flex justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 flex justify-center"
+        >
           <GlowButton
             variant="primary"
             href="#features"
             className="rounded-lg px-5 py-2.5 text-xs font-semibold"
           >
             <span>Get Started</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </GlowButton>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
