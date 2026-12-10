@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Lock, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/data/landingData";
@@ -12,12 +12,130 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isDayMode, setIsDayMode] = useState(true);
 
+  const clickLockRef = useRef(false);
+  const lockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const lockActiveHash = useCallback((href: string) => {
+    setActiveHash(href);
+    setMobileMenuOpen(false);
+
+    if (href.startsWith("#")) {
+      clickLockRef.current = true;
+      if (lockTimerRef.current) {
+        clearTimeout(lockTimerRef.current);
+      }
+      lockTimerRef.current = setTimeout(() => {
+        clickLockRef.current = false;
+      }, 800);
+    }
+  }, []);
+
+  // ১. এই হ্যান্ডলারটি যুক্ত করা হয়েছে মোবাইল/ট্যাবলেট লিংকের জন্য
+  const handleMobileNavClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      if (!href.startsWith("#")) {
+        setMobileMenuOpen(false);
+        return;
+      }
+
+      e.preventDefault();
+      const targetId = href.slice(1);
+      lockActiveHash(href);
+      setMobileMenuOpen(false);
+
+      if (scrollTimerRef.current) {
+        clearTimeout(scrollTimerRef.current);
+      }
+
+      scrollTimerRef.current = setTimeout(() => {
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          window.history.replaceState(null, "", href);
+        }
+      }, 150);
+    },
+    [lockActiveHash]
+  );
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const hashItems = NAV_ITEMS.filter((item) => item.href.startsWith("#"));
+    const sectionEntries = hashItems
+      .map((item) => {
+        const id = item.href.slice(1);
+        const el = document.getElementById(id);
+        return el ? { href: item.href, el } : null;
+      })
+      .filter((entry): entry is { href: string; el: HTMLElement } => entry !== null);
+
+    if (sectionEntries.length === 0) return;
+
+    const updateActiveFromScroll = () => {
+      if (clickLockRef.current) return;
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 48;
+
+      if (atBottom) {
+        const lastEntry = sectionEntries[sectionEntries.length - 1];
+        if (lastEntry) {
+          setActiveHash(lastEntry.href);
+        }
+        return;
+      }
+
+      const scrollMarker = window.scrollY + 180;
+      let currentHref = sectionEntries[0].href;
+
+      for (const entry of sectionEntries) {
+        const top = entry.el.getBoundingClientRect().top + window.scrollY;
+        if (top <= scrollMarker) {
+          currentHref = entry.href;
+        }
+      }
+
+      setActiveHash(currentHref);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (clickLockRef.current) return;
+
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0 && visible[0].target.id) {
+          setActiveHash(`#${visible[0].target.id}`);
+        } else {
+          updateActiveFromScroll();
+        }
+      },
+      {
+        rootMargin: "-22% 0px -55% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
+
+    sectionEntries.forEach(({ el }) => observer.observe(el));
+    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
+    updateActiveFromScroll();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateActiveFromScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -36,13 +154,14 @@ export const Navbar: React.FC = () => {
     return () => {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("keydown", handleKeyDown);
+      if (lockTimerRef.current) {
+        clearTimeout(lockTimerRef.current);
+      }
+      if (scrollTimerRef.current) {
+        clearTimeout(scrollTimerRef.current);
+      }
     };
   }, []);
-
-  const handleSelectNav = (href: string) => {
-    setActiveHash(href);
-    setMobileMenuOpen(false);
-  };
 
   return (
     <motion.header
@@ -72,7 +191,7 @@ export const Navbar: React.FC = () => {
           {/* Left: Brand Logo */}
           <a
             href="#home"
-            onClick={() => handleSelectNav("#home")}
+            onClick={() => lockActiveHash("#home")}
             className="group flex shrink-0 items-center text-lg sm:text-[21px] font-extrabold tracking-tight text-white"
           >
             <span className="transition-colors duration-300 group-hover:text-[#FF7A2F]">
@@ -91,7 +210,7 @@ export const Navbar: React.FC = () => {
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => handleSelectNav(item.href)}
+                  onClick={() => lockActiveHash(item.href)}
                   className={`relative whitespace-nowrap text-[13.5px] font-medium transition-colors duration-200 ${
                     isActive ? "text-white" : "text-zinc-300 hover:text-white"
                   }`}
@@ -100,6 +219,11 @@ export const Navbar: React.FC = () => {
                   {isActive && (
                     <motion.span
                       layoutId="navbar-active-dot"
+                      transition={{
+                        type: "spring",
+                        stiffness: 440,
+                        damping: 32,
+                      }}
                       className="absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#FF6B1A] shadow-[0_0_8px_#FF6B1A]"
                     />
                   )}
@@ -112,7 +236,7 @@ export const Navbar: React.FC = () => {
           <div className="flex shrink-0 items-center gap-2.5 sm:gap-3.5">
             <a
               href="#home"
-              onClick={() => handleSelectNav("#home")}
+              onClick={() => lockActiveHash("#home")}
               className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap text-[13.5px] font-semibold text-white transition-colors hover:text-[#FF7A2F]"
             >
               <Lock className="h-3.5 w-3.5 text-zinc-300" aria-hidden="true" />
@@ -228,7 +352,8 @@ export const Navbar: React.FC = () => {
                     <a
                       key={item.href}
                       href={item.href}
-                      onClick={() => handleSelectNav(item.href)}
+                      // ২. এখানে handleMobileNavClick বসানো হয়েছে
+                      onClick={(e) => handleMobileNavClick(e, item.href)}
                       className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                         isActive
                           ? "bg-[#FF6B1A]/15 text-[#FF6B1A]"
@@ -245,7 +370,16 @@ export const Navbar: React.FC = () => {
                 <div className="pt-2 mt-1 border-t border-white/10">
                   <Link
                     href="#home"
-                    onClick={() => handleSelectNav("#home")}
+                    // ৩. ড্রয়ারের Sign Up লিংকেও ড্রয়ার বন্ধ করে স্মুথ স্ক্রলের ব্যবস্থা রাখা হয়েছে
+                    onClick={(e) => {
+                      e.preventDefault();
+                      lockActiveHash("#home");
+                      setMobileMenuOpen(false);
+                      const homeEl = document.getElementById("home");
+                      if (homeEl) {
+                        homeEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E85D0C] to-[#FF6B1A] py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(255,107,26,0.35)] hover:brightness-110 transition-all"
                   >
                     <Lock className="h-3.5 w-3.5" aria-hidden="true" />
