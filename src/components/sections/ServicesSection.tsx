@@ -7,8 +7,6 @@ import { ArrowUpRight } from "lucide-react";
 import { PLATFORM_TABS } from "@/data/landingData";
 import { GlowButton } from "@/components/ui/GlowButton";
 
-const MotionImage = motion.create(Image);
-
 const TOP_SPARKLES = [
   { size: "h-2 w-2", delay: 0 },
   { size: "h-3 w-3", delay: 0.3 },
@@ -148,87 +146,63 @@ export const ServicesSection: React.FC = () => {
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10"
             >
-              {/* Left Visual Collage Using User's Downloaded Images */}
-              <div className="relative mx-auto flex h-[310px] w-full max-w-[440px] items-center justify-center sm:h-[340px] lg:col-span-6">
-                {/* Warm Orange Podium / Glow Under Woman */}
+              {/* Left Visual Collage Positioned to Match Reference */}
+              <div className="relative mx-auto flex h-[300px] w-full max-w-[420px] items-end justify-center sm:h-[330px] lg:col-span-6">
+                {/* Warm Orange Panel Behind Woman */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-2 left-[34%] h-32 w-44 rounded-t-2xl bg-gradient-to-t from-[#EA580C]/60 to-[#F97316]/25 blur-[2px]"
+                  className="pointer-events-none absolute bottom-1 left-1/2 h-44 w-52 -translate-x-[45%] rounded-2xl bg-gradient-to-b from-[#FF7A1A] via-[#EA580C] to-[#C2410C] sm:h-52 sm:w-60"
                 />
 
                 {/* Top-Left: love */}
                 {!imgErrors.love && (
-                  <MotionImage
+                  <Image
                     src="/images/love.png"
                     alt="Engagement love icon"
-                    width={80}
-                    height={80}
-                    sizes="(max-width: 640px) 64px, 80px"
+                    width={96}
+                    height={96}
+                    sizes="(max-width: 640px) 76px, 96px"
                     onError={() => handleImgError("love")}
-                    animate={{ y: [0, -6, 0] }}
-                    transition={{
-                      duration: 3.4,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="pointer-events-none absolute top-4 left-6 z-20 h-16 w-16 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.65)] sm:left-10 sm:h-20 sm:w-20"
+                    className="pointer-events-none absolute top-10 left-5 z-20 h-20 w-20 -rotate-12 object-contain sm:top-9 sm:left-8 sm:h-24 sm:w-24"
                   />
                 )}
 
-                {/* Bottom-Left: arrow (Target & Arrow) */}
-                {!imgErrors.arrow && (
-                  <MotionImage
-                    src="/images/arrow.png"
-                    alt="Targeted reach arrow"
-                    width={128}
-                    height={128}
-                    sizes="(max-width: 640px) 112px, 128px"
-                    onError={() => handleImgError("arrow")}
-                    animate={{ y: [0, 5, 0] }}
-                    transition={{
-                      duration: 3.8,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="pointer-events-none absolute bottom-1 left-2 z-20 h-28 w-28 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.75)] sm:left-4 sm:h-32 sm:w-32"
-                  />
-                )}
-
-                {/* Top/Right Back: facebook-1 */}
+                {/* Top-Right: facebook */}
                 {!imgErrors["facebook-1"] && (
-                  <MotionImage
+                  <Image
                     src="/images/facebook-1.png"
                     alt={`${activeTab.name} social emblem`}
-                    width={112}
-                    height={112}
-                    sizes="(max-width: 640px) 96px, 112px"
+                    width={136}
+                    height={136}
+                    sizes="(max-width: 640px) 108px, 136px"
                     onError={() => handleImgError("facebook-1")}
-                    animate={{ y: [0, -5, 0] }}
-                    transition={{
-                      duration: 4,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="pointer-events-none absolute top-3 right-6 z-10 h-24 w-24 object-contain opacity-95 drop-shadow-[0_16px_28px_rgba(0,0,0,0.7)] sm:right-10 sm:h-28 sm:w-28"
+                    className="pointer-events-none absolute top-0 right-3 z-10 h-28 w-28 object-contain sm:top-0 sm:right-5 sm:h-34 sm:w-34"
+                  />
+                )}
+
+                {/* Bottom-Left: arrow */}
+                {!imgErrors.arrow && (
+                  <Image
+                    src="/images/arrow.png"
+                    alt="Targeted reach arrow"
+                    width={148}
+                    height={148}
+                    sizes="(max-width: 640px) 118px, 148px"
+                    onError={() => handleImgError("arrow")}
+                    className="pointer-events-none absolute bottom-0 left-1 z-20 h-30 w-30 object-contain sm:bottom-0 sm:left-2 sm:h-36 sm:w-36"
                   />
                 )}
 
                 {/* Bottom-Right: roket */}
                 {!imgErrors.roket && (
-                  <MotionImage
+                  <Image
                     src="/images/roket.png"
                     alt="Fast growth rocket"
-                    width={112}
-                    height={112}
-                    sizes="(max-width: 640px) 96px, 112px"
+                    width={116}
+                    height={116}
+                    sizes="(max-width: 640px) 92px, 116px"
                     onError={() => handleImgError("roket")}
-                    animate={{ y: [0, -7, 0] }}
-                    transition={{
-                      duration: 3.2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="pointer-events-none absolute right-6 bottom-2 z-20 h-24 w-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.75)] sm:right-10 sm:h-28 sm:w-28"
+                    className="pointer-events-none absolute right-4 bottom-0 z-20 h-24 w-24 object-contain sm:right-6 sm:h-30 sm:w-30"
                   />
                 )}
 
@@ -237,14 +211,14 @@ export const ServicesSection: React.FC = () => {
                   <Image
                     src="/images/services-women.png"
                     alt="SMM specialist with laptop"
-                    width={230}
-                    height={340}
-                    sizes="230px"
+                    width={250}
+                    height={330}
+                    sizes="(max-width: 640px) 215px, 250px"
                     onError={() => handleImgError("services-women")}
-                    className="relative z-10 h-full w-auto max-w-[230px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.85)]"
+                    className="relative z-10 h-full w-auto max-w-[215px] object-contain object-bottom sm:max-w-[250px]"
                   />
                 ) : (
-                  <div className="relative z-10 flex h-60 w-52 flex-col items-center justify-center rounded-2xl border border-dashed border-[#FF6B1A]/35 bg-[#19120E] p-4 text-center text-xs text-zinc-400">
+                  <div className="relative z-10 mb-6 flex h-60 w-52 flex-col items-center justify-center rounded-2xl border border-dashed border-[#FF6B1A]/35 bg-[#19120E] p-4 text-center text-xs text-zinc-400">
                     Place{" "}
                     <code className="text-zinc-200">
                       public/images/services-women.png

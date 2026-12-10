@@ -6,9 +6,9 @@ import { motion } from "framer-motion";
 import { Send, Globe } from "lucide-react";
 
 const QUICK_LINKS = [
-  { label: "Home", href: "#hero" },
+  { label: "Home", href: "#home" },
   { label: "Services", href: "#services" },
-  { label: "Sign Up", href: "#hero" },
+  { label: "Sign Up", href: "#home" },
 ];
 
 const HELP_LINKS = [
@@ -104,7 +104,7 @@ const renderSocialIcon = (id: SocialId) => {
       return (
         <svg
           viewBox="0 0 24 24"
-          className="h-3.5 w-3.5 stroke-current fill-none"
+          className="h-3.5 w-3.5 fill-none stroke-current"
           strokeWidth="2"
           aria-hidden="true"
         >
@@ -158,19 +158,20 @@ export const Footer: React.FC = () => {
     <footer
       id="footer"
       aria-label="Site Footer"
-      className="relative scroll-mt-24 overflow-hidden bg-[#070504] pt-16 sm:pt-20"
+      className="relative w-full scroll-mt-24 overflow-hidden border-t border-white/[0.06] bg-[#070504] pt-16 sm:pt-20"
     >
-      {/* Top & Bottom Warm Ambient Glows */}
+      {/* Top & Bottom Full-Width Warm Ambient Glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 left-1/3 h-[300px] w-[540px] rounded-full bg-[#B45309]/14 blur-[130px]"
+        className="pointer-events-none absolute -top-24 left-1/3 h-[320px] w-[620px] rounded-full bg-[#B45309]/14 blur-[140px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/2 h-[340px] w-[780px] -translate-x-1/2 rounded-full bg-[#D97706]/24 blur-[120px]"
+        className="pointer-events-none absolute -bottom-28 left-1/2 h-[380px] w-full max-w-[1280px] -translate-x-1/2 rounded-full bg-[#D97706]/24 blur-[130px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      {/* Full-Width Inner Wrapper with Responsive Edge Padding */}
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-14 xl:px-20">
         {/* Top Row: Brand Logo + Description (Left) & Social Media Tiles (Right) */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -179,8 +180,8 @@ export const Footer: React.FC = () => {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col justify-between gap-8 pb-10 md:flex-row md:items-start"
         >
-          <div className="max-w-sm">
-            <a href="#hero" className="inline-flex items-center">
+          <div className="max-w-md">
+            <a href="#home" className="inline-flex items-center">
               {!logoError ? (
                 <Image
                   src="/images/footer-logo.png"
@@ -205,11 +206,11 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          <div className="md:text-left">
+          <div className="md:text-right">
             <p className="text-xs font-semibold text-white">
               Follow Us On Social Media
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2 md:justify-end">
               {SOCIAL_ITEMS.map(({ id, label, href, badgeClass }) => (
                 <motion.a
                   key={id}
@@ -225,7 +226,7 @@ export const Footer: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Warm Divider Line */}
+        {/* Full-Width Warm Divider Line */}
         <div className="h-px w-full bg-gradient-to-r from-transparent via-[#8A461C]/65 to-transparent" />
 
         {/* Middle 5-Column Directory */}
@@ -322,7 +323,7 @@ export const Footer: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Copyright & Legal Sub-Bar */}
+        {/* Full-Width Copyright & Legal Sub-Bar */}
         <div className="flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] py-5 text-[11px] text-zinc-400 sm:flex-row sm:items-center">
           <p>
             © Copyright 2026 inforisen | Owned and Operated by IT ORM | Trade
@@ -346,31 +347,29 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Oversized Brand Banner: footer-full-logo-image */}
+      {/* Edge-to-Edge Full-Width Oversized Brand Banner */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mt-2 w-full overflow-hidden pt-4"
+        className="relative mt-2 w-full overflow-hidden pt-2"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          {!fullLogoError ? (
-            <Image
-              src="/images/footer-full-logo-image.png"
-              alt="Inforisen"
-              width={1152}
-              height={260}
-              sizes="(max-width: 768px) 100vw, 1152px"
-              onError={() => setFullLogoError(true)}
-              className="mx-auto h-auto max-h-[210px] w-full object-contain object-bottom sm:max-h-[260px]"
-            />
-          ) : (
-            <div className="py-8 text-center text-6xl font-extrabold tracking-tight text-[#8A461C]/50 sm:text-8xl">
-              Inforisen
-            </div>
-          )}
-        </div>
+        {!fullLogoError ? (
+          <Image
+            src="/images/footer-full-logo-image.png"
+            alt="Inforisen"
+            width={1920}
+            height={360}
+            sizes="100vw"
+            onError={() => setFullLogoError(true)}
+            className="h-auto w-full object-cover object-bottom"
+          />
+        ) : (
+          <div className="w-full py-6 text-center text-[15vw] leading-none font-extrabold tracking-tight text-[#8A461C]/45 select-none">
+            Inforisen
+          </div>
+        )}
       </motion.div>
     </footer>
   );
